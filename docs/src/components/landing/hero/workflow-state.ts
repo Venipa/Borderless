@@ -21,9 +21,13 @@ export interface SceneState {
   minimized: boolean;
   lockOn: boolean;
   audio: AudioMode;
+  /** In background level (%). */
   volume: number;
-  /** Windows volume flyout over the game: shown while the game is in the background. */
-  flyout: { visible: boolean; level: number };
+  /** In front level (%); the rule has none stored, so it shows the game's own level with a dot. */
+  frontVolume: number;
+  frontLive: boolean;
+  /** Windows volume flyout over the game: its level follows the game's fade between front and background. */
+  flyout: { visible: boolean; level: number; fadeMs: number };
   /** Accent outline and pill on the game window while the cursor is locked in. */
   lockOutline: boolean;
 }
@@ -49,6 +53,9 @@ export interface Scenario {
   /** Scenario-specific parts of the scene; the shared typing and picking come from sceneAt. */
   scene: (reached: (phase: string) => boolean, phase: string) => Partial<SceneState>;
 }
+
+/** The game's own volume, used as In front and as the level it returns to. */
+const GAME_LEVEL = 80;
 
 const pickPhases = ['start', 'toField', 'clickField', 'type1', 'type2', 'type3', 'toPick', 'clickPick', 'picked'] as const;
 const pickDuration = { start: 900, toField: 1000, clickField: 450, type1: 220, type2: 220, type3: 700, toPick: 900, clickPick: 450, picked: 1000 };
@@ -102,19 +109,23 @@ const aion: Scenario = {
     ...pickDuration,
     toLock: 1300, clickLock: 500, locked: 700,
     toCustom: 1300, clickCustom: 500, custom: 600, toThumb: 900, grab: 350, drag: 1100, dragged: 600,
-    flyoutIn: 600, flyoutDown: 1600, minimize: 1200, flyoutOut: 700,
+    flyoutIn: 600, flyoutDown: 1800, minimize: 2000, flyoutOut: 700,
     toGame: 1100, clamp: 1500, hold: 2200,
   },
-  scene: (reached, phase) => ({
-    cursor: reached('clamp') ? 'edge' : reached('toGame') ? 'game' : reached('drag') ? 'thumbTo' : reached('toThumb') ? 'thumbFrom' : reached('toCustom') ? 'custom' : reached('toLock') ? 'lock' : undefined,
-    lockOn: reached('clickLock'),
-    audio: reached('clickCustom') ? 'custom' : 'off',
-    volume: reached('drag') ? 10 : 30,
-    minimized: reached('minimize'),
-    flyout: { visible: reached('flyoutIn') && !reached('flyoutOut'), level: reached('flyoutDown') && !reached('minimize') ? 10 : 100 },
-    lockOutline: reached('clamp'),
-    click: ['clickLock', 'clickCustom', 'grab'].includes(phase),
-  }),
+  scene: (reached, phase) => {
+    const down = reached('flyoutDown') && !reached('minimize');
+    return {
+      cursor: reached('clamp') ? 'edge' : reached('toGame') ? 'game' : reached('drag') ? 'thumbTo' : reached('toThumb') ? 'thumbFrom' : reached('toCustom') ? 'custom' : reached('toLock') ? 'lock' : undefined,
+      lockOn: reached('clickLock'),
+      audio: reached('clickCustom') ? 'custom' : 'off',
+      volume: reached('drag') ? 10 : 30,
+      minimized: reached('minimize'),
+      // Slowed from the app's 250 ms down / 600 ms up so the curve is visible.
+      flyout: { visible: reached('flyoutIn') && !reached('flyoutOut'), level: down ? 10 : GAME_LEVEL, fadeMs: down ? 1200 : 1600 },
+      lockOutline: reached('clamp'),
+      click: ['clickLock', 'clickCustom', 'grab'].includes(phase),
+    };
+  },
 };
 
 export const scenarios: Record<ScenarioId, Scenario> = { elden, aion };
@@ -135,7 +146,9 @@ const baseScene = (): SceneState => ({
   lockOn: false,
   audio: 'off',
   volume: 30,
-  flyout: { visible: false, level: 100 },
+  frontVolume: GAME_LEVEL,
+  frontLive: true,
+  flyout: { visible: false, level: GAME_LEVEL, fadeMs: 1600 },
   lockOutline: false,
 });
 

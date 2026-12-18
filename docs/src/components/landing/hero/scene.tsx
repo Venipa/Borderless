@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { assetUrl } from '@/lib/site';
 import { RuleEditor } from '../app-mock';
-import { useTween } from '../app-mock/use-tween';
+import { dbEase, useTween } from '../app-mock/use-tween';
 import { GameArt } from './game-art';
 import { scenarioOrder, scenarios, type CursorTarget, type Scenario, type SceneState } from './workflow-state';
 
@@ -13,7 +13,7 @@ const TASKBAR = 48;
 const DESKTOP = { width: SCENE.width, height: SCENE.height - TASKBAR };
 const WINDOWED = { x: 40, y: 112, scale: 0.62 };
 const TITLEBAR = 52; // in game-window px: about 32px once scaled
-const APP = { x: 640, y: 40, width: 600, height: 590 };
+const APP = { x: 640, y: 64, width: 600, height: 600 };
 // Game window while windowed, in desktop px: where the cursor lock draws its outline.
 const GAME_BOX = { x: WINDOWED.x, y: WINDOWED.y - TITLEBAR * WINDOWED.scale, width: SCENE.width * WINDOWED.scale, height: (DESKTOP.height + TITLEBAR) * WINDOWED.scale };
 const GAME_POINT = { x: 430, y: 330 };
@@ -103,8 +103,8 @@ function GameWindow({ scenario, scene }: { scenario: Scenario; scene: SceneState
 }
 
 /** Windows-style volume flyout for the game: the level animates with the value. */
-function VolumeFlyout({ title, visible, level }: { title: string; visible: boolean; level: number }) {
-  const shown = useTween(level, 1200);
+function VolumeFlyout({ title, visible, level, fadeMs }: { title: string; visible: boolean; level: number; fadeMs: number }) {
+  const shown = useTween(level, fadeMs, dbEase);
   return (
     <div
       className="absolute z-10 flex w-[250px] items-center gap-3 rounded-lg border border-white/10 bg-[#2b2b2b]/95 px-3.5 py-3 text-white shadow-[0_8px_24px_rgba(0,0,0,0.5)] transition-opacity duration-300 motion-reduce:transition-none"
@@ -251,7 +251,7 @@ export function Scene({ scenario, scene, scale, index }: { scenario: Scenario; s
         }}
       />
       <GameWindow scenario={scenario} scene={scene} />
-      <VolumeFlyout title={scenario.title} visible={scene.flyout.visible} level={scene.flyout.level} />
+      <VolumeFlyout title={scenario.title} visible={scene.flyout.visible} level={scene.flyout.level} fadeMs={scene.flyout.fadeMs} />
       <LockOutline visible={scene.lockOutline} />
       <Taskbar />
 
@@ -273,6 +273,8 @@ export function Scene({ scenario, scene, scale, index }: { scenario: Scenario; s
           lockCursor={scene.lockOn}
           audio={scene.audio}
           volume={scene.volume}
+          frontVolume={scene.frontVolume}
+          frontLive={scene.frontLive}
           lockRef={lockToggle}
           customRef={customSegment}
           trackRef={track}

@@ -1,4 +1,4 @@
-import { AppWindowIcon, ChevronRightIcon, InfoIcon, MenuIcon, SearchIcon, MinusIcon, SettingsIcon, SlidersHorizontalIcon, SquareIcon, Trash2Icon, Volume2Icon, XIcon, MonitorCogIcon } from 'lucide-react';
+import { AppWindowIcon, ChevronRightIcon, InfoIcon, MenuIcon, SearchIcon, MinusIcon, SettingsIcon, SlidersHorizontalIcon, SquareIcon, Trash2Icon, Volume1Icon, Volume2Icon, XIcon, MonitorCogIcon } from 'lucide-react';
 import type { ReactNode, Ref } from 'react';
 import { appName } from '@/lib/shared';
 import { assetUrl } from '@/lib/site';
@@ -18,8 +18,11 @@ export interface RuleEditorProps {
   expand: boolean;
   lockCursor: boolean;
   audio: AudioMode;
-  /** Background volume in percent (0-100), shown while audio is custom. */
+  /** In background level in percent (0-100), shown while audio is custom. */
   volume: number;
+  /** In front level; with frontLive it is the game's own level (no stored value) and gets the accent dot. */
+  frontVolume: number;
+  frontLive: boolean;
   /** Typed into the executable search field while the picker is open. */
   query: string;
   pickerOpen: boolean;
@@ -136,24 +139,36 @@ function Segmented({ value, customRef }: { value: AudioMode; customRef: Ref<HTML
   );
 }
 
-/** Mounted only while custom, so it starts at the current value instead of easing in from an old scene. */
-function Volume({ value, trackRef }: { value: number; trackRef: Ref<HTMLSpanElement> }) {
+/** One level row of the app's Custom audio: label, speaker, slider with ticks, speaker, number, %. Mounted only while custom, so it starts at its value instead of easing in from an old scene. */
+function VolumeRow({ label, value, live, trackRef }: { label: string; value: number; live?: boolean; trackRef?: Ref<HTMLSpanElement> }) {
   const shown = useTween(value, 900);
   return (
-    <div className="mt-3 flex items-center gap-2.5">
-      <Volume2Icon aria-hidden className="size-3.5 text-white/60" />
-      <span ref={trackRef} className="relative h-1 flex-1 rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.36)' }}>
-        <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${shown}%`, backgroundColor: ACCENT }} />
-        <span className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] bg-[#2b2b2b]" style={{ left: `${shown}%`, borderColor: ACCENT, boxShadow: '0 0 0 2px #2b2b2b inset' }} />
+    <div className="mt-3 flex items-center gap-2">
+      <span className="flex w-24 shrink-0 items-center gap-1.5 text-[13px]">
+        {label}
+        {live ? <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: ACCENT }} /> : null}
       </span>
-      <span className="w-9 rounded border border-white/[0.094] bg-white/[0.061] py-0.5 text-center text-[13px]">{Math.round(shown)}</span>
-      <span className="text-[12px]">%</span>
+      <Volume1Icon aria-hidden className="size-3.5 text-white/60" />
+      <span className="relative h-5 flex-1">
+        <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.36)' }} />
+        <span className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded-full" style={{ width: `calc(10px + (100% - 20px) * ${shown / 100})`, backgroundColor: ACCENT }} />
+        {/* Thumb travel is inset by its radius, like the app's slider; the cursor aims along this span. */}
+        <span ref={trackRef} className="absolute inset-x-2.5 inset-y-0">
+          {[0, 25, 50, 75, 100].map((tick) => (
+            <span key={tick} className="absolute top-[17px] h-1 w-px bg-white/[0.36]" style={{ left: `${tick}%` }} />
+          ))}
+          <span className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] bg-[#2b2b2b]" style={{ left: `${shown}%`, borderColor: ACCENT, boxShadow: '0 0 0 2px #2b2b2b inset' }} />
+        </span>
+      </span>
+      <Volume2Icon aria-hidden className="size-3.5 text-white/60" />
+      <span className="w-10 rounded border border-white/[0.094] bg-white/[0.061] py-0.5 text-center text-[13px]">{Math.round(shown)}</span>
+      <span className="text-[12px] text-white/60">%</span>
     </div>
   );
 }
 
 /** The rule editor page of the app, drawn at the app's native 600x440 size. */
-export function RuleEditor({ borderless, expand, lockCursor, audio, volume, borderlessRef, expandRef, lockRef, customRef, trackRef, ...field }: RuleEditorProps) {
+export function RuleEditor({ borderless, expand, lockCursor, audio, volume, frontVolume, frontLive, borderlessRef, expandRef, lockRef, customRef, trackRef, ...field }: RuleEditorProps) {
   return (
     <div
       className="flex h-full w-full flex-col text-white"
@@ -217,10 +232,20 @@ export function RuleEditor({ borderless, expand, lockCursor, audio, volume, bord
           <Heading>Audio</Heading>
           <Card className="py-3">
             <div className="flex items-center justify-between">
-              <span className="text-[13px]">In background</span>
+              <span className="text-[13px]">Game volume</span>
               <Segmented value={audio} customRef={customRef} />
             </div>
-            {audio === 'custom' ? <Volume value={volume} trackRef={trackRef} /> : null}
+            {audio === 'custom' ? (
+              <>
+                <VolumeRow label="In front" value={frontVolume} live={frontLive} />
+                <VolumeRow label="In background" value={volume} trackRef={trackRef} />
+              </>
+            ) : null}
+            {audio === 'off' ? null : (
+              <p className="mt-2 text-[11px] leading-[14px] text-white/60">
+                {audio === 'mute' ? 'Muted while the game is not in front.' : 'In front while you play, lowered while the game is not in front.'}
+              </p>
+            )}
           </Card>
 
           <Heading>Input</Heading>
