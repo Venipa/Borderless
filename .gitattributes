@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# Windows-only formats that tools expect with CRLF
+*.sln text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
