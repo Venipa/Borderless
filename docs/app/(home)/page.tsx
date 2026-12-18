@@ -67,8 +67,8 @@ export default async function HomePage() {
               <Image
                 src={assetPath('/app-screenshot-1.png')}
                 alt=""
-                width={1018}
-                height={673}
+                width={1100}
+                height={720}
                 className="h-auto w-full rounded-xl border border-white/10"
                 sizes="(max-width: 768px) 90vw, 720px"
                 priority

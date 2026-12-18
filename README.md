@@ -17,7 +17,9 @@
 
 Windows desktop app that keeps games and other windows in borderless (and related) layouts. Match by window title and/or executable, then re-apply styles while Borderless is running — useful when a title already runs borderless, fights chrome, or needs extra input/audio rules.
 
-<img width="1018" height="673" alt="Borderless_fVfFZMhH9T" src="https://github.com/user-attachments/assets/c993d5ec-d224-494e-89eb-507ef445d2ff" />
+<img width="1100" height="720" alt="Rule editor with background volume" src="docs/public/app-screenshot-1.png" />
+
+<img width="1100" height="720" alt="Rule list" src="docs/public/app-screenshot-2.png" />
 
 
 ## Features
@@ -39,7 +41,7 @@ Windows desktop app that keeps games and other windows in borderless (and relate
 - **Lock cursor** to the focused window (Alt+Tab releases)
 - **Hide cursor** while focused (Alt+Tab restores)
 - **Remove game menus** (window menu bar) while the rule is active
-- **Mute** process audio when the window is in the background
+- **Background audio**: mute the game or lower it to a set volume (5–100%) while it is not in front; your mixer level comes back when it is
 
 ### App
 - Fluent UI ([AwAUI](https://github.com/AwAUI/AwAUI)), system tray, start with Windows, close to tray
@@ -71,7 +73,7 @@ Run as admin so other windows can be restyled.
 
 1. Start Borderless
 2. Add a rule (pick a process or enter title / exe; optional regex and match condition)
-3. Set options (borderless, expand, input, mute, etc.)
+3. Set options (borderless, expand, input, background audio, etc.)
 4. Leave it running; matching windows are re-applied about once per second
 
 Rules and settings are stored in `%LocalAppData%\Borderless\`.
