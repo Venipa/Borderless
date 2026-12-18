@@ -1,7 +1,8 @@
 name: Deploy docs
 
 on:
-  # Only: docs/workflow changes on default branch, or a published GitHub Release.
+  # Only: docs/workflow changes on default branch, a published GitHub Release, manual runs,
+  # and a nightly rebuild so the latest release data on the home page stays current.
   # branches: required so tag pushes (which ignore path filters) do not run this job.
   push:
     branches:
@@ -11,6 +12,8 @@ on:
       - "docs/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
   release:
     types: [published]
 
@@ -32,6 +35,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Release runs start on the tag; build the current docs instead of the tagged copy.
+          ref: ${{ github.event.repository.default_branch }}
+          # full history so the sitemap gets each page's last-changed date
+          fetch-depth: 0
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -47,15 +55,16 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build static site
-        run: bun run build:pages
+        run: bun run build
         env:
-          GITHUB_PAGES: "true"
-          NEXT_PUBLIC_URL: ${{ steps.pages.outputs.base_url }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # authenticated API calls avoid the shared runner rate limit when reading the latest release
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/out
+          path: docs/dist/client
 
   deploy:
     needs: build
