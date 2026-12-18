@@ -1,0 +1,116 @@
+.rules-page {
+    position: relative;
+}
+
+.rules-body {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 64px;
+}
+
+.rule-row {
+    height: 48px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.rule-row {
+    transition: background-color 83ms ease-out;
+    animation: row-in 250ms cubic-bezier(0.1, 0.9, 0.2, 1) both;
+}
+
+.rule-row:hover {
+    background-color: var(--aw-subtle-hover);
+}
+
+.rule-row:active {
+    background-color: var(--aw-subtle-pressed);
+}
+
+@keyframes row-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.rules-group {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--aw-text-muted);
+    margin: 10px 0 2px 6px;
+}
+
+.rule-status {
+    width: 16px;
+    margin-left: 6px;
+    display: flex;
+    justify-content: center;
+}
+
+.status-pill {
+    width: 3px;
+    height: 22px;
+    border-radius: 2px;
+    transition: background-color 167ms ease-out;
+}
+
+.rule-text {
+    flex: 1;
+    min-width: 0;
+    margin: 0 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.rule-name {
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* 11px tertiary text, tight under the name, "  ·  " spacing kept. */
+.rule-sub {
+    margin-top: 1px;
+    font-size: 11px;
+    line-height: 14px;
+    color: rgba(255, 255, 255, 0.7);    text-overflow: ellipsis;
+    white-space: pre;
+    overflow: hidden;
+}
+
+.rule-features {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    margin-right: 12px;}
+
+.rule-delete {
+    margin-right: 6px;
+}
+
+.empty {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 16px 0 0 4px;
+}
+
+.add-rule-wrap {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+}
+
+

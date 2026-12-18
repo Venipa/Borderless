@@ -1,6 +1,5 @@
 using System.IO;
 using System.Text;
-using System.Windows.Threading;
 using Borderless.App.Helpers;
 using Borderless.App.Models;
 using Borderless.App.Native;
@@ -18,7 +17,7 @@ public sealed class RuleEngineService : IDisposable
     private readonly WindowStyleService _windowStyleService;
     private readonly AudioMuteService _audioMuteService;
     private readonly InputCaptureService _inputCaptureService;
-    private readonly DispatcherTimer _timer;
+    private readonly System.Threading.Timer _timer;
     private readonly int _ownProcessId = Environment.ProcessId;
     private readonly object _rulesGate = new();
     private readonly Dictionary<int, CachedExe> _pidExeCache = new();
@@ -44,11 +43,8 @@ public sealed class RuleEngineService : IDisposable
         _windowStyleService = windowStyleService;
         _audioMuteService = audioMuteService;
         _inputCaptureService = inputCaptureService;
-        _timer = new DispatcherTimer(DispatcherPriority.Background)
-        {
-            Interval = TimeSpan.FromMilliseconds(1000)
-        };
-        _timer.Tick += (_, _) => QueueTick();
+        // Tick on the UI thread.
+        _timer = new System.Threading.Timer(_ => UiDispatch.Post(QueueTick));
     }
 
     public void UpdateRules(IEnumerable<ProcessRule> rules)
@@ -60,9 +56,9 @@ public sealed class RuleEngineService : IDisposable
         }
     }
 
-    public void Start() => _timer.Start();
+    public void Start() => _timer.Change(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
 
-    public void Stop() => _timer.Stop();
+    public void Stop() => _timer.Change(Timeout.Infinite, Timeout.Infinite);
 
     public void Dispose()
     {
@@ -190,7 +186,7 @@ public sealed class RuleEngineService : IDisposable
                 {
                     Interlocked.Exchange(ref _tickRunning, 0);
                 }
-            }, DispatcherPriority.Background);
+            });
             posted = true;
         }
         finally

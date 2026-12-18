@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Windows;
 using Borderless.App.Helpers;
 using Borderless.App.Localization;
 using Borderless.App.Models;
@@ -8,9 +7,7 @@ using Borderless.App.Services;
 using Borderless.App.Views;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MessageBox = System.Windows.MessageBox;
-using MessageBoxButton = System.Windows.MessageBoxButton;
-using MessageBoxImage = System.Windows.MessageBoxImage;
+using Borderless.App.Native;
 
 namespace Borderless.App.ViewModels;
 
@@ -311,11 +308,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
             if (interactive && !string.IsNullOrWhiteSpace(result.ErrorMessage))
             {
                 await UiDispatch.InvokeAsync(() =>
-                    MessageBox.Show(
-                        result.ErrorMessage,
-                        AppMetadata.Product,
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Warning)).ConfigureAwait(false);
+                    MessageDialog.Warning(result.ErrorMessage, AppMetadata.Product)).ConfigureAwait(false);
             }
 
             return;
@@ -340,18 +333,9 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
 
     private async Task PromptAndHandleUpdateAsync(UpdateCheckResult result, CancellationToken cancellationToken)
     {
-        var promptResult = await UiDispatch.InvokeAsync(() =>
-        {
-            var owner = Application.Current.MainWindow;
-            var window = new UpdateAvailableWindow(result);
-            if (owner is { IsLoaded: true })
-            {
-                window.Owner = owner;
-            }
-
-            _ = window.ShowDialog();
-            return window.Result;
-        }).ConfigureAwait(false);
+        var promptResult = await UiDispatch.InvokeAsync(() => UpdateAvailableDialog.ShowAsync(result))
+            .Unwrap()
+            .ConfigureAwait(false);
 
         await HandleUpdatePromptAsync(result, promptResult, cancellationToken).ConfigureAwait(false);
     }
@@ -398,11 +382,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
             await UiDispatch.InvokeAsync(() =>
             {
                 UpdateStatusMessage = string.Format(Loc.Get("UpdateApplyErrorFormat"), ex.Message);
-                MessageBox.Show(
-                    UpdateStatusMessage,
-                    AppMetadata.Product,
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                MessageDialog.Error(UpdateStatusMessage, AppMetadata.Product);
             }).ConfigureAwait(false);
         }
     }

@@ -1,6 +1,5 @@
 using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
-using System.Windows.Threading;
 using Borderless.App.Helpers;
 using Borderless.App.Localization;
 using Borderless.App.Models;
@@ -447,7 +446,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     {
         var version = Interlocked.Increment(ref _refreshVersion);
 
-        await UiDispatch.InvokeAsync(() => IsLoadingProcesses = true, DispatcherPriority.Background)
+        await UiDispatch.InvokeAsync(() => IsLoadingProcesses = true)
             .ConfigureAwait(false);
 
         IReadOnlyList<ProcessSuggestion> processes;
@@ -490,6 +489,6 @@ public sealed partial class RuleEditorViewModel : ObservableObject
             }
 
             IsLoadingProcesses = false;
-        }, DispatcherPriority.Background).ConfigureAwait(false);
+        }).ConfigureAwait(false);
     }
 }

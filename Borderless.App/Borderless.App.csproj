@@ -3,10 +3,9 @@
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
         <!-- Win10 TFM enables PackageManager / Store WinRT APIs for MSIX updates. -->
-        <TargetFramework>net9.0-windows10.0.17763.0</TargetFramework>
+        <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <UseWPF>true</UseWPF>
         <ApplicationManifest>app.manifest</ApplicationManifest>
         <ApplicationIcon>Resources\app.ico</ApplicationIcon>
         <NeutralLanguage>en</NeutralLanguage>
@@ -28,7 +27,32 @@
         <AssemblyVersion>$(Version)</AssemblyVersion>
         <FileVersion>$(Version)</FileVersion>
         <InformationalVersion>$(Version)</InformationalVersion>
+        <!-- Raw COM vtable calls in AudioMuteService. -->
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
+
+    <!-- Publish = NativeAOT: one self-contained exe, no .NET runtime install (AwAUI's SizeOptimized preset,
+         minus InvariantGlobalization because the UI is localized). Debug/F5 builds stay JIT. -->
+    <PropertyGroup>
+        <PublishAot>true</PublishAot>
+        <OptimizationPreference>Speed</OptimizationPreference>
+        <StripSymbols>true</StripSymbols>
+        <!-- No 64 MB native .pdb next to the exe in release zips. -->
+        <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+        <InvariantTimezone>true</InvariantTimezone>
+        <EventSourceSupport>false</EventSourceSupport>
+        <MetricsSupport>false</MetricsSupport>
+        <StartupHookSupport>false</StartupHookSupport>
+        <IlcGenerateCompleteTypeMetadata>false</IlcGenerateCompleteTypeMetadata>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- UiRefresh reflects over our own view-model properties: keep this assembly's metadata. -->
+        <TrimmerRootAssembly Include="Borderless" />
+        <RuntimeHostConfigurationOption Include="AwAUI.Diagnostics.Enabled" Value="false" Trim="true" />
+        <RuntimeHostConfigurationOption Include="AwAUI.UI.HotReload.Enabled" Value="false" Trim="true" />
+        <RuntimeHostConfigurationOption Include="AwAUI.UI.DesignMode.Enabled" Value="false" Trim="true" />
+    </ItemGroup>
 
     <PropertyGroup Condition="'$(Distribution)' == 'Store'">
         <DefineConstants>$(DefineConstants);DISTRIBUTION_STORE</DefineConstants>
@@ -49,14 +73,19 @@
 
     <ItemGroup>
       <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-      <PackageReference Include="TaskScheduler" Version="2.12.2" />
-      <PackageReference Include="WPF-UI" Version="4.3.0" />
-      <PackageReference Include="WPF-UI.Tray" Version="4.3.0" />
+      <!-- AwAUI is pre-1.0: bump all three together and re-check the UI. -->
+      <PackageReference Include="AwAUI" Version="0.2.26" />
+      <PackageReference Include="AwAUI.Markup" Version="0.2.26" />
+      <PackageReference Include="AwAUI.Desktop.Windows" Version="0.2.26" />
     </ItemGroup>
 
     <ItemGroup>
-      <Resource Include="Resources\Iconx*.png" />
-      <Resource Include="Resources\app.ico" />
+      <AwAUIGlobalStylesheet Include="Styles\app.css" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Include="Resources\Iconx24.png" LogicalName="Borderless.Iconx24.png" />
+      <EmbeddedResource Include="Resources\Iconx256.png" LogicalName="Borderless.Iconx256.png" />
     </ItemGroup>
 
 </Project>

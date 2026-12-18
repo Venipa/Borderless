@@ -1,0 +1,142 @@
+.shell {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    color: var(--aw-text);
+}
+
+.titlebar {
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 4px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand-title {
+    font-size: 14px;
+}
+
+.titlebar-drag {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.caption-buttons {
+    display: flex;
+    align-self: flex-start;
+}
+
+.frame {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: row;
+}
+
+.pane {
+    width: 228px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+}
+
+.pane-compact {
+    width: 48px;
+}
+
+.pane-fill {
+    flex: 1;
+}
+
+.pane-separator {
+    height: 1px;
+    margin: 4px;
+    background-color: var(--aw-border);
+}
+
+/* Fluent selection pill on the left edge. */
+
+.nav-text {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0;
+    min-width: 0;
+}
+
+.nav-sub {
+    font-size: 12px;
+    color: var(--aw-text-muted);
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--aw-layer);
+    border-top-left-radius: 12px;
+    border-left: 1px solid var(--aw-layer-edge);
+    border-top: 1px solid var(--aw-layer-edge);
+}
+
+.editor-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Scrim covers the whole window (behind the panel too), so nothing shows through while the panel slides in. */
+.editor-scrim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: scrim-in 250ms ease-out;
+}
+
+.editor-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    width: 640px;
+    display: flex;
+    flex-direction: column;
+    background-color: #202020;
+    /* Barely visible elevation edge. */
+    border-left: 1px solid rgba(255, 255, 255, 0.008);
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    animation: panel-in 250ms cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+.closing .editor-scrim {
+    animation: scrim-out 180ms ease-in forwards;
+}
+
+.closing .editor-panel {
+    animation: panel-out 180ms cubic-bezier(0.7, 0, 1, 0.5) forwards;
+}
+
+@keyframes panel-in { from { transform: translateX(640px); } to { transform: translateX(0); } }
+@keyframes panel-out { from { transform: translateX(0); } to { transform: translateX(640px); } }
+@keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scrim-out { from { opacity: 1; } to { opacity: 0; } }

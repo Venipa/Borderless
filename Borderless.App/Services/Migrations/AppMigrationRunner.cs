@@ -52,7 +52,7 @@ public sealed class AppMigrationRunner
         try
         {
             var json = File.ReadAllText(_statePath);
-            return JsonSerializer.Deserialize<AppMigrationState>(json, AppJson.IndentedCamelCase)
+            return JsonSerializer.Deserialize(json, AppJson.Default.AppMigrationState)
                    ?? new AppMigrationState();
         }
         catch
@@ -63,7 +63,7 @@ public sealed class AppMigrationRunner
 
     private void SaveState(AppMigrationState state)
     {
-        var json = JsonSerializer.Serialize(state, AppJson.IndentedCamelCase);
+        var json = JsonSerializer.Serialize(state, AppJson.Default.AppMigrationState);
         File.WriteAllText(_statePath, json);
     }
 

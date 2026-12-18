@@ -1,0 +1,19 @@
+---
+title: AwAUI reference
+description: Project notes for the AwAUI UI layer
+---
+The UI uses **AwAUI 0.2.26** (`AwAUI/AwAUI`): a self-drawn C# UI engine with `.awaui` components, CSS and a Fluent theme.
+
+- GitHub: https://github.com/AwAUI/AwAUI
+- NuGet: `AwAUI`, `AwAUI.Markup` (the `.awaui` compiler), `AwAUI.Desktop.Windows`. Bump all three together; the library is pre-1.0.
+- Build needs the .NET 11 SDK (`global.json`): the markup generator needs Roslyn 5.12. The app targets .NET 10.
+
+Project conventions:
+
+- Views live in `Borderless.App/Views/*.awaui` with a `.awaui.cs` code-behind and a scoped `.awaui.css`.
+- View models stay CommunityToolkit.Mvvm. `Helpers/UiRefresh` re-renders every subscribed component when anything in the view-model graph changes, and each view subscribes in `OnMount`.
+- UI-thread work goes through `Helpers/UiDispatch`.
+- Scoped CSS only reaches elements written in that component's markup. Styles for control roots (`Button`, `TextBox` …) or nodes built in C# go in `Styles/app.css`.
+- `<ToolTip>` must wrap exactly one built-in element (`div`, `span`, `text`, `img`, `button`, `input`).
+- Icons: Lucide SVGs embedded in `Helpers/Icons.cs`.
+- Panels are wrapped in `Views/Guarded` (an error boundary with Retry), so one crashing view does not take down the window.

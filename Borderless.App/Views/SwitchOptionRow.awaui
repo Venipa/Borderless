@@ -1,0 +1,20 @@
+<div class="@(IsEnabled ? "sor" : "sor sor-disabled")" @onclick="Toggle">
+    <div class="sor-text">
+        <div class="sor-head">
+            <text class="sor-title">@Title</text>
+        </div>
+        @if (!string.IsNullOrEmpty(Description))
+        {
+            <text class="muted sor-desc">@Description</text>
+        }
+    </div>
+    @if (!string.IsNullOrEmpty(InfoTip))
+    {
+        <ToolTip Content="@InfoTip" Side="Side.Left">
+            <span class="sor-info" @onclick="Swallow"><Svg Document="@Icons.Info" Class="ico-sm" /></span>
+        </ToolTip>
+    }
+    <div class="sor-switch" @onclick="Swallow">
+        <ToggleSwitch IsChecked="@IsChecked" IsEnabled="@IsEnabled" IsCheckedChanged="v => IsCheckedChanged?.Invoke(v)" />
+    </div>
+</div>

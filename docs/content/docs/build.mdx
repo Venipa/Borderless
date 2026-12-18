@@ -8,10 +8,12 @@ dotnet build Borderless.App/Borderless.App.csproj -c Release
 dotnet run --project Borderless.App/Borderless.App.csproj -c Release
 ```
 
-## Publish (framework-dependent)
+## Publish (NativeAOT)
+
+One self-contained exe; needs the Visual Studio "Desktop development with C++" workload.
 
 ```bash
-dotnet publish Borderless.App/Borderless.App.csproj -c Release -r win-x64 --self-contained false -o publish
+dotnet publish Borderless.App/Borderless.App.csproj -c Release -r win-x64 -o publish
 ```
 
 ## Inno Setup

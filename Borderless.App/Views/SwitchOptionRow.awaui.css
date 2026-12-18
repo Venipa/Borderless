@@ -1,0 +1,61 @@
+.sor {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.sor:last-child {
+    margin-bottom: 0;
+}
+
+.sor-disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.sor-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sor-head {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+}
+
+.sor-title {
+    font-size: 14px;
+}
+
+/* 28px help hit-area just left of the switch. */
+.sor-info {
+    width: 28px;
+    height: 28px;
+    margin-right: -8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+    color: var(--aw-text-muted);
+}
+
+/* Tertiary text, 10px. */
+.sor-desc {
+    white-space: normal;
+    font-size: 10px;
+    line-height: 13px;
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.545);
+}
+
+.sor-switch {
+    display: flex;
+    flex-shrink: 0;
+}

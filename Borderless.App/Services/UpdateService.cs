@@ -4,8 +4,6 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Windows;
-using System.Windows.Interop;
 using Borderless.App.Helpers;
 using Borderless.App.Localization;
 #if DISTRIBUTION_STORE
@@ -47,11 +45,6 @@ public sealed class UpdateCheckResult
 /// </summary>
 public sealed class UpdateService : IDisposable
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true
-    };
-
     private readonly HttpClient _http;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly object _pendingGate = new();
@@ -210,7 +203,7 @@ public sealed class UpdateService : IDisposable
 
         if (shutdownApp)
         {
-            _ = UiDispatch.InvokeAsync(() => Application.Current.Shutdown());
+            _ = UiDispatch.InvokeAsync(BorderlessApp.Shutdown);
         }
     }
 
@@ -291,13 +284,12 @@ public sealed class UpdateService : IDisposable
         var context = StoreContext.GetDefault();
         await UiDispatch.InvokeAsync(() =>
         {
-            var window = Application.Current?.MainWindow;
-            if (window is null)
+            var hwnd = BorderlessApp.MainWindowHandle;
+            if (hwnd == IntPtr.Zero)
             {
                 return;
             }
 
-            var hwnd = new WindowInteropHelper(window).EnsureHandle();
             WinRT.Interop.InitializeWithWindow.Initialize(context, hwnd);
         }).ConfigureAwait(false);
 
@@ -326,7 +318,7 @@ public sealed class UpdateService : IDisposable
             response.EnsureSuccessStatusCode();
             await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken)
                 .ConfigureAwait(false);
-            var release = await JsonSerializer.DeserializeAsync<GitHubRelease>(stream, JsonOptions, cancellationToken)
+            var release = await JsonSerializer.DeserializeAsync(stream, GitHubJson.Default.GitHubRelease, cancellationToken)
                 .ConfigureAwait(false);
 
             if (release is null || string.IsNullOrWhiteSpace(release.TagName))
@@ -423,7 +415,7 @@ public sealed class UpdateService : IDisposable
             ?.BrowserDownloadUrl;
     }
 
-    private sealed class GitHubRelease
+    internal sealed class GitHubRelease
     {
         [JsonPropertyName("tag_name")]
         public string? TagName { get; set; }
@@ -441,7 +433,7 @@ public sealed class UpdateService : IDisposable
         public List<GitHubAsset>? Assets { get; set; }
     }
 
-    private sealed class GitHubAsset
+    internal sealed class GitHubAsset
     {
         [JsonPropertyName("name")]
         public string? Name { get; set; }
@@ -467,3 +459,9 @@ public sealed class UpdateService : IDisposable
         });
     }
 }
+
+#if !DISTRIBUTION_STORE
+[JsonSourceGenerationOptions(PropertyNameCaseInsensitive = true)]
+[JsonSerializable(typeof(UpdateService.GitHubRelease))]
+internal sealed partial class GitHubJson : JsonSerializerContext;
+#endif

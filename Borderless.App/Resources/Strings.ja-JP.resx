@@ -147,4 +147,10 @@
   <data name="TrayShow" xml:space="preserve"><value>表示</value></data>
   <data name="TrayHide" xml:space="preserve"><value>非表示</value></data>
   <data name="TrayQuit" xml:space="preserve"><value>終了</value></data>
+  <data name="RulesGroupActive" xml:space="preserve">
+    <value>動作中</value>
+  </data>
+  <data name="RulesGroupInactive" xml:space="preserve">
+    <value>停止中</value>
+  </data>
 </root>

@@ -28,7 +28,7 @@ public sealed class SettingsStore
         try
         {
             var json = File.ReadAllText(_filePath);
-            return JsonSerializer.Deserialize<AppSettings>(json, AppJson.IndentedCamelCase) ?? new AppSettings();
+            return JsonSerializer.Deserialize(json, AppJson.Default.AppSettings) ?? new AppSettings();
         }
         catch
         {
@@ -38,7 +38,7 @@ public sealed class SettingsStore
 
     public void Save(AppSettings settings)
     {
-        var json = JsonSerializer.Serialize(settings, AppJson.IndentedCamelCase);
+        var json = JsonSerializer.Serialize(settings, AppJson.Default.AppSettings);
         File.WriteAllText(_filePath, json);
     }
 }

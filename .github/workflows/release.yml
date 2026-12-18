@@ -34,7 +34,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "9.0.x"
+          global-json-file: global.json
 
       - name: Publish
         shell: pwsh
@@ -62,17 +62,13 @@ jobs:
           Write-Host "GitHubRepository=$repo"
           Write-Host "UpdateReleasesApiUrl=$releasesApi"
 
-          # Framework-dependent (needs .NET 9 Desktop Runtime) — setup + standard zip
+          # NativeAOT (PublishAot in the csproj): one self-contained exe, no .NET runtime needed.
+          # "bundled" is the same build, kept under its old asset name for older updaters.
           dotnet publish Borderless.App/Borderless.App.csproj `
             @common `
-            --self-contained false `
             -o publish
-
-          # Self-contained — bundled zip only
-          dotnet publish Borderless.App/Borderless.App.csproj `
-            @common `
-            --self-contained true `
-            -o publish-bundled
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE" }
+          Copy-Item publish publish-bundled -Recurse -Force
 
       - name: Ensure VERSION + update.json
         shell: pwsh

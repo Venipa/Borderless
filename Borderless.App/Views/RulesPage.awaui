@@ -1,0 +1,96 @@
+<div class="page rules-page">
+    <text class="page-title">@Loc.Get("ProcessRulesTitle")</text>
+    <text class="page-caption">@Loc.Get("ProcessRulesSubtitle")</text>
+
+    @if (Vm.HasRules)
+    {
+        <TextBox Class="rules-search"
+                 Text="@Vm.RulesSearchText"
+                 TextChanged="v => Vm.RulesSearchText = v"
+                 Watermark="@Loc.Get("SearchRulesPlaceholder")"
+                 InnerLeftContent="@SearchIcon"
+                 InnerRightContent="@ClearButton()" />
+        <div class="divider"></div>
+    }
+
+    <div class="rules-body">
+        @if (Vm.HasVisibleRules)
+        {
+            <ScrollViewer Class="rules-scroll" ScrollController="@_wheel.Controller">
+                <div class="rules-list" @onwheel="_wheel.OnWheel">
+                    @{ var index = 0; }
+                    @foreach (var group in Groups())
+                    {
+                        <text class="rules-group" @key="group.Key">@($"{Loc.Get(group.Key)}  ·  {group.Rules.Count}")</text>
+                        @foreach (var rule in group.Rules)
+                        {
+                            <div class="rule-row" @key="rule.Id" style="@RowDelay(index++)" @onclick="() => Vm.OpenEditEditor(rule)">
+                                <div class="rule-status">
+                                    @if (rule.IsEnabled)
+                                    {
+                                        <ToolTip Content="@StatusTooltip(rule.LiveStatus)">
+                                            <div class="status-pill" style="@StatusStyle(rule.LiveStatus)"></div>
+                                        </ToolTip>
+                                    }
+                                    else
+                                    {
+                                        <ToolTip Content="@Loc.Get("RuleStatusDisabled")">
+                                            <span class="icon-wrap"><Svg Document="@Icons.Ban" Class="ico-sm disabled-icon" /></span>
+                                        </ToolTip>
+                                    }
+                                </div>
+                                <div class="rule-text">
+                                    <text class="rule-name">@rule.DisplayName</text>
+                                    <text class="rule-sub">@($"{Dash(rule.ExecutableName)}  ·  {Dash(rule.WindowTitle)}")</text>
+                                </div>
+                                <div class="rule-features">
+                                    @Feature(rule.IsBorderless, Icons.Monitor, "BadgeBorderless")
+                                    @Feature(rule.IsAlwaysOnTop, Icons.Pin, "BadgeAlwaysOnTop")
+                                    @Feature(rule.IsExpandToScreen, Icons.Maximize, "BadgeExpandToScreen")
+                                    @Feature(rule.MuteInBackground, Icons.VolumeX, "BadgeMuteBackground")
+                                    @Feature(rule.LockCursor, Icons.Lock, "BadgeLockCursor")
+                                    @Feature(rule.HideCursor, Icons.MousePointerBan, "BadgeHideCursor")
+                                    @Feature(rule.RemoveGameMenus, Icons.ListX, "BadgeRemoveGameMenus")
+                                </div>
+                                <ToolTip Content="@Loc.Get("DeleteRuleTooltip")">
+                                    <div class="rule-delete">
+                                        <Button Class="icon-btn" AriaLabel="@Loc.Get("DeleteRuleTooltip")" @onclick="e => DeleteRule(e, rule)">
+                                            <Svg Document="@Icons.Trash" Class="ico" />
+                                        </Button>
+                                    </div>
+                                </ToolTip>
+                            </div>
+                        }
+                    }
+                </div>
+            </ScrollViewer>
+        }
+
+        @if (Vm.ShowRulesEmpty)
+        {
+            <div class="empty">
+                <text class="section-label">@Loc.Get("EmptyTitle")</text>
+                <text class="muted">@Loc.Get("EmptySubtitle")</text>
+            </div>
+        }
+
+        @if (Vm.ShowSearchEmpty)
+        {
+            <div class="empty">
+                <text class="section-label">@Loc.Get("SearchEmptyTitle")</text>
+                <text class="muted">@Loc.Get("SearchEmptySubtitle")</text>
+            </div>
+        }
+
+        @if (Vm.ShowAddButton)
+        {
+            <ToolTip Content="@Loc.Get("AddRuleTooltip")" Side="Side.Left">
+                <div class="add-rule-wrap">
+                    <Button Class="add-rule" AriaLabel="@Loc.Get("AddRuleTooltip")" @onclick="() => Vm.OpenAddEditor()">
+                        <Svg Document="@Icons.Plus" Class="add-rule-icon" />
+                    </Button>
+                </div>
+            </ToolTip>
+        }
+    </div>
+</div>

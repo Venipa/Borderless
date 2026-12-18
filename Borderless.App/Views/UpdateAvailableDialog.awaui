@@ -1,0 +1,29 @@
+<div class="update-window">
+    <div class="dialog-titlebar">
+        <div class="titlebar-fill" data-window-region="caption" @onpointerdown="OnDragStart">
+            <text class="dialog-title">@Loc.Get("UpdateWindowTitle")</text>
+        </div>
+        <div data-window-region="client">
+            <Button Class="caption-btn caption-close" data-window-region="close" AriaLabel="@Loc.Get("UpdateWindowCancel")" @onclick="() => Done(UpdatePromptResult.Cancel)">
+                <Svg Document="@Icons.X" Class="ico" />
+            </Button>
+        </div>
+    </div>
+    <div class="update-dialog" @onkeydown="OnKey">
+        <text class="update-headline">@Loc.Get("UpdateWindowHeadline")</text>
+        <text class="muted">@VersionLine</text>
+        @if (!string.IsNullOrWhiteSpace(ReleaseTitle))
+        {
+            <text class="section-label release-title">@ReleaseTitle</text>
+        }
+        <text class="section-label notes-header">@Loc.Get("UpdateWindowNotesHeader")</text>
+        <ScrollViewer Class="update-notes" ScrollController="@_wheel.Controller">
+            <div @onwheel="_wheel.OnWheel"><SelectableTextBlock Text="@Notes" /></div>
+        </ScrollViewer>
+        <div class="update-actions">
+            <Button @onclick="() => Done(UpdatePromptResult.Cancel)">@Loc.Get("UpdateWindowCancel")</Button>
+            <Button @onclick="() => Done(UpdatePromptResult.InstallAfterExit)">@Loc.Get("UpdateWindowInstallAfterExit")</Button>
+            <Button IsAccent="true" @onclick="() => Done(UpdatePromptResult.DownloadNow)">@Loc.Get("UpdateWindowDownload")</Button>
+        </div>
+    </div>
+</div>

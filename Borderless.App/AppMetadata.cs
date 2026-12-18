@@ -10,11 +10,6 @@ namespace Borderless.App;
 /// </summary>
 public static class AppMetadata
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true
-    };
-
     private static UpdateEndpointConfig? _endpoints;
 
     public static string Author => BuildInfo.Author;
@@ -70,7 +65,7 @@ public static class AppMetadata
             }
 
             var json = File.ReadAllText(path);
-            return JsonSerializer.Deserialize<UpdateEndpointConfig>(json, JsonOptions)
+            return JsonSerializer.Deserialize(json, EndpointJson.Default.UpdateEndpointConfig)
                 ?? new UpdateEndpointConfig();
         }
         catch
@@ -121,7 +116,7 @@ public static class AppMetadata
         return Version.TryParse(trimmed, out version!);
     }
 
-    private sealed class UpdateEndpointConfig
+    internal sealed class UpdateEndpointConfig
     {
         [JsonPropertyName("repository")]
         public string? Repository { get; set; }
@@ -136,3 +131,7 @@ public static class AppMetadata
         public string? RepositoryUrl { get; set; }
     }
 }
+
+[JsonSourceGenerationOptions(PropertyNameCaseInsensitive = true)]
+[JsonSerializable(typeof(AppMetadata.UpdateEndpointConfig))]
+internal sealed partial class EndpointJson : JsonSerializerContext;

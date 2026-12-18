@@ -1,0 +1,640 @@
+/* Shared look for all views (Fluent dark tokens from AwAUI.Themes.Fluent). */
+:root:root[data-aw-fluent] {
+    /* Windows 11 type: Segoe UI Variable, falling back to Segoe UI on Windows 10. */
+    --aw-font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+
+    /* WinUI 3 dark tokens. AwAUI's defaults are opaque greys that hide Mica; these are the
+       translucent layers WinUI uses, so the wallpaper tint shows through. */
+    --aw-text: #ffffff;
+    /* Rounder than WinUI's 4px: controls 6, list rows 8, flyouts 10, cards/surfaces 12 (concentric with 4px insets). */
+    --aw-radius: 6px;
+    --aw-text-muted: rgba(255, 255, 255, 0.786);     /* TextFillColorSecondary */
+    --aw-surface: rgba(255, 255, 255, 0.051);        /* CardBackgroundFillColorDefault */
+    --aw-border: rgba(255, 255, 255, 0.084);         /* DividerStrokeColorDefault */
+    --aw-control: rgba(255, 255, 255, 0.061);        /* ControlFillColorDefault */
+    --aw-control-hover: rgba(255, 255, 255, 0.084);  /* ControlFillColorSecondary */
+    --aw-control-pressed: rgba(255, 255, 255, 0.033);/* ControlFillColorTertiary */
+    --aw-control-edge: rgba(255, 255, 255, 0.07);    /* ControlStrokeColorDefault */
+    --aw-input-edge: rgba(255, 255, 255, 0.545);     /* ControlStrongStrokeColorDefault */
+    --aw-disabled-surface: rgba(255, 255, 255, 0.042);
+    --aw-disabled-border: rgba(255, 255, 255, 0.07);
+    --aw-disabled-text: rgba(255, 255, 255, 0.363);  /* TextFillColorDisabled */
+    --aw-subtle-hover: rgba(255, 255, 255, 0.061);   /* SubtleFillColorSecondary */
+    --aw-subtle-pressed: rgba(255, 255, 255, 0.042); /* SubtleFillColorTertiary */
+    --aw-layer: rgba(58, 58, 58, 0.3);               /* LayerFillColorDefault: #282828 over the #202020 pane */
+    --aw-layer-edge: rgba(0, 0, 0, 0.1);             /* CardStrokeColorDefault */
+    --bl-flyout: #2c2c2c;                            /* AcrylicInAppFillColorDefault, opaque */
+    --bl-flyout-edge: rgba(117, 117, 117, 0.4);      /* SurfaceStrokeColorFlyout */
+}
+
+/* Popups must stay opaque: AwAUI paints them with the translucent control/surface fills set above. */
+.aw-combobox-popup,
+.aw-autocomplete-box-popup,
+.aw-menu-content {
+    background: var(--bl-flyout);
+    border: 1px solid var(--bl-flyout-edge);
+    border-radius: 10px;
+    padding: 4px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.26);
+}
+
+.aw-combobox-item,
+.aw-menu-flyout-item {
+    border-radius: 6px;
+}
+
+.aw-combobox-item[data-highlighted],
+.aw-menu-flyout-item:not(:disabled):is(:hover, :focus) {
+    background: var(--aw-subtle-hover);
+}
+
+/* WinUI selected list item: subtle fill + accent pill on the left, white text (AwAUI: accent text + accent box). */
+.aw-combobox-item {
+    position: relative;
+}
+
+.aw-combobox-item[aria-selected="true"] {
+    color: var(--aw-text);
+    border-color: transparent;
+    background: var(--aw-subtle-hover);
+}
+
+.aw-combobox-item[aria-selected="true"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 16px;
+    margin-top: -8px;
+    border-radius: 2px;
+    background-color: var(--aw-accent);
+}
+
+.aw-tooltip[part="content"] {
+    background-color: var(--bl-flyout);
+    border: 1px solid var(--bl-flyout-edge);
+    border-radius: 6px;
+    font-size: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.26);
+}
+
+/* Fluent keyboard focus: white 2px ring (FocusStrokeColorOuter), not the accent. */
+:is(.aw-button, .aw-toggle-switch, .aw-checkbox, .aw-radio-button, .aw-hyperlink-button, .aw-combobox, .nav-item, .rule-row):focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 1px;
+}
+
+/* WinUI button text: Regular weight (theme uses 600), and lift the label 1px. Segoe UI's tall ascent puts glyphs
+   ~1px below the box centre in a 20px line box. */
+.aw-button {
+    font-weight: 400;
+    padding-top: var(--aw-control-padding-y);
+    padding-bottom: calc(var(--aw-control-padding-y) + 2px);
+}
+
+/* WinUI buttons: soft elevation edge, not AwAUI's strong input underline. Accent buttons keep their fill edge. */
+.aw-button:not(.accent):not([data-state="on"]) {
+    border-color: rgba(255, 255, 255, 0.094);
+    border-bottom-color: var(--aw-control-edge);
+}
+
+.aw-button:not(.accent):not([data-state="on"]):active {
+    color: var(--aw-text-muted);
+}
+
+/* WinUI dark scrollbar: thin, strong-stroke thumb on a clear track (AwAUI's classic bar is light grey). */
+:root,
+.aw-scroll-viewer {
+    scrollbar-color: rgba(255, 255, 255, 0.545) transparent;
+}
+
+/* WinUI text field focus: darker fill + accent underline, no outline ring. */
+/* Text box: subtle 1px bottom edge at rest, 2px accent line only on focus; 34px tall. */
+.aw-textbox {
+    min-height: 34px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 1px;
+}
+
+.aw-textbox:focus-within {
+    border-bottom-width: 2px;
+    padding-bottom: 0;
+    outline: none;
+    background-color: rgba(30, 30, 30, 0.7);  /* ControlFillColorInputActive */
+}
+
+/* Toggle switch: slide the thumb instead of jumping (no overshoot), grow it on hover like WinUI. */
+.aw-toggle-switch > [part="indicator"] {
+    justify-content: flex-start;
+    transition: background-color 83ms ease-out, border-color 83ms ease-out;
+}
+
+.aw-toggle-switch > [part="indicator"] > [part="thumb"] {
+    transition: transform 167ms cubic-bezier(0.1, 0.9, 0.2, 1), width 83ms ease-out, height 83ms ease-out;
+}
+
+.aw-toggle-switch[data-state="checked"] > [part="indicator"] {
+    justify-content: flex-start;
+}
+
+.aw-toggle-switch[data-state="checked"] > [part="indicator"] > [part="thumb"] {
+    transform: translateX(20px);
+}
+
+.aw-toggle-switch:hover > [part="indicator"] > [part="thumb"] {
+    width: 14px;
+    height: 14px;
+}
+
+.aw-toggle-switch[data-state="checked"]:hover > [part="indicator"] > [part="thumb"] {
+    transform: translateX(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page,
+    .rule-row,
+    .nav-item.active::before,
+    .editor-panel,
+    .editor-scrim {
+        animation: none;
+    }
+}
+
+:root {
+    background-color: transparent;
+    color: var(--aw-text);
+    font-family: var(--aw-font-family);
+    font-size: var(--aw-font-size);
+}
+
+/* Fluent entrance: pages slide up and fade in on navigation (WinUI uses ~167-250ms). */
+.page {
+    animation: page-in 200ms cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+@keyframes page-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ico {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.ico-sm {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 16px 24px 24px 24px;
+}
+
+/* Scrolling page: the ScrollViewer fills the page, the body carries the padding. */
+.page-flush {
+    padding: 0;
+}
+
+.page-scroll {
+    flex: 1;
+    min-height: 0;
+}
+
+.page-body {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 24px 24px 24px;
+}
+
+.divider.page-divider {
+    margin: 14px 0 16px 0;
+}
+
+.group-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+}
+
+.group-card + .group-title {
+    margin-top: 10px;
+}
+
+.page-title {
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 600;
+    color: var(--aw-text);
+}
+
+.page-caption {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 16px; /* Fluent Caption 12/16 */
+    color: var(--aw-text-muted);
+}
+
+.section-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--aw-text);
+}
+
+.muted {
+    color: var(--aw-text-muted);
+    font-size: 12px;
+}
+
+.divider {
+    height: 1px;
+    min-height: 1px;
+    width: 100%;
+    flex-shrink: 0;
+    background-color: var(--aw-border);
+    margin: 0 0 8px 0;
+}
+
+/* Outlined group card. */
+.group-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--aw-border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+/* Icon-only transparent button. */
+.icon-btn {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.guard-error {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px;
+}
+
+.guard-retry {
+    align-self: flex-start;
+    margin-top: 6px;
+}
+
+/* Rules below style AwAUI control roots or nodes built in C#: scoped .awaui.css does not reach them. */
+
+.pane-toggle {
+    width: 40px;
+    height: 32px;
+}
+
+.caption-btn {
+    width: 44px;
+    height: 32px;
+    align-self: flex-start;
+    min-width: 44px;
+    border-radius: 0;
+    border-color: transparent;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.caption-close:hover {
+    background-color: #c42b1c;
+    color: #ffffff;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-height: 36px;
+    padding: 0 12px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-item:hover {
+    background-color: var(--aw-subtle-hover);
+}
+
+.nav-item.active {
+    background-color: var(--aw-subtle-hover);
+}
+
+.nav-item.active:hover {
+    background-color: var(--aw-subtle-pressed);
+}
+
+.nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 2px;
+    background-color: var(--aw-accent);
+}
+
+.nav-label {
+    font-size: 14px;
+}
+
+.add-rule {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.caption-btn,
+.icon-btn,
+.add-rule {
+    border-width: 0;
+}
+
+/* Toggle pill: subtle surface, accent when on. */
+.pill-toggle {
+    height: 36px;
+    min-width: 36px;
+    padding: 0 12px 4px 12px; /* label sits above the bottom indicator */
+    border-radius: var(--aw-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-width: 1px;
+}
+
+/* On = neutral surface + accent pill on the bottom edge, not a filled button. */
+.pill-toggle {
+    position: relative;
+    transition: background-color 83ms ease-out;
+}
+
+.pill-toggle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 32px;
+    height: 3px;
+    margin-left: -16px;
+    border-radius: 2px 2px 0 0;
+    background-color: var(--aw-disabled-text);
+    transition: background-color 167ms ease-out;
+}
+
+.pill-regex::after {
+    width: 16px;
+    margin-left: -8px;
+}
+
+.pill-toggle.pill-toggle[data-state="on"] {
+    background-color: var(--aw-control);
+    border-color: var(--aw-border);
+    color: var(--aw-text);
+}
+
+.pill-toggle.pill-toggle[data-state="on"]:hover {
+    background-color: var(--aw-control-hover);
+}
+
+.pill-toggle[data-state="on"]::after {
+    background-color: var(--aw-accent);
+}
+
+.pill-enabled {
+    width: 168px;
+}
+
+.pill-regex {
+    width: 36px;
+    padding: 0;
+}
+
+.foot-btn {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 14px 2px 14px;
+    margin-left: 8px;
+}
+
+/* ScrollViewer roots: scoped CSS can't reach them. The editor body grows so the footer stays at the bottom. */
+.editor-scroll {
+    flex: 1;
+    min-height: 0;
+}
+
+.picker-scroll {
+    max-height: 278px;
+}
+
+/* Compact switch rows: 20px switch box. */
+.sor-switch .aw-toggle-switch {
+    min-height: 20px;
+    height: 20px;
+}
+
+/* Rules search (TextBox root: scoped CSS can't reach it). 12px below the caption, 12px above the divider. */
+.rules-search {
+    margin: 12px 0 12px 0;
+    flex-shrink: 0;
+}
+
+/* Row delete: 28px transparent button with a faint elevation edge. */
+.rule-delete .icon-btn {
+    width: 28px;
+    height: 26px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.07);
+    border-bottom-color: rgba(255, 255, 255, 0.09);
+    border-radius: var(--aw-radius);
+}
+
+.rule-delete .icon-btn:hover {
+    background-color: var(--aw-subtle-hover);
+}
+
+.rule-delete .icon-btn:active {
+    background-color: var(--aw-subtle-pressed);
+    color: var(--aw-text-muted);
+}
+
+/* Editor close button: transparent with a faint edge. */
+.head-close .icon-btn {
+    width: 36px;
+    height: 32px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.07);
+    border-radius: var(--aw-radius);
+}
+
+/* Update dialog notes (ScrollViewer root: must be global). */
+.update-notes {
+    flex: 1;
+    min-height: 0;
+    border: 1px solid var(--aw-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    background-color: var(--aw-surface);
+}
+
+/* Interaction states (WinUI timings: 83ms fast, 167ms normal). */
+.nav-item {
+    transition: background-color 83ms ease-out;
+}
+
+.nav-item:active {
+    background-color: var(--aw-subtle-pressed);
+    color: var(--aw-text-muted);
+}
+
+.nav-item.active::before {
+    animation: nav-pill-in 167ms cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+@keyframes nav-pill-in {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+.caption-btn {
+    transition: background-color 83ms ease-out;
+}
+
+.caption-btn:hover {
+    background-color: var(--aw-subtle-hover);
+}
+
+.caption-btn.caption-close:hover {
+    background-color: #c42b1c;
+    color: #ffffff;
+}
+
+.caption-btn.caption-close:active {
+    background-color: #c84031;
+}
+
+.add-rule {
+    transition: background-color 83ms ease-out, transform 83ms ease-out;
+}
+
+.add-rule:active {
+    transform: scale(0.96);
+}
+
+/* These target control roots or C#-built nodes, which scoped styles never reach. */
+.rules-scroll {
+    flex: 1;
+    min-height: 0;
+}
+
+.disabled-icon {
+    color: var(--aw-disabled-text);
+}
+
+.add-rule-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.search-icon {
+    width: 16px;
+    height: 16px;
+    margin-left: 1px;
+    color: var(--aw-text); }
+
+.icon-wrap {
+    display: flex;
+}
+
+.feature-icon {
+    color: rgba(255, 255, 255, 0.9); /* thin glyphs need more than TextSecondary to read as secondary */
+}
+
+.brand-icon {
+    width: 16px;
+    height: 16px;
+    margin-left: 6px;
+    margin-right: 8px;
+}
+
+.hl {
+    color: var(--aw-accent);
+    font-weight: 600;
+}
+
+/* Placeholder: a touch softer than secondary text. */
+.aw-textbox > [part="input"]::placeholder {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* TextBox side slots: centre icons vertically (theme leaves them top-aligned). */
+.aw-textbox > :is([part="leading"], [part="trailing"]) {
+    display: flex;
+    align-items: center;
+}
+
+/* ComboBox chevron: thin Fluent chevron (theme draws a heavy 30% wedge). */
+.aw-combobox-indicator {
+    width: 10px;
+    height: 6px;
+    color: var(--aw-text-muted);
+    clip-path: polygon(0 0, 50% 78%, 100% 0, 100% 22%, 50% 100%, 0 22%);
+}
+
+/* Text tracking: AwAUI rounds glyph advances, so text sets ~6% tighter than in other Fluent apps.
+   14px +0.4px, 28px +1.1px (~0.03em), 12px and below +0.2px. */
+:root {
+    letter-spacing: 0.028em;
+}
+
+.page-caption,
+.field-label,
+.rule-sub,
+.sor-desc,
+.nav-sub,
+.muted,
+.rules-group {
+    letter-spacing: 0.015em;
+}
+
+/* Large text: tracking is set per size (the root em value inherits as a fixed px). */
+.page-title {
+    letter-spacing: 1.1px;
+}
+
+/* Caption buttons: Windows' own hinted chrome glyphs (crisp 1px lines), not SVG paths that land on half pixels. */
+.caption-glyph {
+    font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets";
+    font-size: 10px;
+    line-height: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+}

@@ -1,0 +1,156 @@
+@if (Editor is { } ed)
+{
+    <div class="editor" @onkeydown="e => OnKey(ed, e)">
+        <div class="editor-head">
+            <text class="editor-title">@ed.DialogTitle</text>
+            <ToolTip Content="@Loc.Get("Cancel")">
+                <div class="head-close">
+                    <Button Class="icon-btn" AriaLabel="@Loc.Get("Cancel")" @onclick="() => Vm.CloseEditorCommand.Execute(null)">
+                        <Svg Document="@Icons.X" Class="ico" />
+                    </Button>
+                </div>
+            </ToolTip>
+        </div>
+
+        <ScrollViewer Class="editor-scroll" ScrollController="@_wheel.Controller">
+            <div class="editor-body" @onwheel="_wheel.OnWheel">
+                <text class="field-label">@Loc.Get("WindowTitleLabel")</text>
+                <div class="title-row">
+                    <div class="title-box">
+                        <TextBox Ref="_titleInput"
+                                 Text="@ed.WindowTitle"
+                                 TextChanged="v => ed.WindowTitle = v"
+                                 Watermark="@ed.WindowTitlePlaceholder"
+                                 InnerRightContent="@ClearButton(ed.WindowTitle, () => ed.WindowTitle = string.Empty)" />
+                    </div>
+                    <ToolTip Content="@Loc.Get("ToggleTitleRegexTooltip")">
+                        <div class="regex-wrap">
+                            <ToggleButton Class="pill-toggle pill-regex" IsChecked="@ed.UseTitleRegex"
+                                          IsCheckedChanged="v => ed.UseTitleRegex = v">
+                                <Svg Document="@Icons.Braces" Class="ico" />
+                            </ToggleButton>
+                        </div>
+                    </ToolTip>
+                </div>
+
+                <text class="field-label">@Loc.Get("MatchConditionLabel")</text>
+                <ToolTip Content="@ed.MatchConditionToolTip">
+                    <div class="field-block">
+                        <ComboBox ItemsSource="@ed.MatchConditionOptions"
+                                  SelectedIndex="@MatchIndex(ed)"
+                                  SelectedIndexChanged="i => OnMatchChanged(ed, i)"
+                                  ItemText="MatchText" />
+                    </div>
+                </ToolTip>
+
+                <text class="field-label">@Loc.Get("ExecutableNameLabel")</text>
+                <div class="exec-host" @ref="_execHost" @onfocusin="() => _ = OpenPickerAsync(ed, true)" @onfocusout="e => OnExecFocusOut(ed, e)">
+                    <TextBox Text="@ed.ExecutableName"
+                             TextChanged="v => ed.ExecutableName = v"
+                             Watermark="@Loc.Get("ExecutableNamePlaceholder")"
+                             InnerLeftContent="@SearchIcon"
+                             InnerRightContent="@ClearButton(ed.ExecutableName, () => ed.ExecutableName = string.Empty)" />
+                    @if (ed.IsProcessPickerOpen)
+                    {
+                        <div class="picker" @onpointerdown="e => e.PreventDefault()">
+                            <ScrollViewer Class="picker-scroll" ScrollController="@_pickerWheel.Controller">
+                                <div @onwheel="_pickerWheel.OnWheel">
+                                    @foreach (var p in ed.FilteredProcesses)
+                                    {
+                                        <div class="picker-item" @key="p" @onclick="() => ed.SelectProcess(p)">
+                                            @Highlight(p.DisplayText, ed.ExecutableName)
+                                        </div>
+                                    }
+                                </div>
+                            </ScrollViewer>
+                        </div>
+                    }
+                </div>
+
+                <div class="cols">
+                    <div class="col">
+                        <text class="group-title">@Loc.Get("GroupVideo")</text>
+                        <div class="group-card flush">
+                            <SwitchOptionRow Title="@Loc.Get("ToggleBorderless")" InfoTip="@Loc.Get("ToggleBorderlessHint")"
+                                             IsChecked="@ed.IsBorderless" IsCheckedChanged="v => ed.IsBorderless = v" />
+                            <SwitchOptionRow Title="@Loc.Get("ToggleAlwaysOnTop")"
+                                             IsChecked="@ed.IsAlwaysOnTop" IsCheckedChanged="v => ed.IsAlwaysOnTop = v" />
+                            <SwitchOptionRow Title="@Loc.Get("ToggleExpandToScreen")" IsEnabled="@(!ed.UseCustomDimension)"
+                                             IsChecked="@ed.IsExpandToScreen" IsCheckedChanged="v => ed.IsExpandToScreen = v" />
+                            <SwitchOptionRow Title="@Loc.Get("ToggleCustomDimension")" IsEnabled="@(!ed.IsExpandToScreen)"
+                                             IsChecked="@ed.UseCustomDimension" IsCheckedChanged="v => ed.UseCustomDimension = v" />
+                            @if (ed.UseCustomDimension)
+                            {
+                                <div class="dim-row">
+                                    <text class="muted dim-summary">@ed.CustomDimensionSummary</text>
+                                    <Button @onclick="() => ed.EditDimensionDialogCommand.Execute(null)">@Loc.Get("EditDimensions")</Button>
+                                </div>
+                            }
+                        </div>
+
+                        <text class="group-title audio-title">@Loc.Get("GroupAudio")</text>
+                        <div class="group-card flush">
+                            <SwitchOptionRow Title="@Loc.Get("ToggleMuteBackground")"
+                                             IsChecked="@ed.MuteInBackground" IsCheckedChanged="v => ed.MuteInBackground = v" />
+                        </div>
+                    </div>
+                    <div class="col">
+                        <text class="group-title">@Loc.Get("GroupInput")</text>
+                        <div class="group-card flush">
+                            <SwitchOptionRow Title="@Loc.Get("ToggleLockCursor")" Description="@Loc.Get("ToggleLockCursorHint")"
+                                             IsChecked="@ed.LockCursor" IsCheckedChanged="v => ed.LockCursor = v" />
+                            <SwitchOptionRow Title="@Loc.Get("ToggleHideCursor")" Description="@Loc.Get("ToggleHideCursorHint")"
+                                             IsChecked="@ed.HideCursor" IsCheckedChanged="v => ed.HideCursor = v" />
+                            <SwitchOptionRow Title="@Loc.Get("ToggleRemoveGameMenus")" Description="@Loc.Get("ToggleRemoveGameMenusHint")"
+                                             IsChecked="@ed.RemoveGameMenus" IsCheckedChanged="v => ed.RemoveGameMenus = v" />
+                        </div>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(ed.ValidationMessage))
+                {
+                    <text class="validation">@ed.ValidationMessage</text>
+                }
+            </div>
+        </ScrollViewer>
+
+        <div class="editor-foot">
+            <ToggleButton Class="pill-toggle pill-enabled" IsChecked="@ed.IsEnabled" IsCheckedChanged="v => ed.IsEnabled = v">@ed.EnabledToggleLabel</ToggleButton>
+            <div class="foot-sep"></div>
+            <Button Class="foot-btn" @onclick="() => Vm.CloseEditorCommand.Execute(null)">@Loc.Get("Cancel")</Button>
+            <Button Class="foot-btn" IsAccent="true" @onclick="() => Vm.SaveEditorCommand.Execute(null)">@Loc.Get("Save")</Button>
+        </div>
+
+        @if (ed.IsDimensionDialogOpen)
+        {
+            <div class="dim-overlay">
+                <div class="dim-card">
+                    <text class="editor-title">@Loc.Get("CustomDimensionDialogTitle")</text>
+                    <text class="muted dim-sub">@Loc.Get("CustomDimensionDialogSubtitle")</text>
+                    <div class="dim-grid">
+                        <div class="dim-field">
+                            <text class="field-label">@Loc.Get("DimensionX")</text>
+                            <NumericUpDown Value="@ed.DraftX" ValueChanged="v => ed.DraftX = v ?? 0" ShowButtonSpinner="false" />
+                        </div>
+                        <div class="dim-field">
+                            <text class="field-label">@Loc.Get("DimensionY")</text>
+                            <NumericUpDown Value="@ed.DraftY" ValueChanged="v => ed.DraftY = v ?? 0" ShowButtonSpinner="false" />
+                        </div>
+                        <div class="dim-field">
+                            <text class="field-label">@Loc.Get("DimensionWidth")</text>
+                            <NumericUpDown Value="@ed.DraftWidth" ValueChanged="v => ed.DraftWidth = v ?? 0" Minimum="0" ShowButtonSpinner="false" />
+                        </div>
+                        <div class="dim-field">
+                            <text class="field-label">@Loc.Get("DimensionHeight")</text>
+                            <NumericUpDown Value="@ed.DraftHeight" ValueChanged="v => ed.DraftHeight = v ?? 0" Minimum="0" ShowButtonSpinner="false" />
+                        </div>
+                    </div>
+                    <div class="dim-actions">
+                        <Button @onclick="() => ed.CancelDimensionDialogCommand.Execute(null)">@Loc.Get("Cancel")</Button>
+                        <Button IsAccent="true" @onclick="() => ed.SaveDimensionDialogCommand.Execute(null)">@Loc.Get("Save")</Button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

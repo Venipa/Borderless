@@ -1,6 +1,9 @@
+using System.Diagnostics;
+using System.IO;
+using System.Security;
 using System.Security.Principal;
+using System.Text;
 using Microsoft.Win32;
-using Microsoft.Win32.TaskScheduler;
 
 namespace Borderless.App.Services;
 
@@ -42,6 +45,7 @@ public sealed class StartupRegistrationService
         }
     }
 
+    // schtasks.exe + task XML instead of the TaskScheduler package: its COM wrappers cannot run under NativeAOT.
     private static void RegisterLogonTask()
     {
         var exe = Environment.ProcessPath;
@@ -50,37 +54,81 @@ public sealed class StartupRegistrationService
             return;
         }
 
-        using var service = new TaskService();
-        var definition = service.NewTask();
-        definition.RegistrationInfo.Description =
-            "Starts Borderless at user logon with the highest available privileges.";
-        definition.Principal.UserId = WindowsIdentity.GetCurrent().Name;
-        definition.Principal.LogonType = TaskLogonType.InteractiveToken;
-        definition.Principal.RunLevel = TaskRunLevel.Highest;
-        definition.Settings.DisallowStartIfOnBatteries = false;
-        definition.Settings.StopIfGoingOnBatteries = false;
-        definition.Settings.AllowDemandStart = true;
-        definition.Settings.StartWhenAvailable = true;
-        definition.Settings.ExecutionTimeLimit = TimeSpan.Zero;
-        definition.Settings.MultipleInstances = TaskInstancesPolicy.IgnoreNew;
-        definition.Triggers.Add(new LogonTrigger
-        {
-            UserId = WindowsIdentity.GetCurrent().Name
-        });
-        definition.Actions.Add(new ExecAction(exe));
+        var user = SecurityElement.Escape(WindowsIdentity.GetCurrent().Name);
+        var xml = $"""
+            <?xml version="1.0" encoding="UTF-16"?>
+            <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+              <RegistrationInfo>
+                <Description>Starts Borderless at user logon with the highest available privileges.</Description>
+              </RegistrationInfo>
+              <Triggers>
+                <LogonTrigger>
+                  <Enabled>true</Enabled>
+                  <UserId>{user}</UserId>
+                </LogonTrigger>
+              </Triggers>
+              <Principals>
+                <Principal id="Author">
+                  <UserId>{user}</UserId>
+                  <LogonType>InteractiveToken</LogonType>
+                  <RunLevel>HighestAvailable</RunLevel>
+                </Principal>
+              </Principals>
+              <Settings>
+                <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+                <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+                <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+                <AllowStartOnDemand>true</AllowStartOnDemand>
+                <StartWhenAvailable>true</StartWhenAvailable>
+                <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>
+              </Settings>
+              <Actions Context="Author">
+                <Exec>
+                  <Command>{SecurityElement.Escape(exe)}</Command>
+                </Exec>
+              </Actions>
+            </Task>
+            """;
 
-        service.RootFolder.RegisterTaskDefinition(
-            TaskName,
-            definition,
-            TaskCreation.CreateOrUpdate,
-            null,
-            null,
-            TaskLogonType.InteractiveToken);
+        var path = Path.Combine(Path.GetTempPath(), $"borderless-task-{Guid.NewGuid():N}.xml");
+        try
+        {
+            File.WriteAllText(path, xml, Encoding.Unicode); // schtasks /XML wants UTF-16
+            var (code, output) = RunSchtasks("/Create", "/TN", TaskName, "/XML", path, "/F");
+            if (code != 0)
+            {
+                throw new InvalidOperationException($"schtasks /Create failed ({code}): {output}");
+            }
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     private static void UnregisterLogonTask()
     {
-        using var service = new TaskService();
-        service.RootFolder.DeleteTask(TaskName, exceptionOnNotExists: false);
+        // Exit code 1 = task does not exist, which is the goal anyway.
+        _ = RunSchtasks("/Delete", "/TN", TaskName, "/F");
+    }
+
+    private static (int Code, string Output) RunSchtasks(params string[] args)
+    {
+        var info = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "schtasks.exe"))
+        {
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        };
+        foreach (var arg in args)
+        {
+            info.ArgumentList.Add(arg);
+        }
+
+        using var process = Process.Start(info) ?? throw new InvalidOperationException("schtasks.exe did not start");
+        var output = process.StandardOutput.ReadToEnd() + process.StandardError.ReadToEnd();
+        process.WaitForExit();
+        return (process.ExitCode, output.Trim());
     }
 }

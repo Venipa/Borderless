@@ -1,0 +1,53 @@
+<div class="page page-flush">
+    <ScrollViewer Class="page-scroll" ScrollController="@_wheel.Controller">
+        <div class="page-body" @onwheel="_wheel.OnWheel">
+            <text class="page-title">@Loc.Get("DefaultsTitle")</text>
+            <text class="page-caption">@Loc.Get("DefaultsSubtitle")</text>
+            <div class="divider page-divider"></div>
+
+            <text class="group-title">@Loc.Get("MatchConditionLabel")</text>
+            <div class="group-card">
+                <ToolTip Content="@S.DefaultMatchConditionToolTip">
+                    <div class="fill">
+                        <ComboBox ItemsSource="@S.MatchConditionOptions"
+                                  SelectedIndex="@MatchIndex"
+                                  SelectedIndexChanged="OnMatchChanged"
+                                  ItemText="MatchText" />
+                    </div>
+                </ToolTip>
+            </div>
+
+            <text class="group-title">@Loc.Get("GroupVideo")</text>
+            <div class="group-card">
+                <SwitchOptionRow Title="@Loc.Get("ToggleBorderless")" InfoTip="@Loc.Get("ToggleBorderlessHint")"
+                                 IsChecked="@S.DefaultIsBorderless" IsCheckedChanged="v => S.DefaultIsBorderless = v" />
+                <SwitchOptionRow Title="@Loc.Get("ToggleAlwaysOnTop")"
+                                 IsChecked="@S.DefaultIsAlwaysOnTop" IsCheckedChanged="v => S.DefaultIsAlwaysOnTop = v" />
+                <SwitchOptionRow Title="@Loc.Get("ToggleExpandToScreen")"
+                                 IsChecked="@S.DefaultIsExpandToScreen" IsCheckedChanged="v => S.DefaultIsExpandToScreen = v" />
+            </div>
+
+            <text class="group-title">@Loc.Get("GroupInput")</text>
+            <div class="group-card">
+                <SwitchOptionRow Title="@Loc.Get("ToggleLockCursor")" Description="@Loc.Get("ToggleLockCursorHint")"
+                                 IsChecked="@S.DefaultLockCursor" IsCheckedChanged="v => S.DefaultLockCursor = v" />
+                <SwitchOptionRow Title="@Loc.Get("ToggleHideCursor")" Description="@Loc.Get("ToggleHideCursorHint")"
+                                 IsChecked="@S.DefaultHideCursor" IsCheckedChanged="v => S.DefaultHideCursor = v" />
+                <SwitchOptionRow Title="@Loc.Get("ToggleRemoveGameMenus")" Description="@Loc.Get("ToggleRemoveGameMenusHint")"
+                                 IsChecked="@S.DefaultRemoveGameMenus" IsCheckedChanged="v => S.DefaultRemoveGameMenus = v" />
+            </div>
+
+            <text class="group-title">@Loc.Get("GroupAudio")</text>
+            <div class="group-card">
+                <SwitchOptionRow Title="@Loc.Get("ToggleMuteBackground")"
+                                 IsChecked="@S.DefaultMuteInBackground" IsCheckedChanged="v => S.DefaultMuteInBackground = v" />
+            </div>
+
+            <text class="group-title">@Loc.Get("GroupGeneral")</text>
+            <div class="group-card">
+                <SwitchOptionRow Title="@Loc.Get("ToggleRuleEnabled")"
+                                 IsChecked="@S.DefaultIsEnabled" IsCheckedChanged="v => S.DefaultIsEnabled = v" />
+            </div>
+        </div>
+    </ScrollViewer>
+</div>

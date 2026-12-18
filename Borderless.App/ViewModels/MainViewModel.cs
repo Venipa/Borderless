@@ -1,7 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Windows.Data;
 using Borderless.App.Localization;
 using Borderless.App.Models;
 using Borderless.App.Services;
@@ -18,7 +17,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     public ObservableCollection<ProcessRule> Rules { get; } = [];
 
-    public ICollectionView FilteredRules { get; }
+    public IEnumerable<ProcessRule> FilteredRules => Rules.Where(MatchesRulesSearch);
 
     public AppSettingsViewModel Settings { get; }
 
@@ -61,8 +60,6 @@ public sealed partial class MainViewModel : ObservableObject
         _processCatalog = processCatalog;
         Settings = settings;
 
-        FilteredRules = CollectionViewSource.GetDefaultView(Rules);
-        FilteredRules.Filter = MatchesRulesSearch;
         Rules.CollectionChanged += OnRulesCollectionChanged;
         _ruleEngine.RuleStatusesChanged += OnRuleStatusesChanged;
 
@@ -118,7 +115,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     partial void OnRulesSearchTextChanged(string value)
     {
-        FilteredRules.Refresh();
+        OnPropertyChanged(nameof(FilteredRules));
         RefreshRuleVisibility();
     }
 
@@ -237,9 +234,6 @@ public sealed partial class MainViewModel : ObservableObject
         HasRules = Rules.Count > 0;
         HasVisibleRules = Rules.Any(MatchesRulesSearch);
     }
-
-    private bool MatchesRulesSearch(object obj) =>
-        obj is ProcessRule rule && MatchesRulesSearch(rule);
 
     private bool MatchesRulesSearch(ProcessRule rule)
     {

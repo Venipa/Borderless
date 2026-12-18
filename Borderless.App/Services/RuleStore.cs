@@ -31,7 +31,7 @@ public sealed class RuleStore
         try
         {
             var json = File.ReadAllText(_filePath);
-            var rules = JsonSerializer.Deserialize<List<ProcessRule>>(json, AppJson.IndentedCamelCase);
+            var rules = JsonSerializer.Deserialize(json, AppJson.Default.ListProcessRule);
             return rules ?? [];
         }
         catch
@@ -42,7 +42,7 @@ public sealed class RuleStore
 
     public void Save(IEnumerable<ProcessRule> rules)
     {
-        var json = JsonSerializer.Serialize(rules.ToList(), AppJson.IndentedCamelCase);
+        var json = JsonSerializer.Serialize(rules.ToList(), AppJson.Default.ListProcessRule);
         File.WriteAllText(_filePath, json);
     }
 }

@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.Threading;
-using System.Windows.Threading;
 using Borderless.App.Helpers;
 using Borderless.App.Native;
 
@@ -87,7 +86,7 @@ internal sealed class SingleInstanceGuard : IDisposable
             return;
         }
 
-        UiDispatch.Post(_onShowRequested, DispatcherPriority.Normal);
+        UiDispatch.Post(_onShowRequested);
     }
 
     private static void SignalShow()

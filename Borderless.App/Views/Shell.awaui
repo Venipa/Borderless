@@ -1,0 +1,78 @@
+<div class="shell">
+    <div class="titlebar">
+        <div class="brand" data-window-region="client">
+            <Button Class="icon-btn pane-toggle" AriaLabel="@Loc.Get("NavTogglePane")" @onclick="TogglePane">
+                <Svg Document="@Icons.Menu" Class="ico" />
+            </Button>
+        </div>
+        <div class="titlebar-drag" data-window-region="caption" @onpointerdown="OnDragStart">
+            <Svg Document="@Icons.Brand" Class="brand-icon" />
+            <text class="brand-title">@Loc.Get("AppTitle")</text>
+        </div>
+        <div class="caption-buttons" data-window-region="client">
+            <Button Class="caption-btn" data-window-region="minimize" AriaLabel="Minimize" @onclick="Minimize">
+                <text class="caption-glyph">@("\uE921")</text>
+            </Button>
+            <Button Class="caption-btn" data-window-region="maximize" AriaLabel="Maximize" @onclick="ToggleMaximize">
+                <text class="caption-glyph">@("\uE922")</text>
+            </Button>
+            <Button Class="caption-btn caption-close" data-window-region="close" AriaLabel="Close" @onclick="CloseWindow">
+                <text class="caption-glyph">@("\uE8BB")</text>
+            </Button>
+        </div>
+    </div>
+
+    <div class="frame">
+        <div class="@(_paneOpen.Value ? "pane" : "pane pane-compact")" role="navigation">
+            @NavItem(AppSection.Rules, Icons.Monitor, Loc.Get("NavRules"))
+            @NavItem(AppSection.Defaults, Icons.SlidersHorizontal, Loc.Get("NavDefaults"))
+            <div class="pane-fill"></div>
+            @if (Vm.Settings.ShowUpdateHint)
+            {
+                <ToolTip Content="@Vm.Settings.UpdateHintToolTip" Side="Side.Right">
+                    <div class="nav-item update-hint" @onclick="OpenUpdateDialog">
+                        <Svg Document="@Icons.Download" Class="ico" />
+                        @if (_paneOpen.Value)
+                        {
+                            <div class="nav-text">
+                                <text class="nav-label">@Vm.Settings.UpdateHintLabel</text>
+                                <text class="nav-sub">@Loc.Get("UpdateHintSubtitle")</text>
+                            </div>
+                        }
+                    </div>
+                </ToolTip>
+            }
+            <div class="pane-separator"></div>
+            @NavItem(AppSection.Settings, Icons.Settings, Loc.Get("NavSettings"))
+        </div>
+
+        <div class="content">
+            <Guarded @key="Vm.CurrentSection">
+                @if (Vm.CurrentSection == AppSection.Defaults)
+                {
+                    <DefaultsPage />
+                }
+                else if (Vm.CurrentSection == AppSection.Settings)
+                {
+                    <SettingsPage />
+                }
+                else
+                {
+                    <RulesPage />
+                }
+            </Guarded>
+        </div>
+    </div>
+
+    @if (Vm.Editor is not null)
+    {
+        <div class="@(Vm.IsEditorOpen ? "editor-overlay" : "editor-overlay closing")">
+            <div class="editor-scrim" @onclick="() => Vm.CloseEditorCommand.Execute(null)"></div>
+            <div class="editor-panel">
+                <Guarded @key="Vm.Editor">
+                    <RuleEditorSidebar />
+                </Guarded>
+            </div>
+        </div>
+    }
+</div>

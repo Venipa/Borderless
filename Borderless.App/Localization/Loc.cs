@@ -12,7 +12,7 @@ public static class Loc
     private static readonly ResourceManager ResourceManager =
         new("Borderless.App.Resources.Strings", typeof(Loc).Assembly);
 
-    /// <summary>Binding source for XAML; raises when UI culture changes.</summary>
+    /// <summary>Raises when the UI culture changes.</summary>
     public static LocBindingSource Source { get; } = new();
 
     public static string Get(string key)

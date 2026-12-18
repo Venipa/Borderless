@@ -1,6 +1,6 @@
 # <img src="Borderless.App/Resources/Iconx48.png" width="32" height="32" alt="" /> Borderless
 
-[![.NET](https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![C#](https://img.shields.io/badge/C%23-13-239120?logo=csharp&logoColor=white)](https://learn.microsoft.com/dotnet/csharp/)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)](https://github.com/Venipa/Borderless/releases)
 [![Latest release](https://img.shields.io/github/v/release/Venipa/Borderless?label=latest&logo=github)](https://github.com/Venipa/Borderless/releases/latest)
@@ -42,10 +42,10 @@ Windows desktop app that keeps games and other windows in borderless (and relate
 - **Mute** process audio when the window is in the background
 
 ### App
-- Fluent UI ([WPF-UI](https://github.com/lepoco/wpfui)), system tray, start with Windows, close to tray
+- Fluent UI ([AwAUI](https://github.com/AwAUI/AwAUI)), system tray, start with Windows, close to tray
 - **Defaults** page for new-rule presets
 - Optional **GitHub Releases** updater: dialog and/or sidebar hint, download now or install after exit
-- Portable zip, bundled zip, and installer builds
+- Single native exe (NativeAOT), no .NET runtime needed: portable zip, installer and MSIX
 - UI languages: English, German, Spanish, French, Italian, Portuguese, Japanese, Korean, Polish, Ukrainian, Simplified Chinese, Traditional Chinese
 
 ## Docs
@@ -56,15 +56,14 @@ Source lives in [`docs/`](docs/) (Fumadocs + static GitHub Pages).
 
 ## Install
 
-1. Install [.NET 9 Desktop Runtime (x64)](https://aka.ms/dotnet/9.0/windowsdesktop-runtime-win-x64.exe). The plain ".NET Runtime" package is not enough (WPF).
-2. Download the setup from [Releases](https://github.com/Venipa/Borderless/releases/latest).
+1. Download the setup from [Releases](https://github.com/Venipa/Borderless/releases/latest).
 
 | Asset | Notes |
 | --- | --- |
-| `*-win-x64-setup.exe` | Installer (needs Desktop Runtime) |
-| `*-win-x64.zip` | Portable, needs Desktop Runtime |
-| `*-win-x64-bundled.zip` | Portable, self-contained |
-| `*-win-x64.msix` | MSIX (self-contained). Unsigned unless CI signing secrets are set; sideload / trust publisher cert. |
+| `*-win-x64-setup.exe` | Installer |
+| `*-win-x64.zip` | Portable single exe |
+| `*-win-x64-bundled.zip` | Same as the zip (kept for older updaters) |
+| `*-win-x64.msix` | MSIX. Unsigned unless CI signing secrets are set; sideload / trust publisher cert. |
 
 Run as admin so other windows can be restyled.
 
@@ -84,16 +83,16 @@ dotnet build Borderless.App/Borderless.App.csproj -c Release
 dotnet run --project Borderless.App/Borderless.App.csproj -c Release
 ```
 
-Publish (framework-dependent, GitHub channel):
+Publish (NativeAOT single exe, GitHub channel; needs the "Desktop development with C++" workload):
 
 ```bash
-dotnet publish Borderless.App/Borderless.App.csproj -c Release -r win-x64 --self-contained false -p:Distribution=GitHub -o publish
+dotnet publish Borderless.App/Borderless.App.csproj -c Release -r win-x64 -p:Distribution=GitHub -o publish
 ```
 
 Store channel (Microsoft Store updates, no GitHub asset download):
 
 ```bash
-dotnet publish Borderless.App/Borderless.App.csproj -c Release -r win-x64 --self-contained true -p:Distribution=Store -o publish-store
+dotnet publish Borderless.App/Borderless.App.csproj -c Release -r win-x64 -p:Distribution=Store -o publish-store
 ```
 
 Inno Setup:
@@ -126,8 +125,10 @@ Release tags: `vMAJOR.MINOR.PATCH.BUILD` (e.g. `v1.0.0.3`). CI builds them in Gi
 
 ## Stack
 
-- C# / .NET 9 WPF + Windows Forms (tray)
-- [WPF-UI](https://github.com/lepoco/wpfui), CommunityToolkit.Mvvm
+- C# / .NET 10, NativeAOT
+- [AwAUI](https://github.com/AwAUI/AwAUI) (self-drawn UI, Fluent theme, Mica, tray)
+- [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons)
+- CommunityToolkit.Mvvm
 - Inno Setup + MSIX packaging
 
 ## License

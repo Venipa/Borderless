@@ -150,4 +150,22 @@
   <data name="TrayShow" xml:space="preserve"><value>Show</value></data>
   <data name="TrayHide" xml:space="preserve"><value>Hide</value></data>
   <data name="TrayQuit" xml:space="preserve"><value>Quit</value></data>
+  <data name="NavTogglePane" xml:space="preserve">
+    <value>Toggle navigation</value>
+  </data>
+  <data name="ClearSearchTooltip" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+  <data name="ViewErrorTitle" xml:space="preserve">
+    <value>This view ran into a problem.</value>
+  </data>
+  <data name="ViewErrorRetry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="RulesGroupActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="RulesGroupInactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
 </root>

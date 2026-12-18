@@ -93,66 +93,90 @@ public sealed class AudioMuteService : IDisposable
         }
     }
 
-    private static bool TryApplyMute(int processId, bool mute)
+    // Raw COM vtable calls (NativeAOT has no built-in COM interop). Slots per mmdeviceapi.h / audiopolicy.h.
+    private static unsafe bool TryApplyMute(int processId, bool mute)
     {
-        IMMDeviceEnumerator? enumerator = null;
-        IMMDevice? device = null;
-        IAudioSessionManager2? sessionManager = null;
-        IAudioSessionEnumerator? sessionEnumerator = null;
+        var initHr = CoInitializeEx(IntPtr.Zero, CoInitMultithreaded);
+        IntPtr enumerator = 0, device = 0, manager = 0, sessions = 0;
         var applied = false;
-
         try
         {
-            enumerator = (IMMDeviceEnumerator)Activator.CreateInstance(Type.GetTypeFromCLSID(MmDeviceEnumeratorClsid)!)!;
-            if (enumerator.GetDefaultAudioEndpoint(EDataFlow.eRender, ERole.eMultimedia, out device) != 0 || device is null)
+            var clsid = MmDeviceEnumeratorClsid;
+            var iid = MmDeviceEnumeratorIid;
+            if (CoCreateInstance(&clsid, IntPtr.Zero, ClsCtxInProcServer, &iid, &enumerator) != 0)
             {
                 return false;
             }
 
-            var iid = AudioSessionManager2Iid;
-            if (device.Activate(ref iid, ClsCtx.InProcServer, IntPtr.Zero, out var managerObj) != 0)
+            // IMMDeviceEnumerator::GetDefaultAudioEndpoint (slot 4)
+            if (Call<int, int, IntPtr>(enumerator, 4, EDataFlowRender, ERoleMultimedia, &device) != 0 || device == 0)
             {
                 return false;
             }
 
-            sessionManager = (IAudioSessionManager2)managerObj;
-            if (sessionManager.GetSessionEnumerator(out sessionEnumerator) != 0 || sessionEnumerator is null)
+            // IMMDevice::Activate (slot 3)
+            var managerIid = AudioSessionManager2Iid;
+            var activate = (delegate* unmanaged[Stdcall]<IntPtr, Guid*, uint, IntPtr, IntPtr*, int>)Slot(device, 3);
+            if (activate(device, &managerIid, ClsCtxInProcServer, IntPtr.Zero, &manager) != 0 || manager == 0)
             {
                 return false;
             }
 
-            sessionEnumerator.GetCount(out var count);
+            // IAudioSessionManager2::GetSessionEnumerator (slot 5)
+            var getEnum = (delegate* unmanaged[Stdcall]<IntPtr, IntPtr*, int>)Slot(manager, 5);
+            if (getEnum(manager, &sessions) != 0 || sessions == 0)
+            {
+                return false;
+            }
+
+            // IAudioSessionEnumerator::GetCount (3), GetSession (4)
+            var count = 0;
+            _ = ((delegate* unmanaged[Stdcall]<IntPtr, int*, int>)Slot(sessions, 3))(sessions, &count);
+            var getSession = (delegate* unmanaged[Stdcall]<IntPtr, int, IntPtr*, int>)Slot(sessions, 4);
             for (var i = 0; i < count; i++)
             {
-                if (sessionEnumerator.GetSession(i, out var sessionControl) != 0 || sessionControl is null)
+                IntPtr control = 0;
+                if (getSession(sessions, i, &control) != 0 || control == 0)
                 {
                     continue;
                 }
 
+                IntPtr control2 = 0, volume = 0;
                 try
                 {
-                    if (sessionControl is not IAudioSessionControl2 sessionControl2)
+                    var control2Iid = AudioSessionControl2Iid;
+                    if (Marshal.QueryInterface(control, in control2Iid, out control2) != 0)
                     {
                         continue;
                     }
 
-                    if (sessionControl2.GetProcessId(out var sessionPid) != 0 || (int)sessionPid != processId)
+                    // IAudioSessionControl2::GetProcessId (slot 14)
+                    uint sessionPid = 0;
+                    var getPid = (delegate* unmanaged[Stdcall]<IntPtr, uint*, int>)Slot(control2, 14);
+                    if (getPid(control2, &sessionPid) != 0 || (int)sessionPid != processId)
                     {
                         continue;
                     }
 
-                    if (sessionControl is ISimpleAudioVolume volume)
+                    var volumeIid = SimpleAudioVolumeIid;
+                    if (Marshal.QueryInterface(control, in volumeIid, out volume) != 0)
                     {
-                        var eventContext = Guid.Empty;
-                        if (volume.SetMute(mute, ref eventContext) == 0)
-                        {
-                            applied = true;
-                        }
+                        continue;
+                    }
+
+                    // ISimpleAudioVolume::SetMute (slot 5)
+                    var eventContext = Guid.Empty;
+                    var setMute = (delegate* unmanaged[Stdcall]<IntPtr, int, Guid*, int>)Slot(volume, 5);
+                    if (setMute(volume, mute ? 1 : 0, &eventContext) == 0)
+                    {
+                        applied = true;
                     }
                 }
                 finally
                 {
-                    Marshal.ReleaseComObject(sessionControl);
+                    Release(volume);
+                    Release(control2);
+                    Release(control);
                 }
             }
         }
@@ -162,142 +186,50 @@ public sealed class AudioMuteService : IDisposable
         }
         finally
         {
-            if (sessionEnumerator is not null)
+            Release(sessions);
+            Release(manager);
+            Release(device);
+            Release(enumerator);
+            if (initHr >= 0)
             {
-                Marshal.ReleaseComObject(sessionEnumerator);
-            }
-
-            if (sessionManager is not null)
-            {
-                Marshal.ReleaseComObject(sessionManager);
-            }
-
-            if (device is not null)
-            {
-                Marshal.ReleaseComObject(device);
-            }
-
-            if (enumerator is not null)
-            {
-                Marshal.ReleaseComObject(enumerator);
+                CoUninitialize(); // balanced only when this call initialized COM (S_OK / S_FALSE)
             }
         }
 
         return applied;
     }
 
-    private enum EDataFlow
+    private static unsafe IntPtr Slot(IntPtr comObject, int index) => (*(IntPtr**)comObject)[index];
+
+    private static unsafe int Call<T1, T2, T3>(IntPtr comObject, int slot, T1 a, T2 b, T3* c)
+        where T1 : unmanaged
+        where T2 : unmanaged
+        where T3 : unmanaged =>
+        ((delegate* unmanaged[Stdcall]<IntPtr, T1, T2, T3*, int>)Slot(comObject, slot))(comObject, a, b, c);
+
+    private static void Release(IntPtr comObject)
     {
-        eRender = 0,
-        eCapture = 1,
-        eAll = 2
+        if (comObject != 0)
+        {
+            Marshal.Release(comObject);
+        }
     }
 
-    private enum ERole
-    {
-        eConsole = 0,
-        eMultimedia = 1,
-        eCommunications = 2
-    }
+    private const int EDataFlowRender = 0;
+    private const int ERoleMultimedia = 1;
+    private const uint ClsCtxInProcServer = 0x1;
+    private const uint CoInitMultithreaded = 0x0;
 
-    [Flags]
-    private enum ClsCtx
-    {
-        InProcServer = 0x1
-    }
+    private static readonly Guid MmDeviceEnumeratorIid = new("A95664D2-9614-4F35-A746-DE8DB63617E6");
+    private static readonly Guid AudioSessionControl2Iid = new("BFB7FF88-7239-4FC9-8FA2-07C950BE9C6D");
+    private static readonly Guid SimpleAudioVolumeIid = new("87CE5498-68D6-44E5-9215-6DA47EF883D8");
 
-    [ComImport]
-    [Guid("A95664D2-9614-4F35-A746-DE8DB63617E6")]
-    [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IMMDeviceEnumerator
-    {
-        void NotImpl1();
+    [DllImport("ole32.dll")]
+    private static extern unsafe int CoCreateInstance(Guid* clsid, IntPtr outer, uint context, Guid* iid, IntPtr* instance);
 
-        [PreserveSig]
-        int GetDefaultAudioEndpoint(EDataFlow dataFlow, ERole role, out IMMDevice ppDevice);
-    }
+    [DllImport("ole32.dll")]
+    private static extern int CoInitializeEx(IntPtr reserved, uint coInit);
 
-    [ComImport]
-    [Guid("D666063F-1587-4E43-81F1-B948E807363F")]
-    [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IMMDevice
-    {
-        [PreserveSig]
-        int Activate(ref Guid iid, ClsCtx dwClsCtx, IntPtr pActivationParams, [MarshalAs(UnmanagedType.IUnknown)] out object ppInterface);
-    }
-
-    [ComImport]
-    [Guid("77AA99A0-1BD6-484F-8BC7-2C654C9A9B6F")]
-    [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IAudioSessionManager2
-    {
-        void NotImpl1();
-        void NotImpl2();
-
-        [PreserveSig]
-        int GetSessionEnumerator(out IAudioSessionEnumerator sessionEnum);
-    }
-
-    [ComImport]
-    [Guid("E2F5BB11-0570-40CA-ACDD-3AA01277DEE8")]
-    [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IAudioSessionEnumerator
-    {
-        [PreserveSig]
-        int GetCount(out int sessionCount);
-
-        [PreserveSig]
-        int GetSession(int sessionCount, out IAudioSessionControl2 session);
-    }
-
-    [ComImport]
-    [Guid("BFB7FF88-7239-4FC9-8FA2-07C950BE9C6D")]
-    [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface IAudioSessionControl2
-    {
-        // IAudioSessionControl (9 methods)
-        void GetState(out int pRetVal);
-        void GetDisplayName([MarshalAs(UnmanagedType.LPWStr)] out string pRetVal);
-        void SetDisplayName([MarshalAs(UnmanagedType.LPWStr)] string value, ref Guid eventContext);
-        void GetIconPath([MarshalAs(UnmanagedType.LPWStr)] out string pRetVal);
-        void SetIconPath([MarshalAs(UnmanagedType.LPWStr)] string value, ref Guid eventContext);
-        void GetGroupingParam(out Guid pRetVal);
-        void SetGroupingParam(ref Guid overrideParam, ref Guid eventContext);
-        void RegisterAudioSessionNotification(IntPtr newNotifications);
-        void UnregisterAudioSessionNotification(IntPtr newNotifications);
-
-        // IAudioSessionControl2
-        [PreserveSig]
-        int GetSessionIdentifier([MarshalAs(UnmanagedType.LPWStr)] out string pRetVal);
-
-        [PreserveSig]
-        int GetSessionInstanceIdentifier([MarshalAs(UnmanagedType.LPWStr)] out string pRetVal);
-
-        [PreserveSig]
-        int GetProcessId(out uint pRetVal);
-
-        [PreserveSig]
-        int IsSystemSoundsSession();
-
-        [PreserveSig]
-        int SetDuckingPreference(bool optOut);
-    }
-
-    [ComImport]
-    [Guid("87CE5498-68D6-44E5-9215-6DA47EF883D8")]
-    [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    private interface ISimpleAudioVolume
-    {
-        [PreserveSig]
-        int SetMasterVolume(float fLevel, ref Guid eventContext);
-
-        [PreserveSig]
-        int GetMasterVolume(out float pfLevel);
-
-        [PreserveSig]
-        int SetMute([MarshalAs(UnmanagedType.Bool)] bool bMute, ref Guid eventContext);
-
-        [PreserveSig]
-        int GetMute(out bool pbMute);
-    }
+    [DllImport("ole32.dll")]
+    private static extern void CoUninitialize();
 }

@@ -1,15 +1,14 @@
-using System.Text.Json;
+using System.Text.Json.Serialization;
+using Borderless.App.Models;
+using Borderless.App.Services.Migrations;
 
 namespace Borderless.App.Helpers;
 
 /// <summary>
-/// Shared <see cref="JsonSerializerOptions"/> for on-disk app state.
+/// Source-generated JSON for on-disk app state (indented camelCase). Reflection-based JSON is unavailable under NativeAOT.
 /// </summary>
-public static class AppJson
-{
-    public static JsonSerializerOptions IndentedCamelCase { get; } = new()
-    {
-        WriteIndented = true,
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-    };
-}
+[JsonSourceGenerationOptions(WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
+[JsonSerializable(typeof(List<ProcessRule>))]
+[JsonSerializable(typeof(AppSettings))]
+[JsonSerializable(typeof(AppMigrationState))]
+internal sealed partial class AppJson : JsonSerializerContext;

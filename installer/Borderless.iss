@@ -1,4 +1,4 @@
-; Borderless — Inno Setup installer (framework-dependent; needs .NET 9 Desktop Runtime)
+; Borderless — Inno Setup installer (NativeAOT single exe; no .NET runtime needed)
 ; Build: ISCC.exe /DMyAppVersion=1.0.0.0 /DMyAppSourceDir=..\publish installer\Borderless.iss
 
 #ifndef MyAppVersion
@@ -59,7 +59,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "{#MyAppSourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [InstallDelete]
-; Wipe previous payload so old self-contained runtime DLLs cannot mix with framework-dependent builds.
+; Wipe previous payload so old .NET runtime DLLs from earlier builds do not linger next to the AOT exe.
 Type: filesandordirs; Name: "{app}\*"
 
 [Icons]
@@ -92,54 +92,6 @@ end;
 function ShouldLaunchAfterInstall: Boolean;
 begin
   Result := not HasSetupSwitch('/NORUN');
-end;
-
-// WPF needs Microsoft.WindowsDesktop.App — plain ".NET Runtime" is not enough.
-function IsDotNetDesktop9Installed: Boolean;
-var
-  FindRec: TFindRec;
-  SharedDir: String;
-begin
-  Result := False;
-  SharedDir := ExpandConstant('{commonpf64}\dotnet\shared\Microsoft.WindowsDesktop.App');
-  if not DirExists(SharedDir) then
-    SharedDir := ExpandConstant('{pf}\dotnet\shared\Microsoft.WindowsDesktop.App');
-  if not DirExists(SharedDir) then
-    Exit;
-  if FindFirst(SharedDir + '\9.*', FindRec) then
-  begin
-    try
-      Result := True;
-    finally
-      FindClose(FindRec);
-    end;
-  end;
-end;
-
-function InitializeSetup: Boolean;
-var
-  ErrorCode: Integer;
-begin
-  Result := True;
-  if IsDotNetDesktop9Installed then
-    Exit;
-
-  if MsgBox(
-       '{#MyAppName} needs the .NET 9 Desktop Runtime (x64).' + #13#10 +
-       'The normal ".NET Runtime" package is not enough for this WPF app.' + #13#10#13#10 +
-       'Open the Desktop Runtime download now?',
-       mbConfirmation, MB_YESNO) = IDYES then
-  begin
-    ShellExec(
-      'open',
-      'https://aka.ms/dotnet/9.0/windowsdesktop-runtime-win-x64.exe',
-      '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
-  end;
-
-  Result := MsgBox(
-    'Install .NET 9 Desktop Runtime (x64), then continue.' + #13#10#13#10 +
-    'Continue Borderless setup anyway?',
-    mbConfirmation, MB_YESNO) = IDYES;
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);

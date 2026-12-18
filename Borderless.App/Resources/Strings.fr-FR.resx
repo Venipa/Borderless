@@ -147,4 +147,10 @@
   <data name="TrayShow" xml:space="preserve"><value>Afficher</value></data>
   <data name="TrayHide" xml:space="preserve"><value>Masquer</value></data>
   <data name="TrayQuit" xml:space="preserve"><value>Quitter</value></data>
+  <data name="RulesGroupActive" xml:space="preserve">
+    <value>Actives</value>
+  </data>
+  <data name="RulesGroupInactive" xml:space="preserve">
+    <value>Inactives</value>
+  </data>
 </root>
