@@ -43,13 +43,12 @@
   <data name="EnabledFormat" xml:space="preserve"><value>Aktiv: {0}</value></data>
   <data name="DeleteRuleTooltip" xml:space="preserve"><value>Regel löschen</value></data>
   <data name="EmptyTitle" xml:space="preserve"><value>Noch keine Regeln</value></data>
-  <data name="EmptySubtitle" xml:space="preserve"><value>Tippe +, um die erste Spielregel hinzuzufügen.</value></data>
+  <data name="EmptySubtitle" xml:space="preserve"><value>Lege eine Regel für ein Spiel an. Borderless wendet sie an, sobald das Fenster erscheint.</value></data>
   <data name="SearchRulesPlaceholder" xml:space="preserve"><value>Regeln suchen</value></data>
-  <data name="SearchEmptyTitle" xml:space="preserve"><value>Keine passenden Regeln</value></data>
-  <data name="SearchEmptySubtitle" xml:space="preserve"><value>Anderen Titel oder Executable-Namen versuchen.</value></data>
+  <data name="SearchEmptyTitle" xml:space="preserve"><value>Keine Regel passt zu „{0}“</value></data>
+  <data name="SearchEmptySubtitle" xml:space="preserve"><value>Gesucht wird in Name, Fenstertitel und Executable.</value></data>
   <data name="AddRuleTooltip" xml:space="preserve"><value>App-Regel hinzufügen</value></data>
   <data name="AddRuleTitle" xml:space="preserve"><value>App-Regel hinzufügen</value></data>
-  <data name="EditRuleTitle" xml:space="preserve"><value>App-Regel bearbeiten</value></data>
   <data name="Save" xml:space="preserve"><value>Speichern</value></data>
   <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
   <data name="WindowTitleLabel" xml:space="preserve"><value>Fenstertitel</value></data>
@@ -72,7 +71,6 @@
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>Immer im Vordergrund</value></data>
   <data name="ToggleExpandToScreen" xml:space="preserve"><value>Max. Größe / Bildschirm füllen</value></data>
   <data name="ToggleCustomDimension" xml:space="preserve"><value>Eigene Abmessungen</value></data>
-  <data name="ToggleMuteBackground" xml:space="preserve"><value>Im Hintergrund stummschalten</value></data>
   <data name="ToggleLockCursor" xml:space="preserve"><value>Cursor auf Fenster sperren</value></data>
   <data name="ToggleLockCursorHint" xml:space="preserve"><value>Alt+Tab zum Freigeben.</value></data>
   <data name="ToggleHideCursor" xml:space="preserve"><value>Mauszeiger ausblenden</value></data>
@@ -136,6 +134,14 @@
   <data name="UpdateApplyErrorFormat" xml:space="preserve"><value>Update-Installation fehlgeschlagen: {0}</value></data>
   <data name="UpdateNoAsset" xml:space="preserve"><value>Kein Setup/Zip-Asset in der Release gefunden.</value></data>
   <data name="UpdateNotVerified" xml:space="preserve"><value>Das heruntergeladene Update stimmt nicht mit der von GitHub veröffentlichten Prüfsumme überein und wurde nicht gestartet.</value></data>
+  <data name="EditRuleMenu" xml:space="preserve"><value>Bearbeiten</value></data>
+  <data name="DiscardChangesTitle" xml:space="preserve"><value>Änderungen verwerfen?</value></data>
+  <data name="DiscardChangesText" xml:space="preserve"><value>Diese Regel hat ungespeicherte Änderungen. Wenn du jetzt zurückgehst, gehen sie verloren.</value></data>
+  <data name="KeepEditing" xml:space="preserve"><value>Weiter bearbeiten</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>Verwerfen</value></data>
+  <data name="DeleteRuleTitle" xml:space="preserve"><value>Regel löschen?</value></data>
+  <data name="DeleteRuleText" xml:space="preserve"><value>„{0}“ wird entfernt. Das lässt sich nicht rückgängig machen.</value></data>
+  <data name="DeleteRuleConfirm" xml:space="preserve"><value>Löschen</value></data>
   <data name="UpdateWindowTitle" xml:space="preserve"><value>Update verfügbar</value></data>
   <data name="UpdateWindowHeadline" xml:space="preserve"><value>Eine neue Version ist bereit</value></data>
   <data name="UpdateWindowVersionFormat" xml:space="preserve"><value>Version {0} · installiert {1}</value></data>
@@ -154,4 +160,19 @@
   <data name="RulesGroupInactive" xml:space="preserve">
     <value>Inaktiv</value>
   </data>
+  <data name="BackgroundVolumeLabel" xml:space="preserve"><value>Hintergrund-Lautstärke</value></data>
+  <data name="BackgroundVolumeHint" xml:space="preserve"><value>Auf diese Lautstärke gesenkt, solange das Spiel nicht im Vordergrund ist. Danach gilt wieder deine Mixer-Lautstärke.</value></data>
+  <data name="VolumeMute" xml:space="preserve"><value>Stumm</value></data>
+  <data name="BadgeBackgroundVolume" xml:space="preserve"><value>Hintergrund-Lautstärke {0} %</value></data>
+  <data name="EmptyAddRule" xml:space="preserve"><value>Regel hinzufügen</value></data>
+  <data name="EmptyPickRunning" xml:space="preserve"><value>Aus laufenden Apps wählen</value></data>
+  <data name="SearchClear" xml:space="preserve"><value>Suche löschen</value></data>
+  <data name="SearchCreateRule" xml:space="preserve"><value>Regel für „{0}“</value></data>
+  <data name="RuleActiveToggle" xml:space="preserve"><value>Aktiv</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Ungespeicherte Änderungen</value></data>
+  <data name="BackgroundAudioLabel" xml:space="preserve"><value>Im Hintergrund</value></data>
+  <data name="AudioOff" xml:space="preserve"><value>Aus</value></data>
+  <data name="AudioMute" xml:space="preserve"><value>Stumm</value></data>
+  <data name="AudioCustom" xml:space="preserve"><value>Eigene</value></data>
+  <data name="AudioMuteHint" xml:space="preserve"><value>Stumm, solange das Spiel nicht im Vordergrund ist.</value></data>
 </root>

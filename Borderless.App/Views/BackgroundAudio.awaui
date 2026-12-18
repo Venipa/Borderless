@@ -1,0 +1,41 @@
+<div class="bga">
+    <div class="bga-head">
+        <text class="bga-title">@Loc.Get("BackgroundAudioLabel")</text>
+        <div class="bga-seg">
+            <Button Class="@SegClass(AudioMode.Off)" @onclick="() => Pick(AudioMode.Off)">@Loc.Get("AudioOff")</Button>
+            <Button Class="@SegClass(AudioMode.Mute)" @onclick="() => Pick(AudioMode.Mute)">@Loc.Get("AudioMute")</Button>
+            <Button Class="@SegClass(AudioMode.Custom)" @onclick="() => Pick(AudioMode.Custom)">@Loc.Get("AudioCustom")</Button>
+        </div>
+    </div>
+    @if (Mode == AudioMode.Custom)
+    {
+        <div class="vol-row">
+            <Svg Document="@Icons.Speaker1" Class="ico-sm vol-icon" />
+            <div class="vol-track" @onpointerdown="StartDrag">
+                <div class="vol-ticks">
+                    <div class="vol-tick" style="left: 0%"></div>
+                    <div class="vol-tick" style="left: 25%"></div>
+                    <div class="vol-tick" style="left: 50%"></div>
+                    <div class="vol-tick" style="left: 75%"></div>
+                    <div class="vol-tick" style="left: 100%"></div>
+                </div>
+                <Slider Class="vol-slider" Minimum="0" Maximum="100" SmallChange="5" Value="@Volume"
+                        ValueChanged="v => Set(true, CustomLevel(VolumeText.Snap(v)))" AriaLabel="@Loc.Get("BackgroundVolumeLabel")" />
+                @if (_dragging)
+                {
+                    <div class="vol-bubble" style="@($"left: {Volume}%")">@($"{Volume}%")</div>
+                }
+            </div>
+            <Svg Document="@Icons.Speaker2" Class="ico-sm vol-icon" />
+            <div class="vol-num">
+                <NumericUpDown Class="vol-input" Value="@Volume" Minimum="5" Maximum="100" Increment="5" ShowButtonSpinner="false" ClipValueToMinMax="true"
+                               ValueChanged="v => Set(true, CustomLevel((int)Math.Round(v ?? Volume)))" />
+                <text class="vol-unit">%</text>
+            </div>
+        </div>
+    }
+    @if (Mode != AudioMode.Off)
+    {
+        <text class="vol-hint">@Loc.Get(Mode == AudioMode.Mute ? "AudioMuteHint" : "BackgroundVolumeHint")</text>
+    }
+</div>

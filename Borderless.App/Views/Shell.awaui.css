@@ -90,53 +90,60 @@
     border-top-left-radius: 12px;
     border-left: 1px solid var(--aw-layer-edge);
     border-top: 1px solid var(--aw-layer-edge);
+    /* Page transitions scale; keep them inside the pane. */
+    overflow: hidden;
 }
 
-.editor-overlay {
+.confirm-overlay {
     position: absolute;
     left: 0;
     top: 0;
     right: 0;
     bottom: 0;
-}
-
-/* Scrim covers the whole window (behind the panel too), so nothing shows through while the panel slides in. */
-.editor-scrim {
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background-color: rgba(0, 0, 0, 0.6);
-    animation: scrim-in 250ms ease-out;
+    /* Above the rule page's own stacked layers (the executable search sits at z-index 20). */
+    z-index: 1000;
+    animation: confirm-fade 150ms ease-out;
 }
 
-.editor-panel {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    height: 100%;
-    width: 640px;
+.confirm-card {
+    width: 380px;
     display: flex;
     flex-direction: column;
-    background-color: #202020;
-    /* Barely visible elevation edge. */
-    border-left: 1px solid rgba(255, 255, 255, 0.008);
-    border-top-left-radius: 12px;
-    border-bottom-left-radius: 12px;
-    animation: panel-in 250ms cubic-bezier(0.1, 0.9, 0.2, 1);
+    padding: 20px;
+    /* Opaque: the window background is Mica, so --aw-bg shows through. */
+    background-color: var(--bl-flyout);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--aw-border);
+    border-radius: 12px;
 }
 
-.closing .editor-scrim {
-    animation: scrim-out 180ms ease-in forwards;
+.confirm-title {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    letter-spacing: 0.55px;
 }
 
-.closing .editor-panel {
-    animation: panel-out 180ms cubic-bezier(0.7, 0, 1, 0.5) forwards;
+.confirm-text {
+    margin: 6px 0 20px 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--aw-text-muted);
 }
 
-@keyframes panel-in { from { transform: translateX(640px); } to { transform: translateX(0); } }
-@keyframes panel-out { from { transform: translateX(0); } to { transform: translateX(640px); } }
-@keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes scrim-out { from { opacity: 1; } to { opacity: 0; } }
+.confirm-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.confirm-btn {
+    min-width: 96px;
+}
+
+@keyframes confirm-fade { from { opacity: 0; } to { opacity: 1; } }

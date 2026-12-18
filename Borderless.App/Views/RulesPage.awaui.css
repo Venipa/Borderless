@@ -13,16 +13,38 @@
 .rules-list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding-bottom: 64px;
+    padding: 0 24px 64px 24px;
+}
+
+.rules-section {
+    display: flex;
+    flex-direction: column;
+}
+
+/* One card per group (Settings list pattern); rows are split by hairlines. */
+.rules-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--aw-border);
+    border-radius: 8px;
+    background-color: var(--aw-layer);
+    overflow: hidden;
+}
+
+/* The first row's divider tucks under the card's own top border. */
+.group-rows {
+    display: flex;
+    flex-direction: column;
+    margin-top: -1px;
 }
 
 .rule-row {
-    height: 48px;
+    min-height: 52px;
     display: flex;
     flex-direction: row;
     align-items: center;
-    border-radius: 8px;
+    /* Light hairline between rows (the card's own edge token is a dark stroke). */
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
     cursor: pointer;
 }
 
@@ -48,12 +70,12 @@
     font-size: 12px;
     font-weight: 600;
     color: var(--aw-text-muted);
-    margin: 10px 0 2px 6px;
+    margin: 14px 0 6px 2px;
 }
 
 .rule-status {
     width: 16px;
-    margin-left: 6px;
+    margin-left: 10px;
     display: flex;
     justify-content: center;
 }
@@ -80,13 +102,11 @@
     overflow: hidden;
 }
 
-/* 11px tertiary text, tight under the name, "  ·  " spacing kept. */
-.rule-sub {
-    margin-top: 1px;
-    font-size: 11px;
-    line-height: 14px;
-    color: rgba(255, 255, 255, 0.7);    text-overflow: ellipsis;
-    white-space: pre;
+.rule-tags {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 2px;
     overflow: hidden;
 }
 
@@ -96,20 +116,102 @@
     gap: 8px;
     margin-right: 12px;}
 
-.rule-delete {
-    margin-right: 6px;
+.row-chevron {
+    margin-right: 14px;
+    color: var(--aw-text-muted);
 }
 
-.empty {
+/* Empty and no-results states: centered in the list area. */
+.empty-state {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin: 16px 0 0 4px;
+    align-items: center;
+    padding: 56px 24px 24px 24px;
+}
+
+.empty-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--aw-accent);
+    margin-bottom: 16px;
+}
+
+.ghost {
+    position: relative;
+    width: 168px;
+    height: 80px;
+    margin-bottom: 20px;
+}
+
+.ghost-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 20px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ghost-2 {
+    top: 28px;
+    opacity: 0.7;
+}
+
+.ghost-3 {
+    top: 56px;
+    opacity: 0.4;
+}
+
+.ghost-badge {
+    position: absolute;
+    right: -10px;
+    bottom: -8px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background-color: var(--aw-layer);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--aw-accent);
+}
+
+.empty-title {
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.empty-text {
+    margin: 4px 0 16px 0;
+    max-width: 360px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--aw-text-muted);
+    text-align: center;
+}
+
+.empty-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
 }
 
 .add-rule-wrap {
     position: absolute;
-    right: 4px;
+    right: 28px;
     bottom: 4px;
 }
 

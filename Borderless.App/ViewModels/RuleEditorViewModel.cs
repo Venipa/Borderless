@@ -60,6 +60,9 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     private bool _muteInBackground;
 
     [ObservableProperty]
+    private int _backgroundVolume;
+
+    [ObservableProperty]
     private bool _lockCursor;
 
     [ObservableProperty]
@@ -132,6 +135,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         IsBorderless = defaults.IsBorderless;
         IsAlwaysOnTop = defaults.IsAlwaysOnTop;
         MuteInBackground = defaults.MuteInBackground;
+        BackgroundVolume = defaults.BackgroundVolume;
         LockCursor = defaults.LockCursor;
         HideCursor = defaults.HideCursor;
         RemoveGameMenus = defaults.RemoveGameMenus;
@@ -155,6 +159,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         IsBorderless = rule.IsBorderless;
         IsAlwaysOnTop = rule.IsAlwaysOnTop;
         MuteInBackground = rule.MuteInBackground;
+        BackgroundVolume = rule.BackgroundVolume;
         LockCursor = rule.LockCursor;
         HideCursor = rule.HideCursor;
         RemoveGameMenus = rule.RemoveGameMenus;
@@ -163,7 +168,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         CustomY = rule.CustomY;
         CustomWidth = rule.CustomWidth;
         CustomHeight = rule.CustomHeight;
-        DialogTitle = Loc.Get("EditRuleTitle");
+        DialogTitle = rule.DisplayName;
         ApplyExclusiveSizeMode(rule.UseCustomDimension, rule.IsExpandToScreen);
         _baseline = CaptureState();
     }
@@ -228,6 +233,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         CustomWidth,
         CustomHeight,
         MuteInBackground,
+        BackgroundVolume,
         LockCursor,
         HideCursor,
         RemoveGameMenus,
@@ -247,6 +253,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         int CustomWidth,
         int CustomHeight,
         bool MuteInBackground,
+        int BackgroundVolume,
         bool LockCursor,
         bool HideCursor,
         bool RemoveGameMenus,
@@ -324,6 +331,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
             CustomWidth = CustomWidth,
             CustomHeight = CustomHeight,
             MuteInBackground = MuteInBackground,
+            BackgroundVolume = BackgroundVolume,
             LockCursor = LockCursor,
             HideCursor = HideCursor,
             RemoveGameMenus = RemoveGameMenus,

@@ -49,7 +49,6 @@
   <data name="SearchEmptySubtitle" xml:space="preserve"><value>別のタイトルか exe を試す。</value></data>
   <data name="AddRuleTooltip" xml:space="preserve"><value>ルール追加</value></data>
   <data name="AddRuleTitle" xml:space="preserve"><value>ルール追加</value></data>
-  <data name="EditRuleTitle" xml:space="preserve"><value>ルール編集</value></data>
   <data name="Save" xml:space="preserve"><value>保存</value></data>
   <data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
   <data name="WindowTitleLabel" xml:space="preserve"><value>ウィンドウタイトル</value></data>
@@ -72,7 +71,6 @@
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>常に最前面</value></data>
   <data name="ToggleExpandToScreen" xml:space="preserve"><value>最大／画面に合わせる</value></data>
   <data name="ToggleCustomDimension" xml:space="preserve"><value>カスタムサイズ</value></data>
-  <data name="ToggleMuteBackground" xml:space="preserve"><value>背面でミュート</value></data>
   <data name="ToggleLockCursor" xml:space="preserve"><value>カーソルをウィンドウに固定</value></data>
   <data name="ToggleLockCursorHint" xml:space="preserve"><value>Alt+Tab で解除します。</value></data>
   <data name="ToggleHideCursor" xml:space="preserve"><value>マウスカーソルを隠す</value></data>

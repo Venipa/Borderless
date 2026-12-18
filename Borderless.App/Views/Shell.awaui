@@ -1,4 +1,4 @@
-<div class="shell">
+<div class="shell" @onkeydown="OnKey">
     <div class="titlebar">
         <div class="brand" data-window-region="client">
             <Button Class="icon-btn pane-toggle" AriaLabel="@Loc.Get("NavTogglePane")" @onclick="TogglePane">
@@ -47,7 +47,7 @@
         </div>
 
         <div class="content">
-            <Guarded @key="Vm.CurrentSection">
+            <Guarded @key="(object?)Vm.Editor ?? Vm.CurrentSection">
                 @if (Vm.CurrentSection == AppSection.Defaults)
                 {
                     <DefaultsPage />
@@ -55,6 +55,10 @@
                 else if (Vm.CurrentSection == AppSection.Settings)
                 {
                     <SettingsPage />
+                }
+                else if (Vm.Editor is not null)
+                {
+                    <RuleEditorPage />
                 }
                 else
                 {
@@ -64,15 +68,19 @@
         </div>
     </div>
 
-    @if (Vm.Editor is not null)
+    @if (Vm.Prompt is { } prompt)
     {
-        <div class="@(Vm.IsEditorOpen ? "editor-overlay" : "editor-overlay closing")">
-            <div class="editor-scrim" @onclick="() => Vm.CloseEditorCommand.Execute(null)"></div>
-            <div class="editor-panel">
-                <Guarded @key="Vm.Editor">
-                    <RuleEditorSidebar />
-                </Guarded>
-            </div>
+        <div class="confirm-overlay">
+            <FocusScope Trapped="true" Loop="true">
+                <div class="confirm-card" tabindex="-1" role="dialog" aria-label="@prompt.Title">
+                    <text class="confirm-title">@prompt.Title</text>
+                    <text class="confirm-text">@prompt.Text</text>
+                    <div class="confirm-actions">
+                        <Button Class="confirm-btn" @onclick="() => Vm.DismissPrompt()">@prompt.CancelLabel</Button>
+                        <Button Class="confirm-btn" IsAccent="true" @onclick="() => Vm.AcceptPrompt()">@prompt.ConfirmLabel</Button>
+                    </div>
+                </div>
+            </FocusScope>
         </div>
     }
 </div>

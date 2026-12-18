@@ -1,15 +1,28 @@
 @if (Editor is { } ed)
 {
-    <div class="editor" @onkeydown="e => OnKey(ed, e)">
-        <div class="editor-head">
-            <text class="editor-title">@ed.DialogTitle</text>
-            <ToolTip Content="@Loc.Get("Cancel")">
-                <div class="head-close">
-                    <Button Class="icon-btn" AriaLabel="@Loc.Get("Cancel")" @onclick="() => Vm.CloseEditorCommand.Execute(null)">
-                        <Svg Document="@Icons.X" Class="ico" />
-                    </Button>
+    <div class="page editor" @onkeydown="e => OnKey(ed, e)">
+        <div class="crumbs">
+            <div class="crumb-parent" role="link" @onclick="() => Vm.LeaveEditor()">
+                <text>@Loc.Get("ProcessRulesTitle")</text>
+            </div>
+            <Svg Document="@Icons.ChevronRight" Class="crumb-sep" />
+            <text class="crumb-current">@ed.DialogTitle</text>
+            <div class="crumb-active" @onclick="() => ed.IsEnabled = !ed.IsEnabled">
+                <text class="crumb-active-label">@Loc.Get("RuleActiveToggle")</text>
+                <div @onclick="e => e.StopPropagation()">
+                    <ToggleSwitch IsChecked="@ed.IsEnabled" IsCheckedChanged="v => ed.IsEnabled = v" AriaLabel="@Loc.Get("RuleActiveToggle")" />
                 </div>
-            </ToolTip>
+            </div>
+            @if (IsSaved(ed))
+            {
+                <ToolTip Content="@Loc.Get("DeleteRuleTooltip")">
+                    <div class="crumb-delete">
+                        <Button Class="icon-btn" AriaLabel="@Loc.Get("DeleteRuleTooltip")" @onclick="() => Vm.RequestDeleteEditedRule()">
+                            <Svg Document="@Icons.Trash" Class="ico" />
+                        </Button>
+                    </div>
+                </ToolTip>
+            }
         </div>
 
         <ScrollViewer Class="editor-scroll" ScrollController="@_wheel.Controller">
@@ -44,7 +57,7 @@
                 </ToolTip>
 
                 <text class="field-label">@Loc.Get("ExecutableNameLabel")</text>
-                <div class="exec-host" @ref="_execHost" @onfocusin="() => _ = OpenPickerAsync(ed, true)" @onfocusout="e => OnExecFocusOut(ed, e)">
+                <div class="exec-host" @ref="_execHost" @onkeydown="e => OnExecKey(ed, e)" @onfocusin="() => _ = OpenPickerAsync(ed, true)" @onfocusout="e => OnExecFocusOut(ed, e)">
                     <TextBox Text="@ed.ExecutableName"
                              TextChanged="v => ed.ExecutableName = v"
                              Watermark="@Loc.Get("ExecutableNamePlaceholder")"
@@ -55,10 +68,18 @@
                         <div class="picker" @onpointerdown="e => e.PreventDefault()">
                             <ScrollViewer Class="picker-scroll" ScrollController="@_pickerWheel.Controller">
                                 <div @onwheel="_pickerWheel.OnWheel">
-                                    @foreach (var p in ed.FilteredProcesses)
+                                    @{ var active = ActiveIndex(ed); }
+                                    @for (var i = 0; i < ed.FilteredProcesses.Count; i++)
                                     {
-                                        <div class="picker-item" @key="p" @onclick="() => ed.SelectProcess(p)">
-                                            @Highlight(p.DisplayText, ed.ExecutableName)
+                                        var p = ed.FilteredProcesses[i];
+                                        var index = i;
+                                        <div class="@(index == active ? "picker-item picker-active" : "picker-item")" @key="p"
+                                             @onclick="() => ed.SelectProcess(p)" @onpointerenter="() => HoverItem(index)">
+                                            <Svg Document="@Icons.AppGeneric" Class="picker-icon" />
+                                            <div class="picker-lines">
+                                                <div class="picker-exe">@Marked(p.ExecutableName, ed.ExecutableName)</div>
+                                                <div class="picker-title">@Marked(p.WindowTitle, ed.ExecutableName)</div>
+                                            </div>
                                         </div>
                                     }
                                 </div>
@@ -90,8 +111,7 @@
 
                         <text class="group-title audio-title">@Loc.Get("GroupAudio")</text>
                         <div class="group-card flush">
-                            <SwitchOptionRow Title="@Loc.Get("ToggleMuteBackground")"
-                                             IsChecked="@ed.MuteInBackground" IsCheckedChanged="v => ed.MuteInBackground = v" />
+                            <BackgroundAudio IsOn="@ed.MuteInBackground" Volume="@ed.BackgroundVolume" Changed="(on, level) => SetAudio(ed, on, level)" />
                         </div>
                     </div>
                     <div class="col">
@@ -114,12 +134,14 @@
             </div>
         </ScrollViewer>
 
-        <div class="editor-foot">
-            <ToggleButton Class="pill-toggle pill-enabled" IsChecked="@ed.IsEnabled" IsCheckedChanged="v => ed.IsEnabled = v">@ed.EnabledToggleLabel</ToggleButton>
-            <div class="foot-sep"></div>
-            <Button Class="foot-btn" @onclick="() => Vm.CloseEditorCommand.Execute(null)">@Loc.Get("Cancel")</Button>
-            <Button Class="foot-btn" IsAccent="true" @onclick="() => Vm.SaveEditorCommand.Execute(null)">@Loc.Get("Save")</Button>
-        </div>
+        @if (ed.IsDirty)
+        {
+            <div class="editor-foot">
+                <text class="foot-msg">@Loc.Get("UnsavedChanges")</text>
+                <Button Class="foot-btn" @onclick="() => Vm.CloseEditorCommand.Execute(null)">@Loc.Get("DiscardChanges")</Button>
+                <Button Class="foot-btn" IsAccent="true" @onclick="() => Vm.SaveEditorCommand.Execute(null)">@Loc.Get("Save")</Button>
+            </div>
+        }
 
         @if (ed.IsDimensionDialogOpen)
         {

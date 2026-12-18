@@ -1,0 +1,93 @@
+.bga {
+    display: flex;
+    flex-direction: column;
+}
+
+.bga-head {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.bga-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+}
+
+.bga-seg {
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+}
+
+.vol-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.vol-track {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Tick marks under the track at 0 / 25 / 50 / 75 / 100 %, inset by the thumb radius. */
+.vol-ticks {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 50%;
+    height: 12px;
+    margin-top: 5px;
+}
+
+.vol-tick {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.36);
+}
+
+.vol-bubble {
+    position: absolute;
+    bottom: 100%;
+    margin-bottom: 6px;
+    margin-left: -18px;
+    width: 36px;
+    padding: 2px 0;
+    text-align: center;
+    font-size: 12px;
+    border-radius: 4px;
+    background-color: var(--bl-flyout);
+    border: 1px solid var(--bl-flyout-edge);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.26);
+}
+
+.vol-num {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.vol-unit {
+    color: var(--aw-text-muted);
+    font-size: 13px;
+}
+
+.vol-hint {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--aw-text-muted);
+}

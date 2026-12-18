@@ -155,13 +155,15 @@
     .page,
     .rule-row,
     .nav-item.active::before,
-    .editor-panel,
-    .editor-scrim {
+    .page.editor,
+    .page.drill-back {
         animation: none;
     }
 }
 
 :root {
+    /* Plain text is not selectable, like WPF TextBlock; text boxes and SelectableTextBlock opt back in below. */
+    user-select: none;
     background-color: transparent;
     color: var(--aw-text);
     font-family: var(--aw-font-family);
@@ -176,6 +178,25 @@
 @keyframes page-in {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+/* Drill-in (WinUI navigation): the rule page grows into place; going back, the list settles from slightly larger. */
+.page.editor {
+    animation: drill-in 200ms cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+.page.drill-back {
+    animation: drill-back 200ms cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+@keyframes drill-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes drill-back {
+    from { opacity: 0; transform: scale(1.03); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 .ico {
@@ -214,6 +235,29 @@
     padding: 16px 24px 24px 24px;
 }
 
+/* Same for the rules list and the rule page: full-width scroller, side padding on the content. */
+.page.rules-page,
+.page.editor {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.rules-page .page-title,
+.rules-page .page-caption,
+.rules-page .rules-search,
+.rules-page .divider {
+    margin-left: 24px;
+    margin-right: 24px;
+}
+
+.rules-page .divider {
+    width: auto;
+}
+
+.page.editor {
+    padding-bottom: 0;
+}
+
 .divider.page-divider {
     margin: 14px 0 16px 0;
 }
@@ -230,8 +274,8 @@
 
 .page-title {
     font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-    font-size: 28px;
-    line-height: 36px;
+    font-size: 20px;
+    line-height: 28px;
     font-weight: 600;
     color: var(--aw-text);
 }
@@ -429,21 +473,18 @@
     background-color: var(--aw-accent);
 }
 
-.pill-enabled {
-    width: 168px;
-}
-
 .pill-regex {
     width: 36px;
     padding: 0;
 }
 
+/* Floating save bar: standard 32px Fluent buttons. */
 .foot-btn {
-    height: 36px;
-    min-height: 36px;
+    height: 32px;
+    min-height: 32px;
     padding: 0 14px 2px 14px;
-    margin-left: 8px;
 }
+
 
 /* ScrollViewer roots: scoped CSS can't reach them. The editor body grows so the footer stays at the bottom. */
 .editor-scroll {
@@ -617,7 +658,6 @@
 
 .page-caption,
 .field-label,
-.rule-sub,
 .sor-desc,
 .nav-sub,
 .muted,
@@ -627,7 +667,7 @@
 
 /* Large text: tracking is set per size (the root em value inherits as a fixed px). */
 .page-title {
-    letter-spacing: 1.1px;
+    letter-spacing: 0.55px;
 }
 
 /* Caption buttons: Windows' own hinted chrome glyphs (crisp 1px lines), not SVG paths that land on half pixels. */
@@ -637,4 +677,121 @@
     line-height: 10px;
     font-weight: 400;
     letter-spacing: 0;
+}
+
+:is(.aw-textbox > [part="input"], .aw-selectable-textblock) {
+    user-select: text;
+}
+
+/* Rule list fields are built in C# (RulesPage.Tag), which scoped CSS does not reach. Plain icon + text, no badge. */
+.tag {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.tag-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--aw-text-muted);
+}
+
+.tag-text {
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--aw-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* SVG roots and C#-built list nodes (scoped CSS can't reach them). */
+.empty-icon-svg {
+    width: 28px;
+    height: 28px;
+}
+
+.ghost-badge-svg {
+    width: 18px;
+    height: 18px;
+}
+
+.vol-feature {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+}
+
+.vol-feature-text {
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--aw-text-muted);
+}
+
+/* Background audio control: segmented buttons, slider and number box are control roots. */
+/* Compact toggle group: 28px, sized to the label. */
+.bga-btn {
+    height: 28px;
+    min-height: 28px;
+    min-width: 0;
+    padding: 0 10px 2px 10px;
+    font-size: 13px;
+    border-radius: 0;
+}
+
+.bga-btn:first-child {
+    border-radius: var(--aw-radius) 0 0 var(--aw-radius);
+}
+
+.bga-btn:last-child {
+    border-radius: 0 var(--aw-radius) var(--aw-radius) 0;
+}
+
+.bga-btn + .bga-btn {
+    margin-left: -1px;
+}
+
+.aw-button.bga-btn.bga-on {
+    background-color: var(--aw-accent);
+    border-color: var(--aw-accent);
+    color: var(--aw-accent-text);
+}
+
+.vol-slider {
+    width: 100%;
+}
+
+.vol-icon {
+    color: var(--aw-text-muted);
+    flex-shrink: 0;
+}
+
+.vol-input {
+    width: 52px;
+    min-width: 52px;
+}
+
+/* Picker rows: matched text inline, every match marked. */
+.mk-line {
+    display: flex;
+    flex-direction: row;
+    white-space: pre;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.picker-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--aw-text-muted);
+}
+
+.tag-regex .tag-icon,
+.tag-regex .tag-text {
+    color: var(--aw-accent);
 }

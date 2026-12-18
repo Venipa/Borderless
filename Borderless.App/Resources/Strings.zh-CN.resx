@@ -49,7 +49,6 @@
   <data name="SearchEmptySubtitle" xml:space="preserve"><value>换个标题或 exe 试试。</value></data>
   <data name="AddRuleTooltip" xml:space="preserve"><value>添加规则</value></data>
   <data name="AddRuleTitle" xml:space="preserve"><value>添加规则</value></data>
-  <data name="EditRuleTitle" xml:space="preserve"><value>编辑规则</value></data>
   <data name="Save" xml:space="preserve"><value>保存</value></data>
   <data name="Cancel" xml:space="preserve"><value>取消</value></data>
   <data name="WindowTitleLabel" xml:space="preserve"><value>窗口标题</value></data>
@@ -72,7 +71,6 @@
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>始终置顶</value></data>
   <data name="ToggleExpandToScreen" xml:space="preserve"><value>最大 / 铺满屏幕</value></data>
   <data name="ToggleCustomDimension" xml:space="preserve"><value>自定义尺寸</value></data>
-  <data name="ToggleMuteBackground" xml:space="preserve"><value>后台静音</value></data>
   <data name="ToggleLockCursor" xml:space="preserve"><value>将光标锁定到窗口</value></data>
   <data name="ToggleLockCursorHint" xml:space="preserve"><value>按 Alt+Tab 解除锁定。</value></data>
   <data name="ToggleHideCursor" xml:space="preserve"><value>隐藏鼠标光标</value></data>

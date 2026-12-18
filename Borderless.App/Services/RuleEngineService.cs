@@ -249,13 +249,15 @@ public sealed class RuleEngineService : IDisposable
             }
         }
 
-        // Mute is per process: one focused window keeps the whole process audible,
-        // even when the same process has other (background) windows that match.
+        // Volume is per process: one focused window keeps the whole process at its normal level,
+        // even when the same process has other (background) windows that match. Quietest rule wins.
         foreach (var process in matches.Where(m => m.Rule.MuteInBackground).GroupBy(m => m.ProcessId))
         {
             try
             {
-                _audioMuteService.SetMuteDesired(process.Key, !process.Any(m => m.IsForeground));
+                _audioMuteService.SetBackgroundVolume(
+                    process.Key,
+                    process.Any(m => m.IsForeground) ? null : process.Min(m => Math.Clamp(m.Rule.BackgroundVolume, 0, 100)));
             }
             catch
             {

@@ -43,13 +43,12 @@
   <data name="EnabledFormat" xml:space="preserve"><value>Enabled: {0}</value></data>
   <data name="DeleteRuleTooltip" xml:space="preserve"><value>Delete rule</value></data>
   <data name="EmptyTitle" xml:space="preserve"><value>No rules yet</value></data>
-  <data name="EmptySubtitle" xml:space="preserve"><value>Tap + to add your first game rule.</value></data>
+  <data name="EmptySubtitle" xml:space="preserve"><value>Add a rule for a game. Borderless applies it as soon as the window shows up.</value></data>
   <data name="SearchRulesPlaceholder" xml:space="preserve"><value>Search rules</value></data>
-  <data name="SearchEmptyTitle" xml:space="preserve"><value>No matching rules</value></data>
-  <data name="SearchEmptySubtitle" xml:space="preserve"><value>Try a different title or executable name.</value></data>
+  <data name="SearchEmptyTitle" xml:space="preserve"><value>No rule matches &quot;{0}&quot;</value></data>
+  <data name="SearchEmptySubtitle" xml:space="preserve"><value>Search looks at the name, window title and executable.</value></data>
   <data name="AddRuleTooltip" xml:space="preserve"><value>Add app rule</value></data>
   <data name="AddRuleTitle" xml:space="preserve"><value>Add app rule</value></data>
-  <data name="EditRuleTitle" xml:space="preserve"><value>Edit app rule</value></data>
   <data name="Save" xml:space="preserve"><value>Save</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="WindowTitleLabel" xml:space="preserve"><value>Window title</value></data>
@@ -70,7 +69,6 @@
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>Always on top</value></data>
   <data name="ToggleExpandToScreen" xml:space="preserve"><value>Max size / expand to screen</value></data>
   <data name="ToggleCustomDimension" xml:space="preserve"><value>Custom dimension</value></data>
-  <data name="ToggleMuteBackground" xml:space="preserve"><value>Mute in background</value></data>
   <data name="ToggleLockCursor" xml:space="preserve"><value>Lock cursor to window</value></data>
   <data name="ToggleLockCursorHint" xml:space="preserve"><value>Alt+Tab to release the cursor.</value></data>
   <data name="ToggleHideCursor" xml:space="preserve"><value>Hide mouse cursor</value></data>
@@ -137,6 +135,14 @@
   <data name="UpdateApplyErrorFormat" xml:space="preserve"><value>Update install failed: {0}</value></data>
   <data name="UpdateNoAsset" xml:space="preserve"><value>No downloadable setup/zip/MSIX asset found on the release.</value></data>
   <data name="UpdateNotVerified" xml:space="preserve"><value>The downloaded update did not match the checksum GitHub published for it, so it was not started.</value></data>
+  <data name="EditRuleMenu" xml:space="preserve"><value>Edit</value></data>
+  <data name="DiscardChangesTitle" xml:space="preserve"><value>Discard changes?</value></data>
+  <data name="DiscardChangesText" xml:space="preserve"><value>This rule has unsaved changes. If you go back now, they are lost.</value></data>
+  <data name="KeepEditing" xml:space="preserve"><value>Keep editing</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>Discard</value></data>
+  <data name="DeleteRuleTitle" xml:space="preserve"><value>Delete rule?</value></data>
+  <data name="DeleteRuleText" xml:space="preserve"><value>&quot;{0}&quot; will be removed. This cannot be undone.</value></data>
+  <data name="DeleteRuleConfirm" xml:space="preserve"><value>Delete</value></data>
   <data name="UpdateStoreAvailable" xml:space="preserve"><value>A Store update is available.</value></data>
   <data name="UpdateStoreNoDownload" xml:space="preserve"><value>Store builds update through the Microsoft Store, not a file download.</value></data>
   <data name="UpdateWindowTitle" xml:space="preserve"><value>Update available</value></data>
@@ -169,4 +175,19 @@
   <data name="RulesGroupInactive" xml:space="preserve">
     <value>Inactive</value>
   </data>
+  <data name="BackgroundVolumeLabel" xml:space="preserve"><value>Background volume</value></data>
+  <data name="BackgroundVolumeHint" xml:space="preserve"><value>Lowered to this level while the game is not in front. Your mixer level comes back when it is.</value></data>
+  <data name="VolumeMute" xml:space="preserve"><value>Mute</value></data>
+  <data name="BadgeBackgroundVolume" xml:space="preserve"><value>Background volume {0}%</value></data>
+  <data name="EmptyAddRule" xml:space="preserve"><value>Add rule</value></data>
+  <data name="EmptyPickRunning" xml:space="preserve"><value>Pick from running apps</value></data>
+  <data name="SearchClear" xml:space="preserve"><value>Clear search</value></data>
+  <data name="SearchCreateRule" xml:space="preserve"><value>Rule for &quot;{0}&quot;</value></data>
+  <data name="RuleActiveToggle" xml:space="preserve"><value>Active</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Unsaved changes</value></data>
+  <data name="BackgroundAudioLabel" xml:space="preserve"><value>In background</value></data>
+  <data name="AudioOff" xml:space="preserve"><value>Off</value></data>
+  <data name="AudioMute" xml:space="preserve"><value>Mute</value></data>
+  <data name="AudioCustom" xml:space="preserve"><value>Custom</value></data>
+  <data name="AudioMuteHint" xml:space="preserve"><value>Muted while the game is not in front.</value></data>
 </root>

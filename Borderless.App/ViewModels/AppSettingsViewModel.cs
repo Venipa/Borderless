@@ -38,6 +38,9 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     private bool _defaultMuteInBackground;
 
     [ObservableProperty]
+    private int _defaultBackgroundVolume;
+
+    [ObservableProperty]
     private bool _defaultLockCursor;
 
     [ObservableProperty]
@@ -122,6 +125,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         DefaultIsAlwaysOnTop = settings.Defaults.IsAlwaysOnTop;
         DefaultIsExpandToScreen = settings.Defaults.IsExpandToScreen;
         DefaultMuteInBackground = settings.Defaults.MuteInBackground;
+        DefaultBackgroundVolume = settings.Defaults.BackgroundVolume;
         DefaultLockCursor = settings.Defaults.LockCursor;
         DefaultHideCursor = settings.Defaults.HideCursor;
         DefaultRemoveGameMenus = settings.Defaults.RemoveGameMenus;
@@ -162,6 +166,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         IsAlwaysOnTop = DefaultIsAlwaysOnTop,
         IsExpandToScreen = DefaultIsExpandToScreen,
         MuteInBackground = DefaultMuteInBackground,
+        BackgroundVolume = DefaultBackgroundVolume,
         LockCursor = DefaultLockCursor,
         HideCursor = DefaultHideCursor,
         RemoveGameMenus = DefaultRemoveGameMenus,
@@ -421,6 +426,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     partial void OnDefaultIsAlwaysOnTopChanged(bool value) => ScheduleSave();
     partial void OnDefaultIsExpandToScreenChanged(bool value) => ScheduleSave();
     partial void OnDefaultMuteInBackgroundChanged(bool value) => ScheduleSave();
+    partial void OnDefaultBackgroundVolumeChanged(int value) => ScheduleSave();
     partial void OnDefaultLockCursorChanged(bool value) => ScheduleSave();
     partial void OnDefaultHideCursorChanged(bool value) => ScheduleSave();
     partial void OnDefaultRemoveGameMenusChanged(bool value) => ScheduleSave();

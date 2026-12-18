@@ -49,7 +49,6 @@
   <data name="SearchEmptySubtitle" xml:space="preserve"><value>Prova un altro titolo o exe.</value></data>
   <data name="AddRuleTooltip" xml:space="preserve"><value>Aggiungi regola</value></data>
   <data name="AddRuleTitle" xml:space="preserve"><value>Aggiungi regola</value></data>
-  <data name="EditRuleTitle" xml:space="preserve"><value>Modifica regola</value></data>
   <data name="Save" xml:space="preserve"><value>Salva</value></data>
   <data name="Cancel" xml:space="preserve"><value>Annulla</value></data>
   <data name="WindowTitleLabel" xml:space="preserve"><value>Titolo finestra</value></data>
@@ -72,7 +71,6 @@
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>Sempre in primo piano</value></data>
   <data name="ToggleExpandToScreen" xml:space="preserve"><value>Max / schermo intero</value></data>
   <data name="ToggleCustomDimension" xml:space="preserve"><value>Dimensioni custom</value></data>
-  <data name="ToggleMuteBackground" xml:space="preserve"><value>Muto in background</value></data>
   <data name="ToggleLockCursor" xml:space="preserve"><value>Blocca cursore nella finestra</value></data>
   <data name="ToggleLockCursorHint" xml:space="preserve"><value>Alt+Tab per liberare il cursore.</value></data>
   <data name="ToggleHideCursor" xml:space="preserve"><value>Nascondi cursore del mouse</value></data>

@@ -3,38 +3,42 @@ using System.Runtime.InteropServices;
 namespace Borderless.App.Services;
 
 /// <summary>
-/// Mutes Core Audio sessions for a process via WASAPI session APIs.
+/// Lowers or mutes a process's Core Audio sessions while it is in the background, then restores them.
 /// </summary>
 public sealed class AudioMuteService : IDisposable
 {
     private static readonly Guid AudioSessionManager2Iid = new("77AA99A0-1BD6-484F-8BC7-2C654C9A9B6F");
     private static readonly Guid MmDeviceEnumeratorClsid = new("BCDE0395-E52F-467C-8E3D-C4579291692E");
 
-    private readonly Dictionary<int, bool> _desiredMute = new();
-    private readonly Dictionary<int, bool> _appliedMute = new();
+    // Per process: null = normal, 0 = mute, 1-100 = volume in percent.
+    private readonly Dictionary<int, int?> _desired = new();
+    private readonly Dictionary<int, int?> _applied = new();
+
+    // Mixer level a process had before it was lowered; put back when it returns to normal.
+    private readonly Dictionary<int, float> _original = new();
     private readonly object _gate = new();
     private bool _disposed;
 
-    public void SetMuteDesired(int processId, bool mute)
+    public void SetBackgroundVolume(int processId, int? percent)
     {
         lock (_gate)
         {
-            if (_desiredMute.TryGetValue(processId, out var desired)
-                && desired == mute
-                && _appliedMute.TryGetValue(processId, out var applied)
-                && applied == mute)
+            if (_desired.TryGetValue(processId, out var desired)
+                && desired == percent
+                && _applied.TryGetValue(processId, out var applied)
+                && applied == percent)
             {
                 return;
             }
 
-            _desiredMute[processId] = mute;
+            _desired[processId] = percent;
         }
 
         // Mark applied even if no session yet; Refresh re-asserts for late sessions.
-        TryApplyMute(processId, mute);
+        Apply(processId, percent);
         lock (_gate)
         {
-            _appliedMute[processId] = mute;
+            _applied[processId] = percent;
         }
     }
 
@@ -42,29 +46,29 @@ public sealed class AudioMuteService : IDisposable
     {
         lock (_gate)
         {
-            _desiredMute.Remove(processId);
-            _appliedMute.Remove(processId);
+            _desired.Remove(processId);
+            _applied.Remove(processId);
         }
 
-        TryApplyMute(processId, false);
+        Apply(processId, null);
     }
 
     public void Refresh()
     {
-        Dictionary<int, bool> snapshot;
+        Dictionary<int, int?> snapshot;
         lock (_gate)
         {
-            snapshot = new Dictionary<int, bool>(_desiredMute);
+            snapshot = new Dictionary<int, int?>(_desired);
         }
 
-        foreach (var (processId, mute) in snapshot)
+        foreach (var (processId, percent) in snapshot)
         {
-            // Re-assert so newly created audio sessions pick up the desired mute.
-            if (TryApplyMute(processId, mute))
+            // Re-assert so newly created audio sessions pick up the level too.
+            if (Apply(processId, percent))
             {
                 lock (_gate)
                 {
-                    _appliedMute[processId] = mute;
+                    _applied[processId] = percent;
                 }
             }
         }
@@ -79,22 +83,49 @@ public sealed class AudioMuteService : IDisposable
 
         _disposed = true;
 
-        Dictionary<int, bool> snapshot;
+        List<int> processIds;
         lock (_gate)
         {
-            snapshot = new Dictionary<int, bool>(_desiredMute);
-            _desiredMute.Clear();
-            _appliedMute.Clear();
+            processIds = [.. _desired.Keys];
+            _desired.Clear();
+            _applied.Clear();
         }
 
-        foreach (var processId in snapshot.Keys)
+        foreach (var processId in processIds)
         {
-            TryApplyMute(processId, false);
+            Apply(processId, null);
         }
     }
 
+    private bool Apply(int processId, int? percent)
+    {
+        float? original;
+        lock (_gate)
+        {
+            original = _original.TryGetValue(processId, out var saved) ? saved : null;
+        }
+
+        var applied = TryApply(processId, percent, ref original);
+        lock (_gate)
+        {
+            if (percent is > 0 && original is { } level)
+            {
+                _original[processId] = level;
+            }
+            else if (applied || percent is null)
+            {
+                _original.Remove(processId);
+            }
+        }
+
+        return applied;
+    }
+
+    /// <summary>Never raises a session above the level it had: 30% on an app already at 20% leaves it at 20%.</summary>
+    internal static float LoweredLevel(float original, int percent) => Math.Min(original, percent / 100f);
+
     // Raw COM vtable calls (NativeAOT has no built-in COM interop). Slots per mmdeviceapi.h / audiopolicy.h.
-    private static unsafe bool TryApplyMute(int processId, bool mute)
+    private static unsafe bool TryApply(int processId, int? percent, ref float? original)
     {
         var initHr = CoInitializeEx(IntPtr.Zero, CoInitMultithreaded);
         IntPtr enumerator = 0, device = 0, manager = 0, sessions = 0;
@@ -164,13 +195,34 @@ public sealed class AudioMuteService : IDisposable
                         continue;
                     }
 
-                    // ISimpleAudioVolume::SetMute (slot 5)
+                    // ISimpleAudioVolume: SetMasterVolume (3), GetMasterVolume (4), SetMute (5)
                     var eventContext = Guid.Empty;
+                    var setLevel = (delegate* unmanaged[Stdcall]<IntPtr, float, Guid*, int>)Slot(volume, 3);
+                    var getLevel = (delegate* unmanaged[Stdcall]<IntPtr, float*, int>)Slot(volume, 4);
                     var setMute = (delegate* unmanaged[Stdcall]<IntPtr, int, Guid*, int>)Slot(volume, 5);
-                    if (setMute(volume, mute ? 1 : 0, &eventContext) == 0)
+                    var ok = true;
+                    if (percent is > 0)
                     {
-                        applied = true;
+                        float current;
+                        if (original is null && getLevel(volume, &current) == 0)
+                        {
+                            original = current;
+                        }
+
+                        ok &= setLevel(volume, LoweredLevel(original ?? 1f, percent.Value), &eventContext) == 0;
+                        ok &= setMute(volume, 0, &eventContext) == 0;
                     }
+                    else
+                    {
+                        if (original is { } level)
+                        {
+                            ok &= setLevel(volume, level, &eventContext) == 0;
+                        }
+
+                        ok &= setMute(volume, percent == 0 ? 1 : 0, &eventContext) == 0;
+                    }
+
+                    applied |= ok;
                 }
                 finally
                 {

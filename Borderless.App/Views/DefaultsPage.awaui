@@ -39,8 +39,7 @@
 
             <text class="group-title">@Loc.Get("GroupAudio")</text>
             <div class="group-card">
-                <SwitchOptionRow Title="@Loc.Get("ToggleMuteBackground")"
-                                 IsChecked="@S.DefaultMuteInBackground" IsCheckedChanged="v => S.DefaultMuteInBackground = v" />
+                <BackgroundAudio IsOn="@S.DefaultMuteInBackground" Volume="@S.DefaultBackgroundVolume" Changed="(on, level) => SetAudio(on, level)" />
             </div>
 
             <text class="group-title">@Loc.Get("GroupGeneral")</text>

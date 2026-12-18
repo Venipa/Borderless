@@ -35,6 +35,12 @@ public partial class DefaultsPage
         }
     }
 
+    private static void SetAudio(bool on, int level)
+    {
+        S.DefaultMuteInBackground = on;
+        S.DefaultBackgroundVolume = level;
+    }
+
     private static void OnMatchChanged(int index)
     {
         if (index >= 0 && index < S.MatchConditionOptions.Count)

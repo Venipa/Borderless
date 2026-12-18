@@ -7,7 +7,7 @@ using Borderless.App.ViewModels;
 
 namespace Borderless.App.Views;
 
-public partial class RuleEditorSidebar
+public partial class RuleEditorPage
 {
     private static readonly Node SearchIcon = new Svg(Icons.Search) { Class = "ico search-icon" };
 
@@ -25,12 +25,17 @@ public partial class RuleEditorSidebar
     protected override void OnMount()
     {
         _refresh = UiRefresh.Subscribe(Invalidate);
-        // Focus the title box so typing and Escape work right away.
-        UiDispatch.Post(() => _titleInput.Current?.Focus());
+        _ = FocusTitleAsync();
     }
 
     protected override void OnUnmount() => _refresh?.Dispose();
 
+    // Focus the title box once the drill-in has settled: focusing mid-scale scrolls the whole shell to reveal it.
+    private async Task FocusTitleAsync()
+    {
+        await Task.Delay(220).ConfigureAwait(false);
+        UiDispatch.Post(() => _titleInput.Current?.Focus());
+    }
     private static Node? ClearButton(string? text, Action clear) =>
         string.IsNullOrEmpty(text)
             ? null
@@ -65,7 +70,9 @@ public partial class RuleEditorSidebar
 
     private static string? MatchText(object? item) => (item as MatchConditionOption)?.DisplayName;
 
-    /// <summary>Picker first, then the dimension dialog, then close if clean.</summary>
+    private static bool IsSaved(RuleEditorViewModel ed) => Vm.Rules.Any(r => r.Id == ed.RuleId);
+
+    /// <summary>Picker, then the dimension dialog; anything else bubbles to the shell (back to the list).</summary>
     private static void OnKey(RuleEditorViewModel ed, KeyEvent e)
     {
         if (e.Key != "Escape")
@@ -73,18 +80,15 @@ public partial class RuleEditorSidebar
             return;
         }
 
-        e.PreventDefault();
         if (ed.IsProcessPickerOpen)
         {
+            e.PreventDefault();
             ed.CloseProcessPicker();
         }
         else if (ed.IsDimensionDialogOpen)
         {
+            e.PreventDefault();
             ed.CancelDimensionDialogCommand.Execute(null);
-        }
-        else if (!ed.IsDirty)
-        {
-            Vm.CloseEditorCommand.Execute(null);
         }
     }
 
@@ -113,23 +117,86 @@ public partial class RuleEditorSidebar
         ed.CloseProcessPicker();
     }
 
-    private static Node Highlight(string text, string? filter)
+    /// <summary>One line of text with every case-insensitive match of <paramref name="filter"/> marked.</summary>
+    private static Node Marked(string text, string? filter)
     {
+        var line = new Span { Class = "mk-line" };
         var f = filter?.Trim();
-        var at = string.IsNullOrEmpty(f) ? -1 : text.IndexOf(f, StringComparison.OrdinalIgnoreCase);
-        if (at < 0)
+        var from = 0;
+        while (!string.IsNullOrEmpty(f) && from < text.Length)
         {
-            return new Text(text);
+            var at = text.IndexOf(f, from, StringComparison.OrdinalIgnoreCase);
+            if (at < 0)
+            {
+                break;
+            }
+
+            if (at > from)
+            {
+                line.Children.Add(new Text(text[from..at]));
+            }
+
+            line.Children.Add(new Span { Class = "hl", Children = [new Text(text.Substring(at, f.Length))] });
+            from = at + f.Length;
         }
 
-        return new Span
+        if (from < text.Length)
         {
-            Children =
-            [
-                new Text(text[..at]),
-                new Span { Class = "hl", Children = [new Text(text.Substring(at, f!.Length))] },
-                new Text(text[(at + f.Length)..]),
-            ],
-        };
+            line.Children.Add(new Text(text[from..]));
+        }
+
+        return line;
+    }
+
+    // Keyboard row in the process list; reset when the filter changes.
+    private int _active;
+    private string? _activeFilter;
+
+    private int ActiveIndex(RuleEditorViewModel ed)
+    {
+        if (_activeFilter != ed.ExecutableName)
+        {
+            _activeFilter = ed.ExecutableName;
+            _active = 0;
+        }
+
+        return Math.Clamp(_active, 0, Math.Max(0, ed.FilteredProcesses.Count - 1));
+    }
+
+    private void HoverItem(int index)
+    {
+        if (_active != index)
+        {
+            _active = index;
+            Invalidate();
+        }
+    }
+
+    private void OnExecKey(RuleEditorViewModel ed, KeyEvent e)
+    {
+        var count = ed.FilteredProcesses.Count;
+        if (e.Key is "ArrowDown" or "ArrowUp")
+        {
+            e.PreventDefault();
+            if (!ed.IsProcessPickerOpen)
+            {
+                ed.OpenProcessPicker();
+                return;
+            }
+
+            _active = Math.Clamp(ActiveIndex(ed) + (e.Key == "ArrowDown" ? 1 : -1), 0, Math.Max(0, count - 1));
+            Invalidate();
+        }
+        else if (e.Key == "Enter" && ed.IsProcessPickerOpen && count > 0)
+        {
+            e.PreventDefault();
+            ed.SelectProcess(ed.FilteredProcesses[ActiveIndex(ed)]);
+        }
+    }
+
+    private static void SetAudio(RuleEditorViewModel ed, bool on, int level)
+    {
+        ed.MuteInBackground = on;
+        ed.BackgroundVolume = level;
     }
 }

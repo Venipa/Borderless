@@ -50,7 +50,11 @@ public sealed partial class ProcessRule : ObservableObject
     /// <summary>Custom height. 0 = use monitor height at apply time.</summary>
     public int CustomHeight { get; set; }
 
+    /// <summary>Lower this game's volume while it is in the background (to <see cref="BackgroundVolume"/>).</summary>
     public bool MuteInBackground { get; set; }
+
+    /// <summary>Background volume in percent; 0 = mute. Defaults to 0 so older rules keep muting.</summary>
+    public int BackgroundVolume { get; set; }
 
     /// <summary>Clip the cursor to the matched window while it is focused. Alt+Tab releases.</summary>
     public bool LockCursor { get; set; }

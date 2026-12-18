@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using Borderless.App.Helpers;
 using Borderless.App.Localization;
 using Borderless.App.Models;
 using Borderless.App.Services;
@@ -36,10 +37,20 @@ public sealed partial class MainViewModel : ObservableObject
     private string _rulesSearchText = string.Empty;
 
     [ObservableProperty]
-    private bool _isEditorOpen;
-
-    [ObservableProperty]
     private RuleEditorViewModel? _editor;
+
+    /// <summary>The yes/no question the shell shows over everything (discard changes, delete a rule).</summary>
+    [ObservableProperty]
+    private PendingConfirm? _prompt;
+
+    // Page history for back/forward: a section, a saved rule's page, or the add page.
+    private readonly record struct NavEntry(AppSection Section, Guid? RuleId, bool IsAdd);
+
+    private static readonly NavEntry ListEntry = new(AppSection.Rules, null, false);
+    private readonly Stack<NavEntry> _back = new();
+    private readonly Stack<NavEntry> _forward = new();
+
+    public bool IsEditorOpen => Editor is not null;
 
     [ObservableProperty]
     private AppSection _currentSection = AppSection.Rules;
@@ -105,7 +116,11 @@ public sealed partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowAddButton));
     }
 
-    partial void OnIsEditorOpenChanged(bool value) => OnPropertyChanged(nameof(ShowAddButton));
+    partial void OnEditorChanged(RuleEditorViewModel? value)
+    {
+        OnPropertyChanged(nameof(IsEditorOpen));
+        OnPropertyChanged(nameof(ShowAddButton));
+    }
 
     partial void OnHasRulesChanged(bool value)
     {
@@ -121,35 +136,176 @@ public sealed partial class MainViewModel : ObservableObject
         RefreshRuleVisibility();
     }
 
-    public void Navigate(AppSection section) => CurrentSection = section;
+    public void Navigate(AppSection section) => Go(new NavEntry(section, null, false));
 
-    public void OpenAddEditor()
+    /// <summary>New rule page; <paramref name="prefill"/> goes to the executable when it ends in .exe, else to the title.</summary>
+    public void OpenAddEditor(string? prefill = null, bool pickProcess = false)
     {
-        OpenEditor(new RuleEditorViewModel(_processCatalog, Settings.CreateRuleDefaults()));
+        Go(new NavEntry(AppSection.Rules, null, true));
+        if (Editor is not { } editor)
+        {
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(prefill))
+        {
+            if (prefill.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            {
+                editor.ExecutableName = prefill;
+            }
+            else
+            {
+                editor.WindowTitle = prefill;
+            }
+        }
+
+        if (pickProcess)
+        {
+            _ = OpenPickerWhenLoadedAsync(editor);
+        }
     }
 
-    public void OpenEditEditor(ProcessRule rule)
+    private static async Task OpenPickerWhenLoadedAsync(RuleEditorViewModel editor)
     {
-        OpenEditor(new RuleEditorViewModel(_processCatalog, rule));
+        await editor.RefreshProcessSnapshotAsync().ConfigureAwait(false);
+        UiDispatch.Post(editor.OpenProcessPicker);
     }
 
-    public void OpenEditor(RuleEditorViewModel editor)
+    public void OpenEditEditor(ProcessRule rule) => Go(new NavEntry(AppSection.Rules, rule.Id, false));
+
+    public void GoBack() => Step(_back, _forward);
+
+    public void GoForward() => Step(_forward, _back);
+
+    /// <summary>Breadcrumb and Escape: back to the list, as a step back when that is where the page was opened from.</summary>
+    public void LeaveEditor()
     {
-        Editor = editor;
-        IsEditorOpen = true;
-        _ = editor.RefreshProcessSnapshotAsync();
+        if (_back.TryPeek(out var previous) && previous == ListEntry)
+        {
+            GoBack();
+        }
+        else
+        {
+            Navigate(AppSection.Rules);
+        }
+    }
+
+    public void AcceptPrompt()
+    {
+        var prompt = Prompt;
+        Prompt = null;
+        prompt?.OnConfirm();
+    }
+
+    public void DismissPrompt() => Prompt = null;
+
+    public void RequestDeleteRule(ProcessRule rule) => Prompt = new PendingConfirm(
+        Loc.Get("DeleteRuleTitle"),
+        string.Format(Loc.Get("DeleteRuleText"), rule.DisplayName),
+        Loc.Get("DeleteRuleConfirm"),
+        Loc.Get("Cancel"),
+        () =>
+        {
+            var wasOpen = Editor?.RuleId == rule.Id;
+            DeleteRule(rule);
+            if (wasOpen)
+            {
+                FinishEditing();
+            }
+        });
+
+    public void RequestDeleteEditedRule()
+    {
+        if (Editor is not null && Rules.FirstOrDefault(r => r.Id == Editor.RuleId) is { } rule)
+        {
+            RequestDeleteRule(rule);
+        }
+    }
+
+    private NavEntry CurrentEntry =>
+        Editor is null ? new NavEntry(CurrentSection, null, false)
+        : Rules.Any(r => r.Id == Editor.RuleId) ? new NavEntry(AppSection.Rules, Editor.RuleId, false)
+        : new NavEntry(AppSection.Rules, null, true);
+
+    private void Go(NavEntry target)
+    {
+        if (target == CurrentEntry)
+        {
+            return;
+        }
+
+        Guard(() =>
+        {
+            _back.Push(CurrentEntry);
+            _forward.Clear();
+            Show(target);
+        });
+    }
+
+    private void Step(Stack<NavEntry> from, Stack<NavEntry> to)
+    {
+        // Pages of rules deleted since are skipped.
+        while (from.TryPeek(out var next) && next.RuleId is { } id && Rules.All(r => r.Id != id))
+        {
+            from.Pop();
+        }
+
+        if (from.Count == 0)
+        {
+            return;
+        }
+
+        Guard(() =>
+        {
+            to.Push(CurrentEntry);
+            Show(from.Pop());
+        });
+    }
+
+    /// <summary>Runs <paramref name="proceed"/> now, or after the user agrees to drop unsaved rule edits.</summary>
+    private void Guard(Action proceed)
+    {
+        if (Editor is { IsDirty: true })
+        {
+            Prompt = new PendingConfirm(Loc.Get("DiscardChangesTitle"), Loc.Get("DiscardChangesText"), Loc.Get("DiscardChanges"), Loc.Get("KeepEditing"), proceed);
+            return;
+        }
+
+        proceed();
+    }
+
+    private void Show(NavEntry entry)
+    {
+        CurrentSection = entry.Section;
+        Editor = entry.IsAdd
+            ? new RuleEditorViewModel(_processCatalog, Settings.CreateRuleDefaults())
+            : entry.RuleId is { } id && Rules.FirstOrDefault(r => r.Id == id) is { } rule
+                ? new RuleEditorViewModel(_processCatalog, rule)
+                : null;
+        if (Editor is not null)
+        {
+            _ = Editor.RefreshProcessSnapshotAsync();
+        }
+    }
+
+    /// <summary>Save, Cancel and Delete end the page without asking: back to the list.</summary>
+    private void FinishEditing()
+    {
+        _forward.Clear();
+        if (_back.TryPeek(out var previous) && previous == ListEntry)
+        {
+            _back.Pop();
+        }
+        else
+        {
+            _back.Push(CurrentEntry);
+        }
+
+        Show(ListEntry);
     }
 
     [RelayCommand]
-    private void CloseEditor()
-    {
-        IsEditorOpen = false;
-    }
-
-    public void ClearEditor()
-    {
-        Editor = null;
-    }
+    private void CloseEditor() => FinishEditing();
 
     [RelayCommand]
     private void SaveEditor()
@@ -166,7 +322,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         AddOrUpdateRule(rule);
-        CloseEditor();
+        FinishEditing();
     }
 
     public void AddOrUpdateRule(ProcessRule rule)
@@ -267,3 +423,6 @@ public sealed partial class MainViewModel : ObservableObject
         !string.IsNullOrWhiteSpace(value)
         && value.Contains(query, StringComparison.OrdinalIgnoreCase);
 }
+
+/// <summary>A confirmation shown by the shell; <see cref="OnConfirm"/> runs when the user accepts.</summary>
+public sealed record PendingConfirm(string Title, string Text, string ConfirmLabel, string CancelLabel, Action OnConfirm);

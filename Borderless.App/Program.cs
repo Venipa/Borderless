@@ -121,6 +121,7 @@ public sealed class BorderlessApp : Application
         {
             Content = new Shell(),
         };
+        _mainWindow.NonClientHitTest = ResizeEdgeAt;
         _mainWindow.ClosingRequested += OnMainWindowClosingRequested;
         _mainWindow.Opened += opened =>
         {
@@ -300,6 +301,23 @@ public sealed class BorderlessApp : Application
         }
 
         _tray.ToolTip = Loc.Get("AppTitle");
+    }
+
+    // Decorations.None has no native frame, so the outer edge acts as the resize border (AwAUI ignores it while maximized).
+    private WindowHitTestKind ResizeEdgeAt(Point p)
+    {
+        const double Edge = 6, Corner = 12;
+        var size = _mainWindow!.ClientSize;
+        bool left = p.X < Edge, right = p.X >= size.Width - Edge, top = p.Y < Edge, bottom = p.Y >= size.Height - Edge;
+        bool nearLeft = p.X < Corner, nearRight = p.X >= size.Width - Corner, nearTop = p.Y < Corner, nearBottom = p.Y >= size.Height - Corner;
+        if ((top && nearLeft) || (left && nearTop)) return WindowHitTestKind.ResizeNorthWest;
+        if ((top && nearRight) || (right && nearTop)) return WindowHitTestKind.ResizeNorthEast;
+        if ((bottom && nearLeft) || (left && nearBottom)) return WindowHitTestKind.ResizeSouthWest;
+        if ((bottom && nearRight) || (right && nearBottom)) return WindowHitTestKind.ResizeSouthEast;
+        if (left) return WindowHitTestKind.ResizeWest;
+        if (right) return WindowHitTestKind.ResizeEast;
+        if (top) return WindowHitTestKind.ResizeNorth;
+        return bottom ? WindowHitTestKind.ResizeSouth : WindowHitTestKind.Default;
     }
 
     internal static Bitmap? LoadIcon(string resource)

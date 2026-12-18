@@ -15,6 +15,18 @@ public partial class RulesPage
 
     private IDisposable? _refresh;
 
+    /// <summary>Set by the shell when the editor closes; the next list mount plays the back transition.</summary>
+    internal static bool BackFromEditor;
+
+    private readonly bool _backFromEditor = TakeBackFlag();
+
+    private static bool TakeBackFlag()
+    {
+        var value = BackFromEditor;
+        BackFromEditor = false;
+        return value;
+    }
+
     private static MainViewModel Vm => BorderlessApp.MainViewModel;
 
     protected override void OnMount() => _refresh = UiRefresh.Subscribe(Invalidate);
@@ -36,6 +48,26 @@ public partial class RulesPage
         on
             ? new ToolTip { Content = Loc.Get(tooltipKey), Children = [new Span { Class = "icon-wrap", Children = [new Svg(icon) { Class = "ico-sm feature-icon" }] }] }
             : null;
+
+    // Mute keeps the crossed speaker; a lowered level shows a quiet speaker with its percent.
+    private static Node? VolumeFeature(ProcessRule rule)
+    {
+        if (!rule.MuteInBackground)
+        {
+            return null;
+        }
+
+        if (rule.BackgroundVolume <= 0)
+        {
+            return Feature(true, Icons.VolumeX, "BadgeMuteBackground");
+        }
+
+        return new ToolTip
+        {
+            Content = string.Format(Loc.Get("BadgeBackgroundVolume"), rule.BackgroundVolume),
+            Children = [new Span { Class = "icon-wrap vol-feature", Children = [new Svg(Icons.Speaker1) { Class = "ico-sm feature-icon" }, new Text($"{rule.BackgroundVolume}%") { Class = "vol-feature-text" }] }],
+        };
+    }
 
     private static string StatusTooltip(RuleLiveStatus status) => status switch
     {
@@ -69,14 +101,18 @@ public partial class RulesPage
         }
     }
 
-    // Staggered entrance: 30ms per row, capped so long lists don't trail.
-    private static string RowDelay(int index) => $"animation-delay: {Math.Min(index, 8) * 30}ms";
+    // Staggered row entrance only on a fresh visit; coming back from the editor the whole page animates instead.
+    private string RowDelay(int index) => _backFromEditor ? "animation: none" : $"animation-delay: {Math.Min(index, 8) * 30}ms";
 
-    private static string Dash(string? value) => string.IsNullOrWhiteSpace(value) ? "—" : value;
-
-    private static void DeleteRule(PointerEvent e, ProcessRule rule)
+    private static Node Tag(SvgDocument icon, string text, string cls) => new Span
     {
-        e.StopPropagation();
-        Vm.DeleteRuleCommand.Execute(rule);
-    }
+        Class = cls,
+        Children = [new Svg(icon) { Class = "tag-icon" }, new Text(text) { Class = "tag-text" }],
+    };
+
+    private static NodeList RowMenu(ProcessRule rule) =>
+    [
+        new MenuItem { Header = Loc.Get("EditRuleMenu"), OnClick = _ => Vm.OpenEditEditor(rule) },
+        new MenuItem { Header = Loc.Get("DeleteRuleTooltip"), OnClick = _ => Vm.RequestDeleteRule(rule) },
+    ];
 }

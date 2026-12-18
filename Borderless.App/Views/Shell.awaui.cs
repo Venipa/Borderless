@@ -11,8 +11,6 @@ namespace Borderless.App.Views;
 
 public partial class Shell
 {
-    private const int EditorCloseMs = 180;
-
     private readonly State<bool> _paneOpen = new(true);
     private IDisposable? _refresh;
     private bool _wasEditorOpen;
@@ -24,32 +22,88 @@ public partial class Shell
     protected override void OnMount()
     {
         _refresh = UiRefresh.Subscribe(OnModelChanged);
+        if (Root?.Input is { } input)
+        {
+            input.PreviewKeyDown += OnPreviewKey;
+            input.PreviewPointerDown += OnPreviewPointer;
+        }
     }
 
-    protected override void OnUnmount() => _refresh?.Dispose();
+    protected override void OnUnmount()
+    {
+        _refresh?.Dispose();
+        if (Root?.Input is { } input)
+        {
+            input.PreviewKeyDown -= OnPreviewKey;
+            input.PreviewPointerDown -= OnPreviewPointer;
+        }
+    }
+
+    // With nothing focused, keys go to the root element and never bubble through the shell.
+    private void OnPreviewKey(KeyEvent e)
+    {
+        if (e.Target == Root?.RootElement)
+        {
+            OnKey(e);
+        }
+    }
+
+    /// <summary>Escape leaves a dialog or the rule page; Alt+Left/Right step through page history.</summary>
+    private static void OnKey(KeyEvent e)
+    {
+        if (e.DefaultPrevented)
+        {
+            return;
+        }
+
+        var alt = e.Modifiers == KeyModifiers.Alt;
+        if (e.Key == "Escape" && Vm.Prompt is not null)
+        {
+            Vm.DismissPrompt();
+        }
+        else if (e.Key == "Escape" && Vm.Editor is not null)
+        {
+            Vm.LeaveEditor();
+        }
+        else if (alt && e.Key == "ArrowLeft")
+        {
+            Vm.GoBack();
+        }
+        else if (alt && e.Key == "ArrowRight")
+        {
+            Vm.GoForward();
+        }
+        else
+        {
+            return;
+        }
+
+        e.PreventDefault();
+    }
+
+    // Mouse back/forward buttons, wherever the pointer is.
+    private static void OnPreviewPointer(PointerEvent e)
+    {
+        if (e.Button == PointerButtons.X1)
+        {
+            Vm.GoBack();
+        }
+        else if (e.Button == PointerButtons.X2)
+        {
+            Vm.GoForward();
+        }
+    }
 
     private void OnModelChanged()
     {
-        // Slide-out: keep the editor mounted for the close animation, then drop it.
-        if (_wasEditorOpen && !Vm.IsEditorOpen && Vm.Editor is not null)
+        // Leaving the editor plays the list's back transition instead of its first-load row stagger.
+        if (_wasEditorOpen && !Vm.IsEditorOpen)
         {
-            _ = ClearEditorLaterAsync();
+            RulesPage.BackFromEditor = true;
         }
 
         _wasEditorOpen = Vm.IsEditorOpen;
         Invalidate();
-    }
-
-    private static async Task ClearEditorLaterAsync()
-    {
-        await Task.Delay(EditorCloseMs).ConfigureAwait(false);
-        UiDispatch.Post(() =>
-        {
-            if (!Vm.IsEditorOpen)
-            {
-                Vm.ClearEditor();
-            }
-        });
     }
 
     private Node NavItem(AppSection section, SvgDocument icon, string label)
