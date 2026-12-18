@@ -3,9 +3,39 @@ title: Usage
 description: "Add a rule by window title or exe and keep Borderless running to force borderless windowed on your games."
 ---
 
-1. Start Borderless
-2. Add a rule (pick a process or enter title / exe; optional regex and match condition)
-3. Set options (borderless, expand, input, background audio, etc.)
-4. Leave it running; matching windows are re-applied about once per second
+Borderless works with rules. One rule describes one game or window and the options to apply to it. A rule is applied as soon as a matching window shows up.
 
-Rules and settings are stored in `%LocalAppData%\Borderless\`.
+## Add a rule
+
+1. Start Borderless. On the **Rules** page click **Add rule** (or **Pick from running apps** on the empty page).
+2. Pick the running process, or type the match yourself:
+   - **Window title**, for example `Counter-Strike 2`. Use the regex toggle (**Match title as regular expression**) for patterns like `^Marvel Rivals`.
+   - **Executable name**, for example `cs2.exe`.
+3. Choose the **Match condition**: **Both** (all filled fields must match), **And** (title and exe are both required) or **Or** (either one is enough).
+4. Set the options below, then click **Save**.
+
+## Options
+
+- **Video:** **Borderless window**, **Always on top**, **Max size / expand to screen**, **Custom dimension** (X, Y, width, height; width and height 0 use the monitor size).
+- **Input:** **Lock cursor to window**, **Hide mouse cursor**, **Remove game menus**.
+- **Audio:** **In background** is **Off**, **Mute** or **Custom**. Custom sets a background volume that is used while the game is not in front. Your mixer level comes back when it is.
+
+The **Defaults** page sets the options a new rule starts with. Some games already have their own borderless mode. If a rule fights the game, turn **Borderless window** off. See [Compatibility](/docs/compatibility).
+
+## Keep it running
+
+Matching windows are re-applied about once per second, so a game that restores its window frame is fixed again. Each rule shows its status: **Matching process active**, **No matching process**, **Rule disabled** or **Error applying rule**.
+
+## Tray
+
+Under **Settings** you can turn on **Start on startup**, **Close to tray** and **Start in tray**. With close to tray, closing the window keeps Borderless running. The tray menu has **Show**, **Hide** and **Quit**. Quit to stop applying rules.
+
+## Admin rights
+
+Borderless requests the highest rights available to your account, so you may see a UAC prompt. A game that runs as admin can only be restyled by Borderless when Borderless is elevated too. With **Start on startup** it is registered as a logon task so it can start elevated.
+
+## Cursor lock
+
+**Lock cursor to window** and **Hide mouse cursor** are released with Alt+Tab (the lock releases the cursor, the hide shows it again).
+
+More on each option: [Features](/docs/features). Coming from another tool: [Alternatives](/docs/alternatives).

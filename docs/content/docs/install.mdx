@@ -1,14 +1,44 @@
 ---
 title: Install
-description: "Download and install Borderless, a free borderless windowed tool for Windows games, as a setup, zip or MSIX."
+description: "Download Borderless for Windows: pick the setup, portable zip or MSIX, check requirements, and learn how updates, uninstall and settings work."
 ---
 
-1. Download the setup from [Releases](https://github.com/Venipa/Borderless/releases/latest).
+Download Borderless from [Releases](https://github.com/Venipa/Borderless/releases/latest). Every release is built for 64-bit Windows.
 
-| Asset | Notes |
+## Which download to pick
+
+| Asset | What it is |
 | --- | --- |
-| `*-win-x64-setup.exe` | Installer |
-| `*-win-x64.zip` | Portable single exe |
-| `*-win-x64-bundled.zip` | Same as the zip (kept for older updaters) |
+| `*-win-x64-setup.exe` | Installer (Inno Setup). Installs per user by default, offers a desktop icon, adds an uninstall entry. |
+| `*-win-x64.zip` | Portable. Unzip anywhere and run `Borderless.exe`. |
+| `*-win-x64-bundled.zip` | Same build as the zip, kept under its old name for older updaters. |
+| `*-win-x64.msix` | MSIX package. Unsigned unless the release was built with a signing certificate, so you may need to trust the publisher certificate first. |
 
-Run as admin so other windows can be restyled.
+If you are not sure, take the setup. Take the zip if you want nothing installed.
+
+## Requirements
+
+- Windows 10 version 1809 (build 17763) or newer, 64-bit.
+- No .NET runtime. Borderless is a NativeAOT build: one self-contained exe.
+
+The release workflow does not code-sign the exe or the setup, so Windows SmartScreen can show a warning on first run. That is expected for unsigned downloads.
+
+## Run as admin
+
+Borderless asks for the highest rights your account has. Restyling the window of a game that runs as admin needs Borderless to run elevated too. See [Usage](/docs/usage#admin-rights).
+
+## Updates
+
+Borderless can check GitHub Releases for a new version. Turn it on or off under **Settings > Updater**, and use **Check now** to check by hand. When an update is found you see a dialog (or a sidebar hint) with **Download** and **Install after exit**. The download is only started if it matches the checksum GitHub published for it.
+
+Microsoft Store builds update through the Store instead.
+
+## Settings and uninstall
+
+Rules and settings are stored in `%LocalAppData%\Borderless\` (`rules.json` and `settings.json`).
+
+- Setup: remove Borderless from Windows **Installed apps**, or use the uninstall entry in the Start menu folder.
+- Zip: close Borderless and delete the folder.
+- Delete `%LocalAppData%\Borderless\` as well if you want your rules gone.
+
+Next: [Usage](/docs/usage), [Features](/docs/features), [Compatibility](/docs/compatibility).
