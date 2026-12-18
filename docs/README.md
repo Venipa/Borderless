@@ -1,33 +1,30 @@
 # Borderless Docs
 
-Fumadocs site for [Borderless](https://github.com/Venipa/Borderless).
+Docs and landing page for [Borderless](https://github.com/Venipa/Borderless), built with
+[TanStack Start](https://tanstack.com/start) and [Fumadocs](https://fumadocs.dev). The build prerenders
+every route to static files for GitHub Pages at https://venipa.github.io/Borderless/.
 
-## Local
+## Commands
 
 ```bash
 cd docs
 bun install
-bun run dev
+bun run dev          # http://localhost:3000/Borderless/
+bun run build        # static site in dist/client
+bun run serve        # serve dist/client under /Borderless/ on http://localhost:4173/Borderless/
+bun run types:check
 ```
 
-Open http://localhost:3000
+## How it is built
 
-## Static build (GitHub Pages)
+- `SITE_URL` sets the public URL and base path (default `https://venipa.github.io/Borderless`). It drives
+  the Vite `base`, canonical URLs, OG tags, sitemap and `llms.txt` links.
+- The latest GitHub release (version, assets, notes) is read at build time. The workflow also runs nightly,
+  so the download section stays current. If the API fails, the page falls back to a link to the releases page.
+  Set `GITHUB_TOKEN` to authenticate the request.
+- OG images (`/og/home.png`, `/og/docs/<page>/image.png`) are rendered with Takumi during `build` into
+  `public/og` (git-ignored).
+- Docs content lives in `content/docs`. Search (`/api/search`), `llms.txt`, `llms-full.txt` and per-page
+  `.md` files are generated from it.
 
-```bash
-bun run build:pages
-bun run start
-```
-
-`build:pages` derives Next `basePath` from `NEXT_PUBLIC_URL` (pathname) and writes `out/.nojekyll`.
-CI passes the GitHub Pages URL; local fallback is `https://local.pages/Borderless`.
-
-Public assets must use `assetPath()` from `lib/paths.ts` — unoptimized `next/image` does not rewrite `/…` under a subdirectory.
-
-Override with env if needed:
-
-```bash
-NEXT_PUBLIC_URL=https://venipa.github.io/Borderless bun run build
-```
-
-Deployed from `.github/workflows/docs.yml` to https://venipa.github.io/Borderless/
+Deployed by `.github/workflows/docs.yml`.

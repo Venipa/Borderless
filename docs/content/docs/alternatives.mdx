@@ -1,0 +1,64 @@
+---
+title: Alternatives
+description: "How Borderless compares to Borderless Gaming, Windowed Borderless Gaming, WindowTop, DxWnd, Fullscreenizer, SRWE, Special K, Magpie and Lossless Scaling."
+---
+
+Borderless is a free Windows tool that forces borderless windowed mode on games and apps. You add one rule per game, matched by window title, executable or a title regex, and Borderless keeps the style applied while it runs. If you are coming from another tool, this page says what each one is and when Borderless fits better.
+
+## Borderless Gaming alternative
+
+[Borderless Gaming](https://github.com/andrewmd5/Borderless-Gaming) is a Windows tool for playing games in a borderless window without alt-tab trouble. It is also on Steam.
+
+Borderless does the same core job. It matches games by window title or exe (with optional regex) and re-applies the style about once a second, so a game that restores its window frame is fixed again. It adds always on top, expand to screen or a custom size, cursor lock and hide, and background volume.
+
+## Windowed Borderless Gaming alternative
+
+Windowed Borderless Gaming is another tool in the same category as Borderless Gaming, for running games in a borderless window.
+
+Borderless keeps that approach per game. Each rule stores its own options, so one game can be borderless and expanded, while another only stays on top. It is free, GPL-3.0 licensed and ships as a single NativeAOT executable.
+
+## Borderless vs WindowTop
+
+[WindowTop](https://windowtop.info) is a window utility for Windows with always on top, opacity and picture-in-picture features.
+
+Borderless is narrower: it removes the window frame, keeps it removed, and can lock or hide the cursor and mute or lower a game in the background. Rules are saved per executable or title and run from the tray.
+
+## DxWnd alternative
+
+DxWnd is a window hooker that runs fullscreen programs in a window.
+
+Borderless does not hook the game. It restyles the game's window from outside, so it works best with games and apps that already run in a window. Setup is a rule with the game's exe or title, then Borderless window and Expand to screen.
+
+## Fullscreenizer alternative
+
+[Fullscreenizer](https://github.com/KasumiL5x/Fullscreenizer) is a small tool that makes games run in borderless fullscreen instead of windowed mode.
+
+Borderless covers that case and remembers it. Rules are saved per game and re-applied automatically, so you do not toggle each game by hand. It also supports a custom position and size when you do not want the full monitor.
+
+## SRWE alternative
+
+[SRWE (Simple Runtime Window Editor)](https://github.com/dtgDTGdtg/SRWE) edits window position, size and style of a running program.
+
+Borderless is for the repeatable case: set the style once in a rule and it is applied whenever the matching window shows up. It also handles cursor lock, hiding the cursor, removing game menus and background volume.
+
+## Special K borderless alternative
+
+[Special K](https://www.special-k.info) is a broad toolkit for PC games that fixes and enhances graphics and performance, and includes window mode options.
+
+If you only want a window to be borderless, Borderless is a small separate app that works from outside the game and needs no injection into it. Create a rule, pick the process and enable Borderless window.
+
+## Magpie alternative
+
+[Magpie](https://github.com/Blinue/Magpie) is a general-purpose window upscaler for Windows 10 and 11.
+
+Magpie scales a window up; Borderless changes its frame and layout. They solve different problems, but if the thing you wanted from Magpie is a windowed game that fills the screen without a border, Borderless does that with Borderless window and Expand to screen.
+
+## Lossless Scaling alternative
+
+[Lossless Scaling](https://store.steampowered.com/app/993090/Lossless_Scaling/) is a Steam app for scaling games and windowed content.
+
+Borderless does not upscale or generate frames. It makes the window borderless and keeps it that way, which is the part many people use windowed-to-fullscreen tools for.
+
+## Switching from another tool
+
+Borderless rules are per executable or window title. Open Borderless, add a rule for each game (pick it from the running process list), turn on the options you used before, and leave Borderless running in the tray. See [Usage](/docs/usage) and [Features](/docs/features).

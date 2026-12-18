@@ -2,32 +2,47 @@
   "name": "borderless-docs",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
+  "sideEffects": false,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "build:pages": "node ./scripts/build-pages.mjs",
-    "start": "serve out",
-    "types:check": "next typegen && tsc --noEmit"
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "bun scripts/serve.ts",
+    "serve": "bun scripts/serve.ts",
+    "types:check": "tsc --noEmit",
+    "test": "bun scripts/check-release-notes.ts"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@tanstack/react-router": "^1.170.46",
+    "@tanstack/react-start": "^1.170.0",
+    "@tanstack/start-static-server-functions": "^1.167.44",
     "cnfast": "^0.1.0",
-    "fumadocs-core": "^16.14.0",
-    "fumadocs-mdx": "^15.2.2",
-    "fumadocs-ui": "^16.14.0",
+    "fumadocs-core": "^17.0.2",
+    "fumadocs-mdx": "^16.1.5",
+    "fumadocs-ui": "^17.0.2",
+    "hast-util-to-jsx-runtime": "^2.3.7",
     "lucide-react": "^1.28.0",
-    "next": "^16.3.0",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "takumi-js": "^2.22.1",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
     "@types/mdx": "^2.0.14",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "postcss": "^8.5.24",
-    "serve": "^14.2.6",
+    "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.3.3",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "vite": "^8.4.1"
   }
 }

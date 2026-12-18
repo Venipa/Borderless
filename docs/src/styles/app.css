@@ -1,8 +1,10 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+@import '@fontsource-variable/inter';
 
 @theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --color-fd-primary: #da3477;
   --color-fd-primary-foreground: #ffffff;
   --color-fd-ring: #da3477;
@@ -21,4 +23,38 @@ html {
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* Release notes open and close with a height transition where the browser supports it. */
+.release-details {
+  interpolate-size: allow-keywords;
+}
+
+.release-details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 250ms cubic-bezier(0.1, 0.9, 0.2, 1),
+    content-visibility 250ms allow-discrete;
+}
+
+.release-details[open]::details-content {
+  block-size: auto;
+}
+
+@keyframes press-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.6;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .release-details::details-content {
+    transition: none;
+  }
 }
