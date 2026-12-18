@@ -27,6 +27,10 @@ public sealed class RuleEngineService : IDisposable
     private int _tickRunning;
     private bool _disposed;
 
+    // Rooted here: Windows calls it until UnhookWinEvent.
+    private readonly NativeMethods.WinEventProc _onForeground;
+    private IntPtr _foregroundHook;
+
     /// <summary>
     /// Fired on the UI thread after each apply pass with live statuses for matched rule ids.
     /// Missing ids are idle (no matching process this tick).
@@ -47,6 +51,7 @@ public sealed class RuleEngineService : IDisposable
         _audioMuteService.BackgroundVolumeLearned += OnBackgroundVolumeLearned;
         // Tick on the UI thread.
         _timer = new System.Threading.Timer(_ => UiDispatch.Post(QueueTick));
+        _onForeground = (_, _, hwnd, _, _, _, _) => OnForegroundChanged(hwnd);
     }
 
     public void UpdateRules(IEnumerable<ProcessRule> rules)
@@ -64,7 +69,16 @@ public sealed class RuleEngineService : IDisposable
 
     public float? ReadFrontLevel(int processId) => _audioMuteService.ReadFrontLevel(processId);
 
-    public void Start() => _timer.Change(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
+    /// <summary>Call on the UI thread: the foreground hook is delivered through its message loop.</summary>
+    public void Start()
+    {
+        _timer.Change(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
+        if (_foregroundHook == IntPtr.Zero)
+        {
+            _foregroundHook = NativeMethods.SetWinEventHook(
+                NativeMethods.EventSystemForeground, NativeMethods.EventSystemForeground, IntPtr.Zero, _onForeground, 0, 0, NativeMethods.WinEventOutOfContext);
+        }
+    }
 
     public void Stop() => _timer.Change(Timeout.Infinite, Timeout.Infinite);
 
@@ -77,6 +91,12 @@ public sealed class RuleEngineService : IDisposable
 
         _disposed = true;
         Stop();
+        if (_foregroundHook != IntPtr.Zero)
+        {
+            NativeMethods.UnhookWinEvent(_foregroundHook);
+            _foregroundHook = IntPtr.Zero;
+        }
+
         _inputCaptureService.Dispose();
         _audioMuteService.Dispose();
     }
@@ -245,26 +265,8 @@ public sealed class RuleEngineService : IDisposable
             }
         }
 
-        // Volume is per process: one focused window keeps the whole process at its normal level,
-        // even when the same process has other (background) windows that match. Quietest rule wins.
-        foreach (var process in matches.Where(m => m.Rule.MuteInBackground).GroupBy(m => m.ProcessId))
-        {
-            try
-            {
-                var front = process.Where(m => m.IsForeground).Select(m => m.Rule).FirstOrDefault();
-                _audioMuteService.SetVolume(
-                    process.Key,
-                    front is null ? process.Min(m => Math.Clamp(m.Rule.BackgroundVolume, 0, 100)) : null,
-                    front is null ? null : FrontVolume(front));
-            }
-            catch
-            {
-                foreach (var match in process)
-                {
-                    statuses[match.Rule.Id] = RuleLiveStatus.Error;
-                }
-            }
-        }
+        // The foreground now, not the one read when this tick started, so it never undoes a newer hook switch.
+        ApplyVolumes(matches, NativeMethods.GetForegroundWindow(), statuses);
 
         foreach (var stalePid in _muteTrackedPids.Except(matchedMutePids).ToList())
         {
@@ -277,12 +279,43 @@ public sealed class RuleEngineService : IDisposable
             _muteTrackedPids.Add(pid);
         }
 
-        if (matchedMutePids.Count > 0)
-        {
-            _audioMuteService.Refresh();
-        }
-
         RuleStatusesChanged?.Invoke(statuses);
+    }
+
+    /// <summary>Focus moved: switch game volume now instead of on the next tick (equal targets are no-ops).</summary>
+    private void OnForegroundChanged(nint hwnd)
+    {
+        if (!_disposed && _lastMatches.Count > 0)
+        {
+            ApplyVolumes(_lastMatches, hwnd, null);
+        }
+    }
+
+    // Volume is per process: one focused window keeps the whole process at its normal level,
+    // even when the same process has other (background) windows that match. Quietest rule wins.
+    private void ApplyVolumes(List<WindowMatch> matches, nint foreground, Dictionary<Guid, RuleLiveStatus>? statuses)
+    {
+        foreach (var process in matches.Where(m => m.Rule.MuteInBackground).GroupBy(m => m.ProcessId))
+        {
+            try
+            {
+                var front = process.Where(m => m.Hwnd == foreground).Select(m => m.Rule).FirstOrDefault();
+                _audioMuteService.SetVolume(
+                    process.Key,
+                    front is null ? process.Min(m => Math.Clamp(m.Rule.BackgroundVolume, 0, 100)) : null,
+                    front is null ? null : FrontVolume(front));
+            }
+            catch
+            {
+                if (statuses is not null)
+                {
+                    foreach (var match in process)
+                    {
+                        statuses[match.Rule.Id] = RuleLiveStatus.Error;
+                    }
+                }
+            }
+        }
     }
 
     /// <summary>The in-front level only counts in Custom mode; Mute and a null level put back the level read before lowering.</summary>

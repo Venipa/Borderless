@@ -115,6 +115,13 @@
   <data name="SettingsEnableUpdater" xml:space="preserve"><value>Enable updater</value></data>
   <data name="SettingsShowUpdateDialog" xml:space="preserve"><value>Show update dialog when a new version is found</value></data>
   <data name="SettingsShowUpdateDialogHint" xml:space="preserve"><value>When off, only the sidebar reminder is shown.</value></data>
+  <data name="SettingsAudioGroup" xml:space="preserve"><value>Audio</value></data>
+  <data name="SettingsFadeVolume" xml:space="preserve"><value>Fade between levels</value></data>
+  <data name="SettingsFadeVolumeHint" xml:space="preserve"><value>Smooth change when a game goes to the background or comes back.</value></data>
+  <data name="SettingsFadeSpeed" xml:space="preserve"><value>Fade speed</value></data>
+  <data name="FadeSpeedShort" xml:space="preserve"><value>Short</value></data>
+  <data name="FadeSpeedMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="FadeSpeedLong" xml:space="preserve"><value>Long</value></data>
   <data name="SettingsAutoUpdate" xml:space="preserve"><value>Update as soon as a new update is found (without user confirmation)</value></data>
   <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>Not available for Store builds. The Microsoft Store always confirms installs.</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>Check for updates</value></data>

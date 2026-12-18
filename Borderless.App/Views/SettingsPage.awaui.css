@@ -21,6 +21,10 @@
     font-size: 14px;
 }
 
+.split-label-disabled {
+    opacity: 0.5;
+}
+
 .split-control {
     width: 220px;
     flex-shrink: 0;

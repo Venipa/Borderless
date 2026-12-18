@@ -81,6 +81,12 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     private bool _showUpdateDialog = true;
 
     [ObservableProperty]
+    private bool _fadeVolume = true;
+
+    [ObservableProperty]
+    private FadeSpeed _fadeSpeed = FadeSpeed.Medium;
+
+    [ObservableProperty]
     private bool _isCheckingForUpdates;
 
     [ObservableProperty]
@@ -144,6 +150,8 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         AutoUpdateWithoutConfirmation = AppDistribution.UsesGitHubUpdates
             && settings.AutoUpdateWithoutConfirmation;
         ShowUpdateDialog = settings.ShowUpdateDialog ?? true;
+        FadeVolume = settings.FadeVolume;
+        FadeSpeed = settings.FadeSpeed;
         _suppressSave = false;
 
         _startup.Apply(StartOnStartup);
@@ -496,6 +504,8 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         ScheduleSave();
     }
     partial void OnShowUpdateDialogChanged(bool value) => ScheduleSave();
+    partial void OnFadeVolumeChanged(bool value) => ScheduleSave();
+    partial void OnFadeSpeedChanged(FadeSpeed value) => ScheduleSave();
 
     private void ScheduleSave()
     {
@@ -566,6 +576,8 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         UiLanguage = SelectedLanguage?.Code ?? LanguageManager.SystemCode,
         UpdaterEnabled = UpdaterEnabled,
         AutoUpdateWithoutConfirmation = AutoUpdateWithoutConfirmation,
-        ShowUpdateDialog = ShowUpdateDialog
+        ShowUpdateDialog = ShowUpdateDialog,
+        FadeVolume = FadeVolume,
+        FadeSpeed = FadeSpeed
     };
 }

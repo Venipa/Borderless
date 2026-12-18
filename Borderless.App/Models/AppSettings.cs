@@ -62,6 +62,18 @@ public sealed class AppSettings
     /// Nullable so older settings.json without the key still default to on.
     /// </summary>
     public bool? ShowUpdateDialog { get; set; }
+
+    /// <summary>Fade game volume between its in-front and background levels instead of switching at once.</summary>
+    public bool FadeVolume { get; set; } = true;
+
+    public FadeSpeed FadeSpeed { get; set; } = FadeSpeed.Medium;
+}
+
+public enum FadeSpeed
+{
+    Short,
+    Medium,
+    Long
 }
 
 public enum AppSection

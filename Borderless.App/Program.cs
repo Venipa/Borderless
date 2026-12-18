@@ -103,6 +103,15 @@ public sealed class BorderlessApp : Application
         var loweredAudio = new LoweredAudioStore(settingsStore.Folder);
         var audio = new AudioMuteService(loweredAudio);
         loweredAudio.RestoreLeftovers(audio.RestoreLevel);
+        void ApplyFade() => audio.Fade = settings.FadeVolume ? AudioMuteService.FadeDurations(settings.FadeSpeed) : null;
+        ApplyFade();
+        settings.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(AppSettingsViewModel.FadeVolume) or nameof(AppSettingsViewModel.FadeSpeed))
+            {
+                ApplyFade();
+            }
+        };
         _ruleEngine = new RuleEngineService(new WindowStyleService(), audio, new InputCaptureService());
         MainViewModel = new MainViewModel(ruleStore, _ruleEngine, ProcessCatalog, settings);
         UiRefresh.Watch(MainViewModel);

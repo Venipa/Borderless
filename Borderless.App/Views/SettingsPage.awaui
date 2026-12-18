@@ -15,6 +15,22 @@
                                  IsChecked="@S.StartInTray" IsCheckedChanged="v => S.StartInTray = v" />
             </div>
 
+            <text class="group-title">@Loc.Get("SettingsAudioGroup")</text>
+            <div class="group-card">
+                <SwitchOptionRow Title="@Loc.Get("SettingsFadeVolume")" Description="@Loc.Get("SettingsFadeVolumeHint")"
+                                 IsChecked="@S.FadeVolume" IsCheckedChanged="v => S.FadeVolume = v" />
+                <div class="split-row">
+                    <text class="@(S.FadeVolume ? "split-label" : "split-label split-label-disabled")">@Loc.Get("SettingsFadeSpeed")</text>
+                    <div class="split-control">
+                        <ComboBox ItemsSource="@FadeSpeeds"
+                                  SelectedIndex="@((int)S.FadeSpeed)"
+                                  SelectedIndexChanged="OnFadeSpeedChanged"
+                                  ItemText="FadeSpeedText"
+                                  IsEnabled="@S.FadeVolume" />
+                    </div>
+                </div>
+            </div>
+
             <text class="group-title">@Loc.Get("SettingsLanguageGroup")</text>
             <div class="group-card group-gap">
                 <div class="split-row">
