@@ -104,7 +104,7 @@ export function Workflow() {
               <span
                 className={cn(
                   'grid size-5 place-items-center rounded-full text-xs font-semibold',
-                  scene.step === step.id ? 'bg-fd-primary text-fd-primary-foreground' : 'bg-fd-muted text-fd-muted-foreground',
+                  scene.step === step.id ? 'bg-brand text-white' : 'bg-fd-muted text-fd-muted-foreground',
                 )}
               >
                 {step.id}

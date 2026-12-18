@@ -12,7 +12,7 @@ import {
 import { Suspense, use } from 'react';
 import { useMDXComponents } from '@/components/mdx';
 import { breadcrumbJsonLd, jsonLdScript, seo } from '@/lib/seo';
-import { appName, docsDescription, getPageImageUrl, repoUrl, gitConfig, seoKeywords } from '@/lib/shared';
+import { appName, docsDescription, getPageImageUrl, repoUrl, gitConfig, noindexDocs, seoKeywords } from '@/lib/shared';
 import { absUrl, basePath } from '@/lib/site';
 import { docsClient, source } from '@/lib/source';
 
@@ -46,8 +46,7 @@ export const Route = createFileRoute('/docs/$')({
 
     const title = isIndex ? `${appName} Docs` : `${loaderData.title} | ${appName} Docs`;
 
-    return {
-      ...seo({
+    const head = seo({
         title,
         description: loaderData.description,
         path: `${loaderData.url}/`,
@@ -56,7 +55,10 @@ export const Route = createFileRoute('/docs/$')({
         // competitor names, for people searching for other tools
         keywords: loaderData.url === '/docs/alternatives' ? seoKeywords : undefined,
         type: 'article',
-      }),
+      });
+    return {
+      ...head,
+      meta: noindexDocs.has(loaderData.url) ? [...head.meta, { name: 'robots', content: 'noindex' }] : head.meta,
       scripts: [jsonLdScript(breadcrumbJsonLd(loaderData))],
     };
   },

@@ -13,7 +13,7 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
         <p className="max-w-md text-fd-muted-foreground">This page failed to load. Try again.</p>
         <button
           type="button"
-          className="rounded-lg bg-fd-primary px-4 py-2 text-sm font-medium text-fd-primary-foreground"
+          className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white"
           onClick={() => {
             reset();
             void router.invalidate();

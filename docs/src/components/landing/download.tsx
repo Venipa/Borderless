@@ -112,7 +112,7 @@ export function Download({ release, recent }: { release: Release | null; recent:
             {release.tag} · {formatReleaseDate(release.publishedAt)} · Windows 10/11
           </p>
           <div className="mt-8 flex justify-center">
-            <div className="inline-flex rounded-lg bg-fd-primary text-fd-primary-foreground shadow-lg shadow-fd-primary/20">
+            <div className="inline-flex rounded-lg bg-brand text-white shadow-lg shadow-brand/20">
               {release.installer ? (
                 <a
                   href={release.installer.url}
@@ -120,7 +120,7 @@ export function Download({ release, recent }: { release: Release | null; recent:
                 >
                   <DownloadIcon aria-hidden className="size-5" />
                   Download for Windows
-                  <span className="text-xs font-normal opacity-85">{formatBytes(release.installer.size)}</span>
+                  <span className="text-xs font-normal">{formatBytes(release.installer.size)}</span>
                 </a>
               ) : null}
               <Popover>

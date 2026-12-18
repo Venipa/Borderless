@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createFileRoute } from '@tanstack/react-router';
 import { absUrl } from '@/lib/site';
+import { noindexDocs } from '@/lib/shared';
 import { source } from '@/lib/source';
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -23,6 +24,7 @@ export const Route = createFileRoute('/sitemap.xml')({
           { path: '/', lastmod: today() },
           ...source
             .getPages()
+            .filter((page) => !noindexDocs.has(page.url))
             .map((page) => ({ path: `${page.url}/`, lastmod: lastCommit(`content/docs/${page.path}`) })),
         ];
         const urls = entries

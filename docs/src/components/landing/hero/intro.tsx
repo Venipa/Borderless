@@ -55,11 +55,11 @@ export function HeroActions({ release, stars, align }: { release: Release | null
     <div className={cn('mt-8 flex flex-wrap items-center gap-3', align === 'center' && 'justify-center')}>
       <a
         href={installer?.url ?? latestReleaseUrl}
-        className="inline-flex items-center gap-2 rounded-lg bg-fd-primary px-4 py-2.5 text-sm font-semibold text-fd-primary-foreground transition-colors hover:bg-fd-primary/90 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring"
+        className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand/90 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring"
       >
         <DownloadIcon aria-hidden className="size-4" />
         Download
-        {installer ? <span className="text-xs font-normal opacity-85">{formatBytes(installer.size)}</span> : null}
+        {installer ? <span className="text-xs font-normal">{formatBytes(installer.size)}</span> : null}
       </a>
       <a
         href={repoUrl}

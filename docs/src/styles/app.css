@@ -5,14 +5,17 @@
 
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --color-fd-primary: #da3477;
+  --color-fd-primary: #c92a69;
   --color-fd-primary-foreground: #ffffff;
-  --color-fd-ring: #da3477;
+  --color-fd-ring: #c92a69;
+  /* Solid buttons with white text; fd-primary differs per theme for text contrast. */
+  --color-brand: #c92a69;
 }
 
 .dark {
-  --color-fd-primary: #da3477;
-  --color-fd-primary-foreground: #ffffff;
+  /* Lighter so pink text and links reach 4.5:1 on the dark background. */
+  --color-fd-primary: #e8508c;
+  --color-fd-primary-foreground: #0a0a0a;
   --color-fd-ring: #e85a94;
 }
 
