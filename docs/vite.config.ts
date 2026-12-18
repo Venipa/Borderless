@@ -8,6 +8,10 @@ import { defineConfig, runnerImport, type Plugin } from 'vite';
 
 const DEFAULT_SITE_URL = 'https://venipa.github.io/Borderless';
 const siteUrl = (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
+// Analytics only when the build has a site id (CI secret); local builds stay untracked.
+const rybbitSiteId = (process.env.RYBBIT_SITE_ID ?? '').trim();
+if (rybbitSiteId && !/^[\w-]+$/.test(rybbitSiteId)) throw new Error('RYBBIT_SITE_ID has unexpected characters');
+console.log(rybbitSiteId ? 'rybbit analytics: on' : 'rybbit analytics: off (no RYBBIT_SITE_ID)');
 const base = `${new URL(siteUrl).pathname.replace(/\/+$/, '')}/`;
 
 const loadModule = async <T,>(file: string) =>
@@ -79,7 +83,10 @@ const llmsFiles = await docsLlms.files();
 
 export default defineConfig({
   base,
-  define: { 'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl) },
+  define: {
+    'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl),
+    'import.meta.env.VITE_RYBBIT_SITE_ID': JSON.stringify(rybbitSiteId),
+  },
   server: { port: 3000 },
   plugins: [
     fumadocsMdx(),

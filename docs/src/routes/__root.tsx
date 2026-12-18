@@ -7,6 +7,8 @@ import { assetUrl } from '@/lib/site';
 import { seo } from '@/lib/seo';
 import appCss from '@/styles/app.css?url';
 
+const rybbitSiteId = import.meta.env.VITE_RYBBIT_SITE_ID;
+
 const SearchDialog = lazy(() => import('@/components/search'));
 
 // Mounted on first open, so the search index and dialog stay out of the first load.
@@ -38,6 +40,10 @@ export const Route = createRootRoute({
       { rel: 'icon', href: assetUrl('/icon.png'), type: 'image/png' },
       { rel: 'apple-touch-icon', href: assetUrl('/apple-touch-icon.png') },
     ],
+    // Root head renders once; the script follows client-side navigation itself.
+    scripts: rybbitSiteId
+      ? [{ src: `https://rybbit.venipa.net/api/script.js?siteId=${rybbitSiteId}`, defer: true }]
+      : [],
   }),
   component: RootComponent,
 });

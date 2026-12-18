@@ -61,6 +61,8 @@ jobs:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
           # authenticated API calls avoid the shared runner rate limit when reading the latest release
           GITHUB_TOKEN: ${{ github.token }}
+          # empty when the secret is missing: the site builds without analytics
+          RYBBIT_SITE_ID: ${{ secrets.RYBBIT_SITE_ID }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
