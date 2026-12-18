@@ -55,9 +55,10 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build static site
-        run: bun run build
+        # Pages reports http:// for the custom domain (HTTPS is served in front of Pages), so canonical and og URLs would be http
+        run: SITE_URL="${PAGES_URL/#http:/https:}" bun run build
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
           # authenticated API calls avoid the shared runner rate limit when reading the latest release
           GITHUB_TOKEN: ${{ github.token }}
 

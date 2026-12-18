@@ -52,7 +52,7 @@ Windows desktop app that keeps games and other windows in borderless (and relate
 
 ## Docs
 
-User docs: https://venipa.github.io/Borderless/
+User docs: https://borderless.venipa.net/
 
 Source lives in [`docs/`](docs/) (Fumadocs + static GitHub Pages).
 
