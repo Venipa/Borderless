@@ -175,8 +175,6 @@
   <data name="RulesGroupInactive" xml:space="preserve">
     <value>Inactive</value>
   </data>
-  <data name="BackgroundVolumeLabel" xml:space="preserve"><value>Background volume</value></data>
-  <data name="BackgroundVolumeHint" xml:space="preserve"><value>Lowered to this level while the game is not in front. Your mixer level comes back when it is.</value></data>
   <data name="VolumeMute" xml:space="preserve"><value>Mute</value></data>
   <data name="BadgeBackgroundVolume" xml:space="preserve"><value>Background volume {0}%</value></data>
   <data name="EmptyAddRule" xml:space="preserve"><value>Add rule</value></data>
@@ -190,4 +188,8 @@
   <data name="AudioMute" xml:space="preserve"><value>Mute</value></data>
   <data name="AudioCustom" xml:space="preserve"><value>Custom</value></data>
   <data name="AudioMuteHint" xml:space="preserve"><value>Muted while the game is not in front.</value></data>
+  <data name="GameVolumeLabel" xml:space="preserve"><value>Game volume</value></data>
+  <data name="InFrontLabel" xml:space="preserve"><value>In front</value></data>
+  <data name="GameVolumeHint" xml:space="preserve"><value>In front while you play, lowered while the game is not in front.</value></data>
+  <data name="LiveLevelTooltip" xml:space="preserve"><value>Current level of {0}</value></data>
 </root>

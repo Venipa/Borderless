@@ -160,8 +160,6 @@
   <data name="RulesGroupInactive" xml:space="preserve">
     <value>Inaktiv</value>
   </data>
-  <data name="BackgroundVolumeLabel" xml:space="preserve"><value>Hintergrund-Lautstärke</value></data>
-  <data name="BackgroundVolumeHint" xml:space="preserve"><value>Auf diese Lautstärke gesenkt, solange das Spiel nicht im Vordergrund ist. Danach gilt wieder deine Mixer-Lautstärke.</value></data>
   <data name="VolumeMute" xml:space="preserve"><value>Stumm</value></data>
   <data name="BadgeBackgroundVolume" xml:space="preserve"><value>Hintergrund-Lautstärke {0} %</value></data>
   <data name="EmptyAddRule" xml:space="preserve"><value>Regel hinzufügen</value></data>

@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Borderless.App.Models;
+using Borderless.App.Services;
 using Borderless.App.Services.Migrations;
 
 namespace Borderless.App.Helpers;
@@ -11,4 +12,5 @@ namespace Borderless.App.Helpers;
 [JsonSerializable(typeof(List<ProcessRule>))]
 [JsonSerializable(typeof(AppSettings))]
 [JsonSerializable(typeof(AppMigrationState))]
+[JsonSerializable(typeof(List<LoweredAudioEntry>))]
 internal sealed partial class AppJson : JsonSerializerContext;

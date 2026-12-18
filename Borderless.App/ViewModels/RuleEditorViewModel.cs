@@ -12,7 +12,8 @@ namespace Borderless.App.ViewModels;
 public sealed partial class RuleEditorViewModel : ObservableObject
 {
     private readonly ProcessCatalogService _processCatalog;
-    private readonly RuleEditState _baseline;
+    private readonly Func<Guid, string, int?>? _readLiveLevel;
+    private RuleEditState _baseline;
     private CancellationTokenSource? _refreshCts;
     private int _refreshVersion;
     private bool _dimensionDialogFromToggle;
@@ -61,6 +62,14 @@ public sealed partial class RuleEditorViewModel : ObservableObject
 
     [ObservableProperty]
     private int _backgroundVolume;
+
+    /// <summary>Null = put back the level the game had before it was lowered.</summary>
+    [ObservableProperty]
+    private int? _foregroundVolume;
+
+    /// <summary>The running game's in-front level, shown while <see cref="ForegroundVolume"/> is null; never saved.</summary>
+    [ObservableProperty]
+    private int? _liveForegroundVolume;
 
     [ObservableProperty]
     private bool _lockCursor;
@@ -126,9 +135,10 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         }
     }
 
-    public RuleEditorViewModel(ProcessCatalogService processCatalog, RuleDefaults defaults)
+    public RuleEditorViewModel(ProcessCatalogService processCatalog, RuleDefaults defaults, Func<Guid, string, int?>? readLiveLevel = null)
     {
         _processCatalog = processCatalog;
+        _readLiveLevel = readLiveLevel;
         RuleId = Guid.NewGuid();
         DialogTitle = Loc.Get("AddRuleTitle");
         MatchCondition = defaults.MatchCondition;
@@ -136,6 +146,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         IsAlwaysOnTop = defaults.IsAlwaysOnTop;
         MuteInBackground = defaults.MuteInBackground;
         BackgroundVolume = defaults.BackgroundVolume;
+        ForegroundVolume = defaults.ForegroundVolume;
         LockCursor = defaults.LockCursor;
         HideCursor = defaults.HideCursor;
         RemoveGameMenus = defaults.RemoveGameMenus;
@@ -146,11 +157,13 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         CustomHeight = defaults.CustomHeight;
         ApplyExclusiveSizeMode(defaults.UseCustomDimension, defaults.IsExpandToScreen);
         _baseline = CaptureState();
+        RefreshLiveLevel();
     }
 
-    public RuleEditorViewModel(ProcessCatalogService processCatalog, ProcessRule rule)
+    public RuleEditorViewModel(ProcessCatalogService processCatalog, ProcessRule rule, Func<Guid, string, int?>? readLiveLevel = null)
     {
         _processCatalog = processCatalog;
+        _readLiveLevel = readLiveLevel;
         RuleId = rule.Id;
         WindowTitle = rule.WindowTitle;
         UseTitleRegex = rule.UseTitleRegex;
@@ -160,6 +173,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         IsAlwaysOnTop = rule.IsAlwaysOnTop;
         MuteInBackground = rule.MuteInBackground;
         BackgroundVolume = rule.BackgroundVolume;
+        ForegroundVolume = rule.ForegroundVolume;
         LockCursor = rule.LockCursor;
         HideCursor = rule.HideCursor;
         RemoveGameMenus = rule.RemoveGameMenus;
@@ -171,6 +185,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         DialogTitle = rule.DisplayName;
         ApplyExclusiveSizeMode(rule.UseCustomDimension, rule.IsExpandToScreen);
         _baseline = CaptureState();
+        RefreshLiveLevel();
     }
 
     private void ApplyExclusiveSizeMode(bool useCustom, bool expandToScreen)
@@ -234,6 +249,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         CustomHeight,
         MuteInBackground,
         BackgroundVolume,
+        ForegroundVolume,
         LockCursor,
         HideCursor,
         RemoveGameMenus,
@@ -254,12 +270,39 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         int CustomHeight,
         bool MuteInBackground,
         int BackgroundVolume,
+        int? ForegroundVolume,
         bool LockCursor,
         bool HideCursor,
         bool RemoveGameMenus,
         bool IsEnabled);
 
-    partial void OnExecutableNameChanged(string value) => RefreshFilteredProcesses();
+    partial void OnExecutableNameChanged(string value)
+    {
+        RefreshFilteredProcesses();
+        RefreshLiveLevel();
+    }
+
+    /// <summary>The game this rule targets, named in the live dot's tooltip.</summary>
+    public string LiveLevelTooltip =>
+        Loc.Format("LiveLevelTooltip", string.IsNullOrWhiteSpace(ExecutableName) ? WindowTitle : ExecutableName.Trim());
+
+    /// <summary>Reads the running game's level while no in-front level is stored.</summary>
+    partial void OnForegroundVolumeChanged(int? value) => RefreshLiveLevel();
+
+    public void RefreshLiveLevel() =>
+        LiveForegroundVolume = ForegroundVolume is null ? _readLiveLevel?.Invoke(RuleId, ExecutableName) : null;
+
+    /// <summary>The engine learned a new background level from the mixer: shown only when there are no unsaved edits.</summary>
+    public void ApplyLearnedBackgroundVolume(int percent)
+    {
+        if (IsDirty)
+        {
+            return;
+        }
+
+        BackgroundVolume = percent;
+        _baseline = CaptureState();
+    }
 
     public void RefreshFilteredProcesses()
     {
@@ -332,6 +375,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
             CustomHeight = CustomHeight,
             MuteInBackground = MuteInBackground,
             BackgroundVolume = BackgroundVolume,
+            ForegroundVolume = ForegroundVolume,
             LockCursor = LockCursor,
             HideCursor = HideCursor,
             RemoveGameMenus = RemoveGameMenus,

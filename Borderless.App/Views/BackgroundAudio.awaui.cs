@@ -1,6 +1,3 @@
-using AwAUI.Platform;
-using AwAUI.UI;
-
 namespace Borderless.App.Views;
 
 public enum AudioMode
@@ -10,12 +7,10 @@ public enum AudioMode
     Custom,
 }
 
-/// <summary>Background audio for a rule: Off / Mute / Custom level. Stored as a switch plus a level (0 = mute).</summary>
+/// <summary>Game volume for a rule: Off / Mute / Custom (level in front + level in background). Stored as a switch plus a level (0 = mute).</summary>
 public partial class BackgroundAudio
 {
     private const int FirstCustomLevel = 30;
-
-    private bool _dragging;
 
     public bool IsOn { get; set; }
 
@@ -23,12 +18,21 @@ public partial class BackgroundAudio
 
     public Action<bool, int>? Changed { get; set; }
 
+    /// <summary>Stored in-front level; null = put back the level the game had before it was lowered.</summary>
+    public int? FrontVolume { get; set; }
+
+    /// <summary>The running game's level, shown with a live dot while <see cref="FrontVolume"/> is null.</summary>
+    public int? FrontLive { get; set; }
+
+    public string? FrontLiveTip { get; set; }
+
+    public Action<int>? FrontChanged { get; set; }
+
+    private int ShownFront => FrontVolume ?? FrontLive ?? 100;
+
     private AudioMode Mode => !IsOn ? AudioMode.Off : Volume <= 0 ? AudioMode.Mute : AudioMode.Custom;
 
     private string SegClass(AudioMode mode) => mode == Mode ? "bga-btn bga-on" : "bga-btn";
-
-    // Custom never stores 0: that would read back as Mute.
-    private static int CustomLevel(int percent) => Math.Clamp(percent, 5, 100);
 
     private void Pick(AudioMode mode)
     {
@@ -51,38 +55,6 @@ public partial class BackgroundAudio
         if (on != IsOn || volume != Volume)
         {
             Changed?.Invoke(on, volume);
-        }
-    }
-
-    // The value bubble shows while the slider is held; the release can land anywhere in the window.
-    private void StartDrag(PointerEvent e)
-    {
-        if (e.Button != PointerButtons.Left || Root?.Input is not { } input)
-        {
-            return;
-        }
-
-        _dragging = true;
-        input.PreviewPointerUp += EndDrag;
-        Invalidate();
-    }
-
-    private void EndDrag(PointerEvent e)
-    {
-        if (Root?.Input is { } input)
-        {
-            input.PreviewPointerUp -= EndDrag;
-        }
-
-        _dragging = false;
-        Invalidate();
-    }
-
-    protected override void OnUnmount()
-    {
-        if (Root?.Input is { } input)
-        {
-            input.PreviewPointerUp -= EndDrag;
         }
     }
 }

@@ -4,75 +4,115 @@ namespace Borderless.App.Services;
 
 /// <summary>
 /// Lowers or mutes a process's Core Audio sessions while it is in the background, then restores them.
+/// Each level is set once per switch; mixer changes after that are left alone (and learned while lowered).
 /// </summary>
 public sealed class AudioMuteService : IDisposable
 {
     private static readonly Guid AudioSessionManager2Iid = new("77AA99A0-1BD6-484F-8BC7-2C654C9A9B6F");
     private static readonly Guid MmDeviceEnumeratorClsid = new("BCDE0395-E52F-467C-8E3D-C4579291692E");
 
-    // Per process: null = normal, 0 = mute, 1-100 = volume in percent.
-    private readonly Dictionary<int, int?> _desired = new();
-    private readonly Dictionary<int, int?> _applied = new();
+    /// <summary>A mixer level further than this from what Borderless set was changed by the user.</summary>
+    internal const float LearnThreshold = 0.005f;
 
-    // Mixer level a process had before it was lowered; put back when it returns to normal.
-    private readonly Dictionary<int, float> _original = new();
+    private readonly Dictionary<int, ProcessAudio> _processes = new();
+    private readonly LoweredAudioStore? _store;
     private readonly object _gate = new();
     private bool _disposed;
 
-    public void SetBackgroundVolume(int processId, int? percent)
+    public AudioMuteService(LoweredAudioStore? store = null) => _store = store;
+
+    /// <summary>Raised (process id, percent 5-100) when the user changed a lowered game's level in the mixer.</summary>
+    public event Action<int, int>? BackgroundVolumeLearned;
+
+    /// <param name="background">null = in front, 0 = mute, 1-100 = lowered to percent.</param>
+    /// <param name="front">Level while in front; null = put back the level read before lowering.</param>
+    public void SetVolume(int processId, int? background, int? front)
     {
+        var target = new AudioTarget(background, background is null ? front : null);
         lock (_gate)
         {
-            if (_desired.TryGetValue(processId, out var desired)
-                && desired == percent
-                && _applied.TryGetValue(processId, out var applied)
-                && applied == percent)
+            if (_processes.TryGetValue(processId, out var state) && state.Target == target)
             {
                 return;
             }
 
-            _desired[processId] = percent;
-        }
+            if (state is null)
+            {
+                state = new ProcessAudio();
+                _processes[processId] = state;
+            }
 
-        // Mark applied even if no session yet; Refresh re-asserts for late sessions.
-        Apply(processId, percent);
-        lock (_gate)
-        {
-            _applied[processId] = percent;
+            // Read fresh at every lowering; changing the level while already lowered keeps the first read.
+            if (background is not null && state.Target.Background is null)
+            {
+                state.Original = null;
+            }
+
+            state.Target = target;
+            state.Sessions.Clear();
+            Sync(processId, state, learn: false);
         }
     }
 
+    /// <summary>Puts the level read before lowering back and forgets the process (rule off, deleted, process gone).</summary>
     public void Clear(int processId)
     {
         lock (_gate)
         {
-            _desired.Remove(processId);
-            _applied.Remove(processId);
-        }
-
-        Apply(processId, null);
-    }
-
-    public void Refresh()
-    {
-        Dictionary<int, int?> snapshot;
-        lock (_gate)
-        {
-            snapshot = new Dictionary<int, int?>(_desired);
-        }
-
-        foreach (var (processId, percent) in snapshot)
-        {
-            // Re-assert so newly created audio sessions pick up the level too.
-            if (Apply(processId, percent))
+            if (_processes.Remove(processId, out var state))
             {
-                lock (_gate)
-                {
-                    _applied[processId] = percent;
-                }
+                Restore(processId, state.Original);
+            }
+            else
+            {
+                Restore(processId, null);
             }
         }
     }
+
+    /// <summary>Gives sessions that appeared since the last switch their level and learns mixer changes while lowered.</summary>
+    public void Refresh()
+    {
+        List<(int ProcessId, int Percent)> learned = [];
+        lock (_gate)
+        {
+            foreach (var (processId, state) in _processes)
+            {
+                if (Sync(processId, state, learn: true) is { } percent)
+                {
+                    learned.Add((processId, percent));
+                }
+            }
+        }
+
+        foreach (var (processId, percent) in learned)
+        {
+            BackgroundVolumeLearned?.Invoke(processId, percent);
+        }
+    }
+
+    /// <summary>The level the game plays at in front: the one read before lowering while lowered, else its mixer level now.</summary>
+    public float? ReadFrontLevel(int processId)
+    {
+        lock (_gate)
+        {
+            if (_processes.TryGetValue(processId, out var state) && state.Target.Background is not null && state.Original is { } original)
+            {
+                return original;
+            }
+        }
+
+        float? level = null;
+        WalkSessions(processId, (volume, _) =>
+        {
+            level ??= TryGetLevel(volume);
+            return true;
+        });
+        return level;
+    }
+
+    /// <summary>Startup: puts back a level a previous run left lowered.</summary>
+    public void RestoreLevel(int processId, float level) => Restore(processId, level);
 
     public void Dispose()
     {
@@ -82,54 +122,121 @@ public sealed class AudioMuteService : IDisposable
         }
 
         _disposed = true;
-
-        List<int> processIds;
         lock (_gate)
         {
-            processIds = [.. _desired.Keys];
-            _desired.Clear();
-            _applied.Clear();
-        }
+            foreach (var (processId, state) in _processes)
+            {
+                Restore(processId, state.Original);
+            }
 
-        foreach (var processId in processIds)
-        {
-            Apply(processId, null);
+            _processes.Clear();
         }
     }
 
-    private bool Apply(int processId, int? percent)
+    private void Restore(int processId, float? level)
     {
-        float? original;
-        lock (_gate)
+        WalkSessions(processId, (volume, _) =>
         {
-            original = _original.TryGetValue(processId, out var saved) ? saved : null;
+            var ok = level is not { } l || SetLevel(volume, l);
+            return SetMute(volume, false) && ok;
+        });
+        _store?.Remove(processId);
+    }
+
+    /// <summary>Applies the target to sessions not set yet; returns a learned percent when a set session was changed by the user.</summary>
+    private int? Sync(int processId, ProcessAudio state, bool learn)
+    {
+        var target = state.Target;
+        int? learned = null;
+        WalkSessions(processId, (volume, id) =>
+        {
+            if (state.Sessions.TryGetValue(id, out var set))
+            {
+                if (learn && learned is null && TryGetLevel(volume) is { } current && ShouldLearn(state.Target, true, set, current))
+                {
+                    state.Sessions[id] = current;
+                    learned = LearnedPercent(current);
+                }
+
+                return true;
+            }
+
+            bool ok;
+            float level;
+            if (target.Background is { } percent)
+            {
+                state.Original ??= TryGetLevel(volume);
+                level = percent > 0 ? LoweredLevel(state.Original ?? 1f, percent) : state.Original ?? 1f;
+                ok = (percent == 0 || SetLevel(volume, level)) & SetMute(volume, percent == 0);
+            }
+            else
+            {
+                var front = FrontLevel(target.Front, state.Original);
+                level = front ?? TryGetLevel(volume) ?? 1f;
+                ok = (front is null || SetLevel(volume, level)) & SetMute(volume, false);
+            }
+
+            if (ok)
+            {
+                state.Sessions[id] = level;
+            }
+
+            return ok;
+        });
+
+        if (learned is { } p)
+        {
+            // The rule gets this value back from the engine: equal target, so nothing is re-applied.
+            state.Target = target with { Background = p };
         }
 
-        var applied = TryApply(processId, percent, ref original);
-        lock (_gate)
+        if (target.Background is { } bg && state.Original is { } original)
         {
-            if (percent is > 0 && original is { } level)
-            {
-                _original[processId] = level;
-            }
-            else if (applied || percent is null)
-            {
-                _original.Remove(processId);
-            }
+            _store?.Set(processId, original, bg == 0);
+        }
+        else if (target.Background is null)
+        {
+            _store?.Remove(processId);
         }
 
-        return applied;
+        return learned;
     }
 
     /// <summary>Never raises a session above the level it had: 30% on an app already at 20% leaves it at 20%.</summary>
     internal static float LoweredLevel(float original, int percent) => Math.Min(original, percent / 100f);
 
+    /// <summary>In front: the rule's level when set, else the level read before lowering (null = leave the level).</summary>
+    internal static float? FrontLevel(int? frontPercent, float? original) =>
+        frontPercent is { } percent ? Math.Clamp(percent, 5, 100) / 100f : original;
+
+    /// <summary>Only a lowered (not muted) session Borderless already set, moved away from what it set, is learned.</summary>
+    internal static bool ShouldLearn(AudioTarget target, bool knownSession, float set, float current) =>
+        knownSession && target.Background is > 0 && Math.Abs(current - set) > LearnThreshold;
+
+    internal static int LearnedPercent(float level) => Math.Clamp((int)Math.Round(level * 100f), 5, 100);
+
+    internal readonly record struct AudioTarget(int? Background, int? Front);
+
+    private sealed class ProcessAudio
+    {
+        public AudioTarget Target;
+
+        // Mixer level read before lowering; kept while in front so late sessions get it too.
+        public float? Original;
+
+        // Sessions already set for Target, by instance id: the level they have (set or adopted).
+        public readonly Dictionary<string, float> Sessions = new(StringComparer.Ordinal);
+    }
+
+    private delegate bool SessionVisitor(IntPtr volume, string instanceId);
+
+    /// <summary>Visits the ISimpleAudioVolume and instance id of each session of the process; true if any visit returned true.</summary>
     // Raw COM vtable calls (NativeAOT has no built-in COM interop). Slots per mmdeviceapi.h / audiopolicy.h.
-    private static unsafe bool TryApply(int processId, int? percent, ref float? original)
+    private static unsafe bool WalkSessions(int processId, SessionVisitor visit)
     {
         var initHr = CoInitializeEx(IntPtr.Zero, CoInitMultithreaded);
         IntPtr enumerator = 0, device = 0, manager = 0, sessions = 0;
-        var applied = false;
+        var any = false;
         try
         {
             var clsid = MmDeviceEnumeratorClsid;
@@ -189,40 +296,21 @@ public sealed class AudioMuteService : IDisposable
                         continue;
                     }
 
+                    // IAudioSessionControl2::GetSessionInstanceIdentifier (slot 13): unique per session, freed with CoTaskMemFree.
+                    IntPtr idPtr = 0;
+                    var getInstanceId = (delegate* unmanaged[Stdcall]<IntPtr, IntPtr*, int>)Slot(control2, 13);
+                    var instanceId = getInstanceId(control2, &idPtr) == 0 && idPtr != 0
+                        ? Marshal.PtrToStringUni(idPtr) ?? $"#{i}"
+                        : $"#{i}";
+                    Marshal.FreeCoTaskMem(idPtr);
+
                     var volumeIid = SimpleAudioVolumeIid;
                     if (Marshal.QueryInterface(control, in volumeIid, out volume) != 0)
                     {
                         continue;
                     }
 
-                    // ISimpleAudioVolume: SetMasterVolume (3), GetMasterVolume (4), SetMute (5)
-                    var eventContext = Guid.Empty;
-                    var setLevel = (delegate* unmanaged[Stdcall]<IntPtr, float, Guid*, int>)Slot(volume, 3);
-                    var getLevel = (delegate* unmanaged[Stdcall]<IntPtr, float*, int>)Slot(volume, 4);
-                    var setMute = (delegate* unmanaged[Stdcall]<IntPtr, int, Guid*, int>)Slot(volume, 5);
-                    var ok = true;
-                    if (percent is > 0)
-                    {
-                        float current;
-                        if (original is null && getLevel(volume, &current) == 0)
-                        {
-                            original = current;
-                        }
-
-                        ok &= setLevel(volume, LoweredLevel(original ?? 1f, percent.Value), &eventContext) == 0;
-                        ok &= setMute(volume, 0, &eventContext) == 0;
-                    }
-                    else
-                    {
-                        if (original is { } level)
-                        {
-                            ok &= setLevel(volume, level, &eventContext) == 0;
-                        }
-
-                        ok &= setMute(volume, percent == 0 ? 1 : 0, &eventContext) == 0;
-                    }
-
-                    applied |= ok;
+                    any |= visit(volume, instanceId);
                 }
                 finally
                 {
@@ -248,7 +336,26 @@ public sealed class AudioMuteService : IDisposable
             }
         }
 
-        return applied;
+        return any;
+    }
+
+    // ISimpleAudioVolume: SetMasterVolume (3), GetMasterVolume (4), SetMute (5)
+    private static unsafe bool SetLevel(IntPtr volume, float level)
+    {
+        var eventContext = Guid.Empty;
+        return ((delegate* unmanaged[Stdcall]<IntPtr, float, Guid*, int>)Slot(volume, 3))(volume, level, &eventContext) == 0;
+    }
+
+    private static unsafe float? TryGetLevel(IntPtr volume)
+    {
+        float level;
+        return ((delegate* unmanaged[Stdcall]<IntPtr, float*, int>)Slot(volume, 4))(volume, &level) == 0 ? level : null;
+    }
+
+    private static unsafe bool SetMute(IntPtr volume, bool mute)
+    {
+        var eventContext = Guid.Empty;
+        return ((delegate* unmanaged[Stdcall]<IntPtr, int, Guid*, int>)Slot(volume, 5))(volume, mute ? 1 : 0, &eventContext) == 0;
     }
 
     private static unsafe IntPtr Slot(IntPtr comObject, int index) => (*(IntPtr**)comObject)[index];

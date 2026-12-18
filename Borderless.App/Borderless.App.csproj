@@ -49,6 +49,7 @@
     <ItemGroup>
         <!-- UiRefresh reflects over our own view-model properties: keep this assembly's metadata. -->
         <TrimmerRootAssembly Include="Borderless" />
+        <InternalsVisibleTo Include="Borderless.Tests" />
         <RuntimeHostConfigurationOption Include="AwAUI.Diagnostics.Enabled" Value="false" Trim="true" />
         <RuntimeHostConfigurationOption Include="AwAUI.UI.HotReload.Enabled" Value="false" Trim="true" />
         <RuntimeHostConfigurationOption Include="AwAUI.UI.DesignMode.Enabled" Value="false" Trim="true" />

@@ -39,7 +39,8 @@
 
             <text class="group-title">@Loc.Get("GroupAudio")</text>
             <div class="group-card">
-                <BackgroundAudio IsOn="@S.DefaultMuteInBackground" Volume="@S.DefaultBackgroundVolume" Changed="(on, level) => SetAudio(on, level)" />
+                <BackgroundAudio IsOn="@S.DefaultMuteInBackground" Volume="@S.DefaultBackgroundVolume" Changed="(on, level) => SetAudio(on, level)"
+                                 FrontVolume="@S.DefaultForegroundVolume" FrontChanged="v => S.DefaultForegroundVolume = v" />
             </div>
 
             <text class="group-title">@Loc.Get("GroupGeneral")</text>

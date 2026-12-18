@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
 using Borderless.App.Helpers;
 using Borderless.App.Localization;
 using Borderless.App.Models;
@@ -75,6 +77,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         Rules.CollectionChanged += OnRulesCollectionChanged;
         _ruleEngine.RuleStatusesChanged += OnRuleStatusesChanged;
+        _ruleEngine.BackgroundVolumeLearned += OnBackgroundVolumeLearned;
 
         foreach (var rule in _ruleStore.Load())
         {
@@ -104,6 +107,59 @@ public sealed partial class MainViewModel : ObservableObject
             if (rule.LiveStatus != next)
             {
                 rule.LiveStatus = next;
+            }
+        }
+
+        // The game can start, or be matched for the first time, after the editor opened.
+        if (Editor is { ForegroundVolume: null } editor)
+        {
+            editor.RefreshLiveLevel();
+        }
+    }
+
+    private void OnBackgroundVolumeLearned(IReadOnlyList<Guid> ruleIds, int percent)
+    {
+        foreach (var rule in Rules.Where(r => ruleIds.Contains(r.Id)))
+        {
+            rule.BackgroundVolume = percent;
+        }
+
+        if (Editor is { } editor && ruleIds.Contains(editor.RuleId))
+        {
+            editor.ApplyLearnedBackgroundVolume(percent);
+        }
+
+        PersistAsync();
+        UiRefresh.Request();
+    }
+
+    /// <summary>In-front level of the rule's running game (5-100), or null when it is not running.</summary>
+    private int? ReadLiveLevel(Guid ruleId, string executableName)
+    {
+        var processId = _ruleEngine.FindProcess(ruleId) ?? FindProcessByName(executableName);
+        return processId is { } pid && _ruleEngine.ReadFrontLevel(pid) is { } level
+            ? Math.Clamp((int)Math.Round(level * 100f), 5, 100)
+            : null;
+    }
+
+    private static int? FindProcessByName(string executableName)
+    {
+        var name = Path.GetFileNameWithoutExtension(executableName.Trim());
+        if (string.IsNullOrEmpty(name))
+        {
+            return null;
+        }
+
+        var processes = Process.GetProcessesByName(name);
+        try
+        {
+            return processes.Length > 0 ? processes[0].Id : null;
+        }
+        finally
+        {
+            foreach (var process in processes)
+            {
+                process.Dispose();
             }
         }
     }
@@ -278,9 +334,9 @@ public sealed partial class MainViewModel : ObservableObject
     {
         CurrentSection = entry.Section;
         Editor = entry.IsAdd
-            ? new RuleEditorViewModel(_processCatalog, Settings.CreateRuleDefaults())
+            ? new RuleEditorViewModel(_processCatalog, Settings.CreateRuleDefaults(), ReadLiveLevel)
             : entry.RuleId is { } id && Rules.FirstOrDefault(r => r.Id == id) is { } rule
-                ? new RuleEditorViewModel(_processCatalog, rule)
+                ? new RuleEditorViewModel(_processCatalog, rule, ReadLiveLevel)
                 : null;
         if (Editor is not null)
         {

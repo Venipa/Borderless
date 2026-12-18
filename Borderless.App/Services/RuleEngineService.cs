@@ -12,7 +12,6 @@ namespace Borderless.App.Services;
 public sealed class RuleEngineService : IDisposable
 {
     private const int PidCacheTtlMs = 10_000;
-    private const int MuteSessionRefreshTicks = 5;
 
     private readonly WindowStyleService _windowStyleService;
     private readonly AudioMuteService _audioMuteService;
@@ -24,8 +23,8 @@ public sealed class RuleEngineService : IDisposable
     private readonly StringBuilder _titleBuffer = new(512);
     private IReadOnlyList<ProcessRule> _rules = [];
     private readonly HashSet<int> _muteTrackedPids = [];
+    private List<WindowMatch> _lastMatches = [];
     private int _tickRunning;
-    private int _muteRefreshCountdown;
     private bool _disposed;
 
     /// <summary>
@@ -33,6 +32,9 @@ public sealed class RuleEngineService : IDisposable
     /// Missing ids are idle (no matching process this tick).
     /// </summary>
     public event Action<IReadOnlyDictionary<Guid, RuleLiveStatus>>? RuleStatusesChanged;
+
+    /// <summary>Fired on the UI thread when the user changed a lowered game's level in the mixer: the rules that lowered it and the new percent.</summary>
+    public event Action<IReadOnlyList<Guid>, int>? BackgroundVolumeLearned;
 
     public RuleEngineService(
         WindowStyleService windowStyleService,
@@ -42,6 +44,7 @@ public sealed class RuleEngineService : IDisposable
         _windowStyleService = windowStyleService;
         _audioMuteService = audioMuteService;
         _inputCaptureService = inputCaptureService;
+        _audioMuteService.BackgroundVolumeLearned += OnBackgroundVolumeLearned;
         // Tick on the UI thread.
         _timer = new System.Threading.Timer(_ => UiDispatch.Post(QueueTick));
     }
@@ -54,6 +57,12 @@ public sealed class RuleEngineService : IDisposable
             _rules = enabled;
         }
     }
+
+    /// <summary>Process id the rule matched on the last tick, if any.</summary>
+    public int? FindProcess(Guid ruleId) =>
+        _lastMatches.Where(m => m.Rule.Id == ruleId).Select(m => (int?)m.ProcessId).FirstOrDefault();
+
+    public float? ReadFrontLevel(int processId) => _audioMuteService.ReadFrontLevel(processId);
 
     public void Start() => _timer.Change(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
 
@@ -162,27 +171,12 @@ public sealed class RuleEngineService : IDisposable
                 return true;
             }, IntPtr.Zero);
 
-            var refreshMuteSessions = false;
-            if (matchedMutePids.Count > 0)
-            {
-                _muteRefreshCountdown--;
-                if (_muteRefreshCountdown <= 0)
-                {
-                    _muteRefreshCountdown = MuteSessionRefreshTicks;
-                    refreshMuteSessions = true;
-                }
-            }
-            else
-            {
-                _muteRefreshCountdown = 0;
-            }
-
             // Win32 style + Core Audio COM — marshal to UI/STA dispatcher.
             UiDispatch.Post(() =>
             {
                 try
                 {
-                    ApplyMatches(matches, matchedMutePids, refreshMuteSessions);
+                    ApplyMatches(matches, matchedMutePids);
                 }
                 finally
                 {
@@ -200,12 +194,14 @@ public sealed class RuleEngineService : IDisposable
         }
     }
 
-    private void ApplyMatches(List<WindowMatch> matches, HashSet<int> matchedMutePids, bool refreshMuteSessions)
+    private void ApplyMatches(List<WindowMatch> matches, HashSet<int> matchedMutePids)
     {
         if (_disposed)
         {
             return;
         }
+
+        _lastMatches = matches;
 
         var activeHwnds = new HashSet<nint>(matches.Count);
         var foregroundHwnd = nint.Zero;
@@ -255,9 +251,11 @@ public sealed class RuleEngineService : IDisposable
         {
             try
             {
-                _audioMuteService.SetBackgroundVolume(
+                var front = process.Where(m => m.IsForeground).Select(m => m.Rule).FirstOrDefault();
+                _audioMuteService.SetVolume(
                     process.Key,
-                    process.Any(m => m.IsForeground) ? null : process.Min(m => Math.Clamp(m.Rule.BackgroundVolume, 0, 100)));
+                    front is null ? process.Min(m => Math.Clamp(m.Rule.BackgroundVolume, 0, 100)) : null,
+                    front is null ? null : FrontVolume(front));
             }
             catch
             {
@@ -279,7 +277,7 @@ public sealed class RuleEngineService : IDisposable
             _muteTrackedPids.Add(pid);
         }
 
-        if (refreshMuteSessions)
+        if (matchedMutePids.Count > 0)
         {
             _audioMuteService.Refresh();
         }
@@ -287,8 +285,26 @@ public sealed class RuleEngineService : IDisposable
         RuleStatusesChanged?.Invoke(statuses);
     }
 
+    /// <summary>The in-front level only counts in Custom mode; Mute and a null level put back the level read before lowering.</summary>
+    internal static int? FrontVolume(ProcessRule rule) =>
+        rule.MuteInBackground && rule.BackgroundVolume > 0 ? rule.ForegroundVolume : null;
+
+    private void OnBackgroundVolumeLearned(int processId, int percent)
+    {
+        var ruleIds = _lastMatches
+            .Where(m => m.ProcessId == processId && m.Rule.MuteInBackground && m.Rule.BackgroundVolume > 0)
+            .Select(m => m.Rule.Id)
+            .Distinct()
+            .ToList();
+        if (ruleIds.Count > 0)
+        {
+            BackgroundVolumeLearned?.Invoke(ruleIds, percent);
+        }
+    }
+
     private void ClearMuteTracking()
     {
+        _lastMatches = [];
         foreach (var pid in _muteTrackedPids.ToList())
         {
             _audioMuteService.Clear(pid);

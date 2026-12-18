@@ -100,7 +100,10 @@ public sealed class BorderlessApp : Application
         }
 
         var settings = new AppSettingsViewModel(settingsStore, startupService, updateService);
-        _ruleEngine = new RuleEngineService(new WindowStyleService(), new AudioMuteService(), new InputCaptureService());
+        var loweredAudio = new LoweredAudioStore(settingsStore.Folder);
+        var audio = new AudioMuteService(loweredAudio);
+        loweredAudio.RestoreLeftovers(audio.RestoreLevel);
+        _ruleEngine = new RuleEngineService(new WindowStyleService(), audio, new InputCaptureService());
         MainViewModel = new MainViewModel(ruleStore, _ruleEngine, ProcessCatalog, settings);
         UiRefresh.Watch(MainViewModel);
         UiRefresh.Watch(Loc.Source);

@@ -1,0 +1,33 @@
+<div class="vol-row">
+    <div class="vol-label">
+        <text class="vol-label-text">@Label</text>
+        @if (LiveTip is { } tip)
+        {
+            <ToolTip Content="@tip">
+                <div class="vol-live"></div>
+            </ToolTip>
+        }
+    </div>
+    <Svg Document="@Icons.Speaker1" Class="ico-sm vol-icon" />
+    <div class="vol-track" @onpointerdown="StartDrag">
+        <div class="vol-ticks">
+            <div class="vol-tick" style="left: 0%"></div>
+            <div class="vol-tick" style="left: 25%"></div>
+            <div class="vol-tick" style="left: 50%"></div>
+            <div class="vol-tick" style="left: 75%"></div>
+            <div class="vol-tick" style="left: 100%"></div>
+        </div>
+        <Slider Class="vol-slider" Minimum="0" Maximum="100" SmallChange="5" Value="@Value"
+                ValueChanged="v => Set(VolumeText.Snap(v))" AriaLabel="@Label" />
+        @if (_dragging)
+        {
+            <div class="vol-bubble" style="@($"left: {Value}%")">@($"{Value}%")</div>
+        }
+    </div>
+    <Svg Document="@Icons.Speaker2" Class="ico-sm vol-icon" />
+    <div class="vol-num">
+        <NumericUpDown Class="vol-input" Value="@Value" Minimum="5" Maximum="100" Increment="5" ShowButtonSpinner="false" ClipValueToMinMax="true"
+                       ValueChanged="v => Set((int)Math.Round(v ?? Value))" AriaLabel="@Label" />
+        <text class="vol-unit">%</text>
+    </div>
+</div>

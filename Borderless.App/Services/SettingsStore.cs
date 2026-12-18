@@ -9,13 +9,16 @@ public sealed class SettingsStore
 {
     private readonly string _filePath;
 
+    /// <summary>Data folder shared by the other per-user files (lowered-audio.json).</summary>
+    public string Folder { get; }
+
     public SettingsStore()
     {
-        var folder = Path.Combine(
+        Folder = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "Borderless");
-        Directory.CreateDirectory(folder);
-        _filePath = Path.Combine(folder, "settings.json");
+        Directory.CreateDirectory(Folder);
+        _filePath = Path.Combine(Folder, "settings.json");
     }
 
     public AppSettings Load()

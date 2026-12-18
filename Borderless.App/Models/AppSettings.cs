@@ -25,6 +25,8 @@ public sealed class RuleDefaults
 
     public int BackgroundVolume { get; set; }
 
+    public int? ForegroundVolume { get; set; }
+
     public bool LockCursor { get; set; }
 
     public bool HideCursor { get; set; }

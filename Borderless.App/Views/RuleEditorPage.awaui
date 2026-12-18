@@ -111,7 +111,9 @@
 
                         <text class="group-title audio-title">@Loc.Get("GroupAudio")</text>
                         <div class="group-card flush">
-                            <BackgroundAudio IsOn="@ed.MuteInBackground" Volume="@ed.BackgroundVolume" Changed="(on, level) => SetAudio(ed, on, level)" />
+                            <BackgroundAudio IsOn="@ed.MuteInBackground" Volume="@ed.BackgroundVolume" Changed="(on, level) => SetAudio(ed, on, level)"
+                                             FrontVolume="@ed.ForegroundVolume" FrontLive="@ed.LiveForegroundVolume" FrontLiveTip="@ed.LiveLevelTooltip"
+                                             FrontChanged="v => ed.ForegroundVolume = v" />
                         </div>
                     </div>
                     <div class="col">

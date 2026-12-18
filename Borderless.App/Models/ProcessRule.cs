@@ -56,6 +56,9 @@ public sealed partial class ProcessRule : ObservableObject
     /// <summary>Background volume in percent; 0 = mute. Defaults to 0 so older rules keep muting.</summary>
     public int BackgroundVolume { get; set; }
 
+    /// <summary>Level while in front in Custom mode (5-100); null puts back the mixer level the game had before it was lowered.</summary>
+    public int? ForegroundVolume { get; set; }
+
     /// <summary>Clip the cursor to the matched window while it is focused. Alt+Tab releases.</summary>
     public bool LockCursor { get; set; }
 
