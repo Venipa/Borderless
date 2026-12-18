@@ -22,7 +22,6 @@ public sealed class RuleEngineService : IDisposable
     private readonly object _rulesGate = new();
     private readonly Dictionary<int, CachedExe> _pidExeCache = new();
     private readonly StringBuilder _titleBuffer = new(512);
-    private readonly StringBuilder _pathBuffer = new(1024);
     private IReadOnlyList<ProcessRule> _rules = [];
     private readonly HashSet<int> _muteTrackedPids = [];
     private int _tickRunning;
@@ -127,7 +126,10 @@ public sealed class RuleEngineService : IDisposable
 
             NativeMethods.EnumWindows((hwnd, _) =>
             {
-                if (!NativeMethods.IsWindowVisible(hwnd))
+                // Same filter as Alt+Tab: dialogs owned by the game and tool windows are not the game window.
+                if (!NativeMethods.IsWindowVisible(hwnd)
+                    || NativeMethods.GetWindow(hwnd, NativeMethods.GwOwner) != IntPtr.Zero
+                    || (NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GwlExStyle).ToInt64() & NativeMethods.WsExToolWindow) != 0)
                 {
                     return true;
                 }
@@ -236,11 +238,6 @@ public sealed class RuleEngineService : IDisposable
                 _windowStyleService.ApplyVideo(match.Hwnd, match.Rule);
                 _inputCaptureService.Apply(match.Hwnd, match.Rule, match.IsForeground);
 
-                if (match.Rule.MuteInBackground)
-                {
-                    _audioMuteService.SetMuteDesired(match.ProcessId, !match.IsForeground);
-                }
-
                 if (!statuses.TryGetValue(match.Rule.Id, out var existing) || existing != RuleLiveStatus.Error)
                 {
                     statuses[match.Rule.Id] = RuleLiveStatus.Active;
@@ -249,6 +246,23 @@ public sealed class RuleEngineService : IDisposable
             catch
             {
                 statuses[match.Rule.Id] = RuleLiveStatus.Error;
+            }
+        }
+
+        // Mute is per process: one focused window keeps the whole process audible,
+        // even when the same process has other (background) windows that match.
+        foreach (var process in matches.Where(m => m.Rule.MuteInBackground).GroupBy(m => m.ProcessId))
+        {
+            try
+            {
+                _audioMuteService.SetMuteDesired(process.Key, !process.Any(m => m.IsForeground));
+            }
+            catch
+            {
+                foreach (var match in process)
+                {
+                    statuses[match.Rule.Id] = RuleLiveStatus.Error;
+                }
             }
         }
 
@@ -296,40 +310,9 @@ public sealed class RuleEngineService : IDisposable
             return cached.Name;
         }
 
-        var name = QueryExecutableName(processId);
+        var name = NativeMethods.TryGetProcessFileName(processId);
         _pidExeCache[processId] = new CachedExe(name, now + PidCacheTtlMs);
         return name;
-    }
-
-    private string? QueryExecutableName(int processId)
-    {
-        var handle = NativeMethods.OpenProcess(NativeMethods.ProcessQueryLimitedInformation, false, processId);
-        if (handle == IntPtr.Zero)
-        {
-            return null;
-        }
-
-        try
-        {
-            _pathBuffer.Clear();
-            _pathBuffer.EnsureCapacity(1024);
-            var size = _pathBuffer.Capacity;
-            if (!NativeMethods.QueryFullProcessImageName(handle, 0, _pathBuffer, ref size) || size <= 0)
-            {
-                return null;
-            }
-
-            var fileName = Path.GetFileName(_pathBuffer.ToString());
-            return string.IsNullOrWhiteSpace(fileName) ? null : fileName;
-        }
-        catch
-        {
-            return null;
-        }
-        finally
-        {
-            NativeMethods.CloseHandle(handle);
-        }
     }
 
     private void PrunePidCache(long now)

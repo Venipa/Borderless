@@ -43,6 +43,6 @@ public sealed class RuleStore
     public void Save(IEnumerable<ProcessRule> rules)
     {
         var json = JsonSerializer.Serialize(rules.ToList(), AppJson.Default.ListProcessRule);
-        File.WriteAllText(_filePath, json);
+        AtomicFile.WriteAllText(_filePath, json);
     }
 }

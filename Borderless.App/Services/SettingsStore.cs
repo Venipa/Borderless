@@ -39,6 +39,6 @@ public sealed class SettingsStore
     public void Save(AppSettings settings)
     {
         var json = JsonSerializer.Serialize(settings, AppJson.Default.AppSettings);
-        File.WriteAllText(_filePath, json);
+        AtomicFile.WriteAllText(_filePath, json);
     }
 }

@@ -110,15 +110,8 @@ public sealed class ProcessCatalogService
 
     private static string? GetExecutableName(Process process)
     {
-        // Avoid MainModule — expensive and often throws; ProcessName is enough for matching.
-        try
-        {
-            var name = process.ProcessName;
-            return string.IsNullOrWhiteSpace(name) ? null : name + ".exe";
-        }
-        catch
-        {
-            return null;
-        }
+        // Same lookup the rule engine matches against, so a picked process always matches
+        // (ProcessName + ".exe" is wrong for images like game.bin).
+        return Native.NativeMethods.TryGetProcessFileName(process.Id);
     }
 }

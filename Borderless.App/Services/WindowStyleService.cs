@@ -51,8 +51,12 @@ public sealed class WindowStyleService
             ApplyBounds(hwnd, rule);
         }
 
-        // After style/bounds so z-order sticks.
-        ApplyAlwaysOnTop(hwnd, rule.IsAlwaysOnTop);
+        // After style/bounds so z-order sticks. Only touch z-order when the rule asks for topmost or we set it
+        // earlier: sending NOTOPMOST every tick would strip a topmost flag the app set itself.
+        if (rule.IsAlwaysOnTop || _topMostState.GetValueOrDefault(hwnd))
+        {
+            ApplyAlwaysOnTop(hwnd, rule.IsAlwaysOnTop);
+        }
     }
 
     public void ApplyAlwaysOnTop(nint hwnd, bool enabled)
@@ -317,6 +321,16 @@ public sealed class WindowStyleService
                 targetWidth,
                 targetHeight,
                 NativeMethods.SwpNoZOrder | NativeMethods.SwpNoActivate | NativeMethods.SwpFrameChanged);
+            return;
+        }
+
+        // Already in place: a frame-changing SetWindowPos every tick makes some games hitch.
+        if (NativeMethods.GetWindowRect(hwnd, out var current)
+            && current.Left == clientRect.Left
+            && current.Top == clientRect.Top
+            && current.Right == clientRect.Right
+            && current.Bottom == clientRect.Bottom)
+        {
             return;
         }
 

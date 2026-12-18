@@ -14,6 +14,8 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly RuleStore _ruleStore;
     private readonly RuleEngineService _ruleEngine;
     private readonly ProcessCatalogService _processCatalog;
+    // Saves run in order (a newer snapshot never gets overwritten by an older one) and can be awaited on exit.
+    private Task _lastSave = Task.CompletedTask;
 
     public ObservableCollection<ProcessRule> Rules { get; } = [];
 
@@ -224,7 +226,20 @@ public sealed partial class MainViewModel : ObservableObject
         PushRulesToEngine();
 
         var snapshot = Rules.ToList();
-        _ = Task.Run(() => _ruleStore.Save(snapshot));
+        _lastSave = _lastSave.ContinueWith(_ => _ruleStore.Save(snapshot), TaskScheduler.Default);
+    }
+
+    /// <summary>Blocks until queued rule saves are on disk (app exit).</summary>
+    public void FlushSave()
+    {
+        try
+        {
+            _lastSave.Wait(TimeSpan.FromSeconds(5));
+        }
+        catch (AggregateException)
+        {
+            // A failed save must not block exit; the previous rules.json is still intact.
+        }
     }
 
     private void PushRulesToEngine() => _ruleEngine.UpdateRules(Rules);

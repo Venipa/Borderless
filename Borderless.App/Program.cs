@@ -152,6 +152,7 @@ public sealed class BorderlessApp : Application
         if (MainViewModel is not null)
         {
             MainViewModel.Settings.FlushSave();
+            MainViewModel.FlushSave();
             try
             {
                 MainViewModel.Settings.LaunchPendingUpdateInstaller();

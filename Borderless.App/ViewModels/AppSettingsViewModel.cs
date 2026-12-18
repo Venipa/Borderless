@@ -14,6 +14,7 @@ namespace Borderless.App.ViewModels;
 public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
 {
     private static readonly TimeSpan SaveDebounce = TimeSpan.FromMilliseconds(450);
+    private Task _lastSave = Task.CompletedTask;
 
     private readonly SettingsStore _store;
     private readonly StartupRegistrationService _startup;
@@ -211,6 +212,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         pending?.Cancel();
         pending?.Dispose();
         SaveNow();
+        _lastSave.Wait(TimeSpan.FromSeconds(5));
     }
 
     public void LaunchPendingUpdateInstaller()
@@ -529,7 +531,8 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         }
 
         var snapshot = ToModel();
-        _ = Task.Run(() =>
+        // Chained so saves land in order; FlushSave waits on the tail.
+        _lastSave = _lastSave.ContinueWith(_ =>
         {
             try
             {
@@ -539,7 +542,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
             {
                 // Ignore transient IO failures; next change will retry.
             }
-        });
+        }, TaskScheduler.Default);
     }
 
     private AppSettings ToModel() => new()

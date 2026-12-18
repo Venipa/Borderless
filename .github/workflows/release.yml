@@ -13,7 +13,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -32,9 +32,15 @@ jobs:
           "version=$version" >> $env:GITHUB_OUTPUT
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+
+      - name: Test
+        shell: pwsh
+        run: |
+          dotnet test Borderless.Tests/Borderless.Tests.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { throw "dotnet test failed with exit code $LASTEXITCODE" }
 
       - name: Publish
         shell: pwsh
@@ -68,6 +74,10 @@ jobs:
             @common `
             -o publish
           if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE" }
+          # A JIT publish (PublishAot off or the C++ build tools missing) would ship a dll that needs the .NET runtime.
+          if (-not (Test-Path publish/Borderless.exe) -or (Test-Path publish/Borderless.dll)) {
+            throw "publish/ is not a NativeAOT build"
+          }
           Copy-Item publish publish-bundled -Recurse -Force
 
       - name: Ensure VERSION + update.json

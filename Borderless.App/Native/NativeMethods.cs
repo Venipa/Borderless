@@ -152,7 +152,50 @@ internal static class NativeMethods
     public static extern bool ClipCursor(IntPtr lpRect);
 
     [DllImport("user32.dll")]
-    public static extern int ShowCursor(bool bShow);
+    public static extern bool GetClipCursor(out Rect lpRect);
+
+    [DllImport("user32.dll")]
+    public static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
+
+    public const uint GwOwner = 4;
+
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern IntPtr CreateCursor(IntPtr hInst, int xHotSpot, int yHotSpot, int nWidth, int nHeight, byte[] pvAndPlane, byte[] pvXorPlane);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern bool SetSystemCursor(IntPtr hcur, uint id);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, IntPtr pvParam, uint fWinIni);
+
+    public const uint SpiSetCursors = 0x0057;
+
+    /// <summary>File name of a process image (e.g. game.exe), or null when it can't be read (exited, access denied).</summary>
+    public static string? TryGetProcessFileName(int processId)
+    {
+        var handle = OpenProcess(ProcessQueryLimitedInformation, false, processId);
+        if (handle == IntPtr.Zero)
+        {
+            return null;
+        }
+
+        try
+        {
+            var buffer = new StringBuilder(1024);
+            var size = buffer.Capacity;
+            if (!QueryFullProcessImageName(handle, 0, buffer, ref size) || size <= 0)
+            {
+                return null;
+            }
+
+            var fileName = System.IO.Path.GetFileName(buffer.ToString());
+            return string.IsNullOrWhiteSpace(fileName) ? null : fileName;
+        }
+        finally
+        {
+            CloseHandle(handle);
+        }
+    }
 
     [DllImport("user32.dll")]
     public static extern IntPtr GetMenu(IntPtr hWnd);

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Borderless.App.Helpers;
@@ -33,6 +34,9 @@ public sealed class UpdateCheckResult
 
     public string? MsixDownloadUrl { get; init; }
 
+    /// <summary>Each asset's download URL mapped to its GitHub digest ("sha256:&lt;hex&gt;").</summary>
+    public IReadOnlyDictionary<string, string>? AssetDigests { get; init; }
+
     public string? ReleaseHtmlUrl { get; init; }
 
     public string? ErrorMessage { get; init; }
@@ -49,6 +53,8 @@ public sealed class UpdateService : IDisposable
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly object _pendingGate = new();
     private string? _pendingInstallerPath;
+    // Downloaded file path -> expected SHA-256 (hex). Checked again right before launch.
+    private readonly Dictionary<string, string> _expectedHashes = new(StringComparer.OrdinalIgnoreCase);
     private bool _disposed;
 
 #if DISTRIBUTION_STORE
@@ -111,6 +117,14 @@ public sealed class UpdateService : IDisposable
             throw new InvalidOperationException(Loc.Get("UpdateNoAsset"));
         }
 
+        // %TEMP% is writable by non-elevated code, and we launch the file elevated: only run what GitHub's digest vouches for.
+        var digest = update.AssetDigests?.GetValueOrDefault(url);
+        if (digest is null || !digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException(Loc.Get("UpdateNotVerified"));
+        }
+
+        var expectedHash = digest["sha256:".Length..];
         await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
@@ -125,6 +139,15 @@ public sealed class UpdateService : IDisposable
             await using (var local = File.Create(targetPath))
             {
                 await remote.CopyToAsync(local, cancellationToken).ConfigureAwait(false);
+            }
+
+            lock (_pendingGate)
+            {
+                _expectedHashes[targetPath] = expectedHash;
+            }
+
+            using (OpenVerified(targetPath))
+            {
             }
 
             return targetPath;
@@ -167,6 +190,8 @@ public sealed class UpdateService : IDisposable
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(installerPath);
 
+        // Held open (no write/delete sharing) until the installer has started, so the file can't be swapped after the check.
+        using var verified = OpenVerified(installerPath);
         if (installerPath.EndsWith(".msix", StringComparison.OrdinalIgnoreCase)
             || installerPath.EndsWith(".msixbundle", StringComparison.OrdinalIgnoreCase)
             || installerPath.EndsWith(".appx", StringComparison.OrdinalIgnoreCase)
@@ -204,6 +229,32 @@ public sealed class UpdateService : IDisposable
         if (shutdownApp)
         {
             _ = UiDispatch.InvokeAsync(BorderlessApp.Shutdown);
+        }
+    }
+
+    private FileStream OpenVerified(string path)
+    {
+        string? expected;
+        lock (_pendingGate)
+        {
+            expected = _expectedHashes.GetValueOrDefault(path);
+        }
+
+        var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        try
+        {
+            var actual = Convert.ToHexString(SHA256.HashData(stream));
+            if (expected is null || !string.Equals(actual, expected, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException(Loc.Get("UpdateNotVerified"));
+            }
+
+            return stream;
+        }
+        catch
+        {
+            stream.Dispose();
+            throw;
         }
     }
 
@@ -343,6 +394,9 @@ public sealed class UpdateService : IDisposable
             var setupUrl = FindAssetUrl(release, "-win-x64-setup.exe");
             var zipUrl = FindAssetUrl(release, "-win-x64.zip");
             var msixUrl = FindAssetUrl(release, "-win-x64.msix");
+            var digests = (release.Assets ?? [])
+                .Where(a => !string.IsNullOrWhiteSpace(a.BrowserDownloadUrl) && !string.IsNullOrWhiteSpace(a.Digest))
+                .ToDictionary(a => a.BrowserDownloadUrl!, a => a.Digest!);
             var available = remote > local;
 
             return new UpdateCheckResult
@@ -356,6 +410,7 @@ public sealed class UpdateService : IDisposable
                 SetupDownloadUrl = setupUrl,
                 ZipDownloadUrl = zipUrl,
                 MsixDownloadUrl = msixUrl,
+                AssetDigests = digests,
                 ReleaseHtmlUrl = release.HtmlUrl ?? AppMetadata.UpdateReleasesPageUrl,
                 StatusMessage = available
                     ? string.Format(Loc.Get("UpdateAvailableFormat"), remote, local)
@@ -440,6 +495,9 @@ public sealed class UpdateService : IDisposable
 
         [JsonPropertyName("browser_download_url")]
         public string? BrowserDownloadUrl { get; set; }
+
+        [JsonPropertyName("digest")]
+        public string? Digest { get; set; }
     }
 #endif
 

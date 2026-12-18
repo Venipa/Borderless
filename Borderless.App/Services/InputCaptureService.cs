@@ -10,9 +10,18 @@ public sealed class InputCaptureService : IDisposable
     private readonly Dictionary<nint, nint> _menuBackups = new();
     private readonly HashSet<nint> _menusRemoved = [];
     private nint _clipHwnd;
-    private NativeMethods.Rect _lastClipRect;
     private bool _cursorHidden;
     private bool _disposed;
+
+    // Standard system cursor ids (OCR_*): arrow, I-beam, wait, cross, up, the four sizers, size-all, no, hand, app-starting, help.
+    private static readonly uint[] SystemCursorIds =
+        [32512, 32513, 32514, 32515, 32516, 32642, 32643, 32644, 32645, 32646, 32648, 32649, 32650, 32651];
+
+    public InputCaptureService()
+    {
+        // A crash or kill while hidden leaves blank system cursors behind; reload the user's scheme on start.
+        RestoreSystemCursors();
+    }
 
     public void Apply(nint hwnd, ProcessRule rule, bool isForeground)
     {
@@ -137,15 +146,16 @@ public sealed class InputCaptureService : IDisposable
             return;
         }
 
-        // Skip ClipCursor when hwnd + client rect unchanged.
-        if (_clipHwnd == hwnd && RectEquals(_lastClipRect, clip))
+        // Compare with the live clip, not a remembered one: Windows (Win+L, UAC, Ctrl+Alt+Del) and games
+        // release or change it on their own while the same window stays focused.
+        if (NativeMethods.GetClipCursor(out var current) && RectEquals(current, clip))
         {
+            _clipHwnd = hwnd;
             return;
         }
 
         _ = NativeMethods.ClipCursor(ref clip);
         _clipHwnd = hwnd;
-        _lastClipRect = clip;
     }
 
     private void ClearClip()
@@ -159,6 +169,17 @@ public sealed class InputCaptureService : IDisposable
         _clipHwnd = 0;
     }
 
+    private static IntPtr CreateBlankCursor()
+    {
+        // 32x32 monochrome: AND mask all 1s + XOR mask all 0s = fully transparent.
+        var and = new byte[32 * 32 / 8];
+        Array.Fill(and, (byte)0xFF);
+        return NativeMethods.CreateCursor(IntPtr.Zero, 0, 0, 32, 32, and, new byte[and.Length]);
+    }
+
+    private static void RestoreSystemCursors() =>
+        _ = NativeMethods.SystemParametersInfo(NativeMethods.SpiSetCursors, 0, IntPtr.Zero, 0);
+
     private static bool RectEquals(NativeMethods.Rect a, NativeMethods.Rect b) =>
         a.Left == b.Left && a.Top == b.Top && a.Right == b.Right && a.Bottom == b.Bottom;
 
@@ -169,9 +190,14 @@ public sealed class InputCaptureService : IDisposable
             return;
         }
 
-        while (NativeMethods.ShowCursor(false) >= 0)
+        // ShowCursor only affects this app's own thread, so swap every system cursor for a blank one instead.
+        foreach (var id in SystemCursorIds)
         {
-            // ShowCursor returns display count; hide until negative.
+            var blank = CreateBlankCursor();
+            if (blank != IntPtr.Zero)
+            {
+                _ = NativeMethods.SetSystemCursor(blank, id); // takes ownership of the handle
+            }
         }
 
         _cursorHidden = true;
@@ -184,11 +210,7 @@ public sealed class InputCaptureService : IDisposable
             return;
         }
 
-        while (NativeMethods.ShowCursor(true) < 0)
-        {
-            // Restore until display count is non-negative.
-        }
-
+        RestoreSystemCursors();
         _cursorHidden = false;
     }
 }

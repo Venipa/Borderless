@@ -135,6 +135,7 @@
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>Update-Prüfung fehlgeschlagen: {0}</value></data>
   <data name="UpdateApplyErrorFormat" xml:space="preserve"><value>Update-Installation fehlgeschlagen: {0}</value></data>
   <data name="UpdateNoAsset" xml:space="preserve"><value>Kein Setup/Zip-Asset in der Release gefunden.</value></data>
+  <data name="UpdateNotVerified" xml:space="preserve"><value>Das heruntergeladene Update stimmt nicht mit der von GitHub veröffentlichten Prüfsumme überein und wurde nicht gestartet.</value></data>
   <data name="UpdateWindowTitle" xml:space="preserve"><value>Update verfügbar</value></data>
   <data name="UpdateWindowHeadline" xml:space="preserve"><value>Eine neue Version ist bereit</value></data>
   <data name="UpdateWindowVersionFormat" xml:space="preserve"><value>Version {0} · installiert {1}</value></data>

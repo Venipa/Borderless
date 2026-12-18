@@ -136,6 +136,7 @@
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>Update check failed: {0}</value></data>
   <data name="UpdateApplyErrorFormat" xml:space="preserve"><value>Update install failed: {0}</value></data>
   <data name="UpdateNoAsset" xml:space="preserve"><value>No downloadable setup/zip/MSIX asset found on the release.</value></data>
+  <data name="UpdateNotVerified" xml:space="preserve"><value>The downloaded update did not match the checksum GitHub published for it, so it was not started.</value></data>
   <data name="UpdateStoreAvailable" xml:space="preserve"><value>A Store update is available.</value></data>
   <data name="UpdateStoreNoDownload" xml:space="preserve"><value>Store builds update through the Microsoft Store, not a file download.</value></data>
   <data name="UpdateWindowTitle" xml:space="preserve"><value>Update available</value></data>

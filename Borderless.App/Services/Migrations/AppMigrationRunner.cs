@@ -64,7 +64,7 @@ public sealed class AppMigrationRunner
     private void SaveState(AppMigrationState state)
     {
         var json = JsonSerializer.Serialize(state, AppJson.Default.AppMigrationState);
-        File.WriteAllText(_statePath, json);
+        AtomicFile.WriteAllText(_statePath, json);
     }
 
     private static IEnumerable<IAppMigration> CreateDefaultMigrations()
