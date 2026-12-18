@@ -38,7 +38,7 @@ const tiles: Tile[] = [
     anchor: 'input--audio',
     wide: true,
     crop: {
-      file: '/app-screenshot-1.png',
+      file: '/app-screenshot-1.webp',
       alt: 'Audio card with Off, Mute and Custom buttons and a volume slider at 20%',
       box: { x: 253, y: 573, width: 407, height: 137 },
     },
@@ -55,7 +55,7 @@ const tiles: Tile[] = [
     anchor: 'matching',
     wide: true,
     crop: {
-      file: '/app-screenshot-2.png',
+      file: '/app-screenshot-2.webp',
       alt: 'List of process rules for ELDEN RING, Cyberpunk 2077 and other games',
       box: { x: 253, y: 190, width: 823, height: 250 },
     },

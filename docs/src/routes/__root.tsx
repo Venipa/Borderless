@@ -1,10 +1,20 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import { RootProvider } from 'fumadocs-ui/provider/tanstack';
-import SearchDialog from '@/components/search';
+import { lazy, useState } from 'react';
+import type { SharedProps } from 'fumadocs-ui/contexts/search';
 import { appName, brandColor, ogHomeAlt, seoDescription, seoTitle } from '@/lib/shared';
 import { assetUrl } from '@/lib/site';
 import { seo } from '@/lib/seo';
 import appCss from '@/styles/app.css?url';
+
+const SearchDialog = lazy(() => import('@/components/search'));
+
+// Mounted on first open, so the search index and dialog stay out of the first load.
+function LazySearchDialog(props: SharedProps) {
+  const [opened, setOpened] = useState(props.open);
+  if (props.open && !opened) setOpened(true);
+  return opened ? <SearchDialog {...props} /> : null;
+}
 
 const home = seo({
   title: seoTitle,
@@ -39,7 +49,7 @@ function RootComponent() {
         <HeadContent />
       </head>
       <body className="flex min-h-screen flex-col">
-        <RootProvider search={{ SearchDialog }} theme={{ defaultTheme: 'dark' }}>
+        <RootProvider search={{ SearchDialog: LazySearchDialog }} theme={{ defaultTheme: 'dark' }}>
           <Outlet />
         </RootProvider>
         <Scripts />

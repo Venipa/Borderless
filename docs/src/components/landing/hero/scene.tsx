@@ -51,8 +51,23 @@ function GameTitleBar({ title, visible, rounded }: { title: string; visible: boo
   );
 }
 
+/** True once the page has loaded and the browser is idle. */
+function useIdle() {
+  const [idle, setIdle] = useState(false);
+
+  useEffect(() => {
+    const start = () => (window.requestIdleCallback ?? setTimeout)(() => setIdle(true));
+    if (document.readyState === 'complete') return void start();
+    window.addEventListener('load', start, { once: true });
+    return () => window.removeEventListener('load', start);
+  }, []);
+
+  return idle;
+}
+
 function GameWindow({ scenario, scene }: { scenario: Scenario; scene: SceneState }) {
   const { expanded, frameless } = scene;
+  const idle = useIdle();
   const transform = expanded
     ? 'translate(0px, 0px) scale(1)'
     : `translate(${WINDOWED.x}px, ${WINDOWED.y}px) scale(${WINDOWED.scale})`;
@@ -75,10 +90,10 @@ function GameWindow({ scenario, scene }: { scenario: Scenario; scene: SceneState
         className="absolute inset-0 overflow-hidden transition-[border-radius] duration-500 motion-reduce:transition-none"
         style={{ borderRadius: frameless ? 0 : '0 0 12px 12px' }}
       >
-        {/* Both screenshots stay mounted so switching scenarios never waits on a load. */}
-        {scenarioOrder.map((id) => (
+        {/* Later screenshots mount once the page is idle, long before their turn, and then stay mounted so switching never waits on a load. */}
+        {scenarioOrder.map((id) => (id === scenarioOrder[0] || id === scenario.id || idle) && (
           <div key={id} className="absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none" style={{ opacity: id === scenario.id ? 1 : 0 }}>
-            <GameArt image={scenarios[id].image} className="size-full" />
+            <GameArt image={scenarios[id].image} className="size-full" lowPriority={id !== scenarioOrder[0]} />
           </div>
         ))}
       </div>
