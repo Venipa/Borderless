@@ -92,6 +92,7 @@ public sealed class FrontEffectsService : IDisposable
 
     internal static uint? PriorityClass(GamePriority priority) => priority switch
     {
+        GamePriority.BelowNormal => NativeMethods.BelowNormalPriorityClass,
         GamePriority.AboveNormal => NativeMethods.AboveNormalPriorityClass,
         GamePriority.High => NativeMethods.HighPriorityClass,
         _ => null

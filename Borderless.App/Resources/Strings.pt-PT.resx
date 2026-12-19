@@ -236,6 +236,7 @@
   <data name="GroupPerformance" xml:space="preserve"><value>Desempenho</value></data>
   <data name="PriorityLabel" xml:space="preserve"><value>Prioridade do processo</value></data>
   <data name="DontChange" xml:space="preserve"><value>Não alterar</value></data>
+  <data name="PriorityBelowNormal" xml:space="preserve"><value>Abaixo do normal</value></data>
   <data name="PriorityAboveNormal" xml:space="preserve"><value>Acima do normal</value></data>
   <data name="PriorityHigh" xml:space="preserve"><value>Alta</value></data>
   <data name="PowerPlanLabel" xml:space="preserve"><value>Plano de energia</value></data>

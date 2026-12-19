@@ -4,6 +4,7 @@ namespace Borderless.App.Models;
 public enum GamePriority
 {
     Unchanged,
+    BelowNormal,
     AboveNormal,
     High
 }

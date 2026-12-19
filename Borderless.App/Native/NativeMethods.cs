@@ -129,6 +129,7 @@ internal static class NativeMethods
     public static extern bool CloseHandle(IntPtr hObject);
 
     public const uint ProcessSetInformation = 0x0200;
+    public const uint BelowNormalPriorityClass = 0x4000;
     public const uint AboveNormalPriorityClass = 0x8000;
     public const uint HighPriorityClass = 0x80;
 

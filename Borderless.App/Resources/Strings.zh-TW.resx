@@ -236,6 +236,7 @@
   <data name="GroupPerformance" xml:space="preserve"><value>效能</value></data>
   <data name="PriorityLabel" xml:space="preserve"><value>處理程序優先順序</value></data>
   <data name="DontChange" xml:space="preserve"><value>不變更</value></data>
+  <data name="PriorityBelowNormal" xml:space="preserve"><value>低於正常</value></data>
   <data name="PriorityAboveNormal" xml:space="preserve"><value>高於正常</value></data>
   <data name="PriorityHigh" xml:space="preserve"><value>高</value></data>
   <data name="PowerPlanLabel" xml:space="preserve"><value>電源計劃</value></data>

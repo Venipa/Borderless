@@ -60,6 +60,7 @@ public class FrontEffectsTests
 
     [Theory]
     [InlineData(GamePriority.Unchanged, null)]
+    [InlineData(GamePriority.BelowNormal, 0x4000u)]
     [InlineData(GamePriority.AboveNormal, 0x8000u)]
     [InlineData(GamePriority.High, 0x80u)]
     [InlineData((GamePriority)9, null)]
@@ -148,7 +149,7 @@ public class FrontEffectsTests
         var rules = RuleImport.Parse($$"""
             [
               {"windowTitle": "A", "priority": 42, "powerPlan": "not a guid", "monitorId": "{{new string('x', 129)}}"},
-              {"windowTitle": "B", "priority": 2, "powerPlan": "{{Mine:B}}", "monitorId": " mon "},
+              {"windowTitle": "B", "priority": 3, "powerPlan": "{{Mine:B}}", "monitorId": " mon "},
               {"windowTitle": "C", "powerPlan": null, "monitorId": null}
             ]
             """)!;
