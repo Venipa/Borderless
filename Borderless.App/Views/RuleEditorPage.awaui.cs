@@ -122,6 +122,13 @@ public partial class RuleEditorPage
     private static List<PickerRow> ProcessRows(IReadOnlyList<ProcessSuggestion> processes) =>
         [.. processes.Select(p => new PickerRow(PickerRowKind.App, p.ExecutableName, p.WindowTitle, p.Path))];
 
+    // Opens again when the changed name has matches: the list closes while nothing matches.
+    private static void OnExecChanged(RuleEditorViewModel ed, string name)
+    {
+        ed.ExecutableName = name;
+        ed.OpenProcessPicker();
+    }
+
     private void OnExecKey(RuleEditorViewModel ed, KeyEvent e)
     {
         if (ed.IsProcessPickerOpen)

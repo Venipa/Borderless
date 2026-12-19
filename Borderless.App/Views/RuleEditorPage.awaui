@@ -59,7 +59,7 @@
                 <text class="field-label">@Loc.Get("ExecutableNameLabel")</text>
                 <div class="exec-host" @ref="_execHost" @onkeydown="e => OnExecKey(ed, e)" @onfocusin="() => _ = OpenPickerAsync(ed, true)" @onfocusout="e => OnExecFocusOut(ed, e)">
                     <TextBox Text="@ed.ExecutableName"
-                             TextChanged="v => ed.ExecutableName = v"
+                             TextChanged="v => OnExecChanged(ed, v)"
                              Watermark="@Loc.Get("ExecutableNamePlaceholder")"
                              InnerLeftContent="@SearchIcon"
                              InnerRightContent="@ClearButton(ed.ExecutableName, () => ed.ExecutableName = string.Empty)" />
