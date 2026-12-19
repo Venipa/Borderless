@@ -31,8 +31,6 @@
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>Process rules</value></data>
   <data name="ProcessRulesSubtitle" xml:space="preserve"><value>Match games by exact window title and/or executable, then apply borderless, always-on-top, and mute-in-background.</value></data>
-  <data name="LabelTitle" xml:space="preserve"><value>Title:</value></data>
-  <data name="LabelExe" xml:space="preserve"><value>Exe:</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>Borderless</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>Always on top</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>Max size</value></data>
@@ -40,7 +38,6 @@
   <data name="BadgeLockCursor" xml:space="preserve"><value>Lock cursor</value></data>
   <data name="BadgeHideCursor" xml:space="preserve"><value>Hide cursor</value></data>
   <data name="BadgeRemoveGameMenus" xml:space="preserve"><value>No menus</value></data>
-  <data name="EnabledFormat" xml:space="preserve"><value>Enabled: {0}</value></data>
   <data name="DeleteRuleTooltip" xml:space="preserve"><value>Delete rule</value></data>
   <data name="EmptyTitle" xml:space="preserve"><value>No rules yet</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>Add a rule for a game. Borderless applies it as soon as the window shows up.</value></data>
@@ -133,7 +130,6 @@
   <data name="UpdateAvailableFormat" xml:space="preserve"><value>Update {0} available (current {1}).</value></data>
   <data name="UpdateHintLabelFormat" xml:space="preserve"><value>Update {0}</value></data>
   <data name="UpdateHintSubtitle" xml:space="preserve"><value>Update available</value></data>
-  <data name="UpdateConfirmFormat" xml:space="preserve"><value>Version {0} is available (you have {1}). Download and install now?</value></data>
   <data name="UpdateDownloading" xml:space="preserve"><value>Downloading update…</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Could not read the latest release.</value></data>
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>Update check failed: {0}</value></data>

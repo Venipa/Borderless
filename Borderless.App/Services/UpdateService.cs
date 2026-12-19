@@ -72,17 +72,6 @@ public sealed class UpdateService : IDisposable
         _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
     }
 
-    public string? PendingInstallerPath
-    {
-        get
-        {
-            lock (_pendingGate)
-            {
-                return _pendingInstallerPath;
-            }
-        }
-    }
-
     public Task<UpdateCheckResult> CheckForUpdatesAsync(CancellationToken cancellationToken = default)
     {
 #if DISTRIBUTION_STORE

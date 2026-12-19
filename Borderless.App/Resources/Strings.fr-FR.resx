@@ -31,8 +31,6 @@
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>Règles</value></data>
   <data name="ProcessRulesSubtitle" xml:space="preserve"><value>Lie titre et/ou exe, puis applique sans bordure, toujours au premier plan et mute en arrière-plan.</value></data>
-  <data name="LabelTitle" xml:space="preserve"><value>Titre :</value></data>
-  <data name="LabelExe" xml:space="preserve"><value>Exe :</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>Sans bordure</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>Toujours devant</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>Taille max</value></data>
@@ -40,7 +38,6 @@
   <data name="BadgeLockCursor" xml:space="preserve"><value>Verrouiller curseur</value></data>
   <data name="BadgeHideCursor" xml:space="preserve"><value>Masquer curseur</value></data>
   <data name="BadgeRemoveGameMenus" xml:space="preserve"><value>Sans menus</value></data>
-  <data name="EnabledFormat" xml:space="preserve"><value>Actif : {0}</value></data>
   <data name="DeleteRuleTooltip" xml:space="preserve"><value>Supprimer la règle</value></data>
   <data name="EmptyTitle" xml:space="preserve"><value>Aucune règle</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>Appuie sur + pour ajouter une règle.</value></data>
@@ -133,7 +130,6 @@
   <data name="UpdateChecking" xml:space="preserve"><value>Vérif. GitHub…</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>À jour.</value></data>
   <data name="UpdateAvailableFormat" xml:space="preserve"><value>Maj {0} dispo (actuelle {1}).</value></data>
-  <data name="UpdateConfirmFormat" xml:space="preserve"><value>Version {0} dispo (tu as {1}). Télécharger ?</value></data>
   <data name="UpdateDownloading" xml:space="preserve"><value>Téléchargement…</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Release illisible.</value></data>
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>Échec vérif. maj : {0}</value></data>

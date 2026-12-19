@@ -56,10 +56,6 @@ internal static class NativeMethods
             : new IntPtr(SetWindowLong(hWnd, nIndex, dwNewLong.ToInt32()));
 
     public const int WsPopup = unchecked((int)0x80000000);
-    public const int WsOverlapped = 0x00000000;
-    public const int WsVisible = 0x10000000;
-    public const int WsClipSiblings = 0x04000000;
-    public const int WsClipChildren = 0x02000000;
 
     public const uint RdwInvalidate = 0x0001;
     public const uint RdwFrame = 0x0400;

@@ -525,34 +525,6 @@
     flex-shrink: 0;
 }
 
-/* Row delete: 28px transparent button with a faint elevation edge. */
-.rule-delete .icon-btn {
-    width: 28px;
-    height: 26px;
-    border-width: 1px;
-    border-color: rgba(255, 255, 255, 0.07);
-    border-bottom-color: rgba(255, 255, 255, 0.09);
-    border-radius: var(--aw-radius);
-}
-
-.rule-delete .icon-btn:hover {
-    background-color: var(--aw-subtle-hover);
-}
-
-.rule-delete .icon-btn:active {
-    background-color: var(--aw-subtle-pressed);
-    color: var(--aw-text-muted);
-}
-
-/* Editor close button: transparent with a faint edge. */
-.head-close .icon-btn {
-    width: 36px;
-    height: 32px;
-    border-width: 1px;
-    border-color: rgba(255, 255, 255, 0.07);
-    border-radius: var(--aw-radius);
-}
-
 /* Update dialog notes (ScrollViewer root: must be global). */
 .update-notes {
     flex: 1;

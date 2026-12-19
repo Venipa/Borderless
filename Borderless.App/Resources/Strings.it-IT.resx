@@ -31,8 +31,6 @@
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>Regole</value></data>
   <data name="ProcessRulesSubtitle" xml:space="preserve"><value>Abbina titolo e/o exe; applica senza bordi, sempre in primo piano e muto in background.</value></data>
-  <data name="LabelTitle" xml:space="preserve"><value>Titolo:</value></data>
-  <data name="LabelExe" xml:space="preserve"><value>Exe:</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>Senza bordi</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>Sempre sopra</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>Max dim.</value></data>
@@ -40,7 +38,6 @@
   <data name="BadgeLockCursor" xml:space="preserve"><value>Blocca cursore</value></data>
   <data name="BadgeHideCursor" xml:space="preserve"><value>Nascondi cursore</value></data>
   <data name="BadgeRemoveGameMenus" xml:space="preserve"><value>Niente menu</value></data>
-  <data name="EnabledFormat" xml:space="preserve"><value>Attiva: {0}</value></data>
   <data name="DeleteRuleTooltip" xml:space="preserve"><value>Elimina regola</value></data>
   <data name="EmptyTitle" xml:space="preserve"><value>Nessuna regola</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>Tocca + per aggiungere la prima regola.</value></data>
@@ -133,7 +130,6 @@
   <data name="UpdateChecking" xml:space="preserve"><value>Controllo GitHub…</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>Sei aggiornato.</value></data>
   <data name="UpdateAvailableFormat" xml:space="preserve"><value>Update {0} disponibile (attuale {1}).</value></data>
-  <data name="UpdateConfirmFormat" xml:space="preserve"><value>Versione {0} disponibile (hai {1}). Scaricare?</value></data>
   <data name="UpdateDownloading" xml:space="preserve"><value>Download update…</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Release non leggibile.</value></data>
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>Controllo update fallito: {0}</value></data>

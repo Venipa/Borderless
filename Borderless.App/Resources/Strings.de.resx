@@ -31,8 +31,6 @@
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>Prozessregeln</value></data>
   <data name="ProcessRulesSubtitle" xml:space="preserve"><value>Spiele über exakten Fenstertitel und/oder Executable zuordnen und Borderless, Immer im Vordergrund sowie Stummschalten im Hintergrund anwenden.</value></data>
-  <data name="LabelTitle" xml:space="preserve"><value>Titel:</value></data>
-  <data name="LabelExe" xml:space="preserve"><value>Exe:</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>Borderless</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>Immer oben</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>Max. Größe</value></data>
@@ -40,7 +38,6 @@
   <data name="BadgeLockCursor" xml:space="preserve"><value>Cursor sperren</value></data>
   <data name="BadgeHideCursor" xml:space="preserve"><value>Cursor ausblenden</value></data>
   <data name="BadgeRemoveGameMenus" xml:space="preserve"><value>Keine Menüs</value></data>
-  <data name="EnabledFormat" xml:space="preserve"><value>Aktiv: {0}</value></data>
   <data name="DeleteRuleTooltip" xml:space="preserve"><value>Regel löschen</value></data>
   <data name="EmptyTitle" xml:space="preserve"><value>Noch keine Regeln</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>Lege eine Regel für ein Spiel an. Borderless wendet sie an, sobald das Fenster erscheint.</value></data>
@@ -133,7 +130,6 @@
   <data name="UpdateChecking" xml:space="preserve"><value>GitHub Releases werden geprüft…</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>Du bist auf dem neuesten Stand.</value></data>
   <data name="UpdateAvailableFormat" xml:space="preserve"><value>Update {0} verfügbar (aktuell {1}).</value></data>
-  <data name="UpdateConfirmFormat" xml:space="preserve"><value>Version {0} ist verfügbar (du hast {1}). Jetzt herunterladen und installieren?</value></data>
   <data name="UpdateDownloading" xml:space="preserve"><value>Update wird heruntergeladen…</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Neueste Version konnte nicht gelesen werden.</value></data>
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>Update-Prüfung fehlgeschlagen: {0}</value></data>

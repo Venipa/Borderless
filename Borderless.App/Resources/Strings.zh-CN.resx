@@ -31,8 +31,6 @@
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>规则</value></data>
   <data name="ProcessRulesSubtitle" xml:space="preserve"><value>按标题和/或 exe 匹配，应用无边框、置顶与后台静音。</value></data>
-  <data name="LabelTitle" xml:space="preserve"><value>标题:</value></data>
-  <data name="LabelExe" xml:space="preserve"><value>Exe:</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>无边框</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>置顶</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>最大尺寸</value></data>
@@ -40,7 +38,6 @@
   <data name="BadgeLockCursor" xml:space="preserve"><value>锁定光标</value></data>
   <data name="BadgeHideCursor" xml:space="preserve"><value>隐藏光标</value></data>
   <data name="BadgeRemoveGameMenus" xml:space="preserve"><value>无菜单</value></data>
-  <data name="EnabledFormat" xml:space="preserve"><value>已启用: {0}</value></data>
   <data name="DeleteRuleTooltip" xml:space="preserve"><value>删除规则</value></data>
   <data name="EmptyTitle" xml:space="preserve"><value>暂无规则</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>点 + 添加第一条规则。</value></data>
@@ -133,7 +130,6 @@
   <data name="UpdateChecking" xml:space="preserve"><value>正在查询 GitHub…</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>已是最新。</value></data>
   <data name="UpdateAvailableFormat" xml:space="preserve"><value>有更新 {0}（当前 {1}）。</value></data>
-  <data name="UpdateConfirmFormat" xml:space="preserve"><value>可用 {0}（当前 {1}）。立即下载安装？</value></data>
   <data name="UpdateDownloading" xml:space="preserve"><value>正在下载…</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>无法读取发布信息。</value></data>
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>检查更新失败: {0}</value></data>

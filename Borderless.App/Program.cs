@@ -59,8 +59,6 @@ public sealed class BorderlessApp : Application
 
     public static MainViewModel MainViewModel { get; private set; } = null!;
 
-    public static ProcessCatalogService ProcessCatalog { get; private set; } = null!;
-
     public static Window? MainWindow => _current?._mainWindow;
 
     public static IntPtr MainWindowHandle => MainWindow?.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
@@ -81,7 +79,6 @@ public sealed class BorderlessApp : Application
         var appSettings = settingsStore.Load();
         LanguageManager.Apply(appSettings.UiLanguage);
 
-        ProcessCatalog = new ProcessCatalogService();
         var ruleStore = new RuleStore();
         var startupService = new StartupRegistrationService();
         var updateService = new UpdateService();
@@ -138,7 +135,7 @@ public sealed class BorderlessApp : Application
         _ruleEngine = new RuleEngineService(new WindowStyleService(), audio, new InputCaptureService(), frontEffects, displayModes);
         void ApplyOtherApps() => _ruleEngine!.OtherApps = (settings.LowerApps, settings.LowerAppsLevel);
         ApplyOtherApps();
-        MainViewModel = new MainViewModel(ruleStore, _ruleEngine, ProcessCatalog, settings);
+        MainViewModel = new MainViewModel(ruleStore, _ruleEngine, new ProcessCatalogService(), settings);
         MainViewModel.RulesSaved += RefreshTray;
         MainViewModel.PropertyChanged += (_, e) =>
         {

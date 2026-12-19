@@ -31,8 +31,6 @@
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>Reguły</value></data>
   <data name="ProcessRulesSubtitle" xml:space="preserve"><value>Dopasuj tytuł i/lub exe; stosuj bez ramek, zawsze na wierzchu i wyciszenie w tle.</value></data>
-  <data name="LabelTitle" xml:space="preserve"><value>Tytuł:</value></data>
-  <data name="LabelExe" xml:space="preserve"><value>Exe:</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>Bez ramek</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>Na wierzchu</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>Maks. rozmiar</value></data>
@@ -40,7 +38,6 @@
   <data name="BadgeLockCursor" xml:space="preserve"><value>Blokuj kursor</value></data>
   <data name="BadgeHideCursor" xml:space="preserve"><value>Ukryj kursor</value></data>
   <data name="BadgeRemoveGameMenus" xml:space="preserve"><value>Bez menu</value></data>
-  <data name="EnabledFormat" xml:space="preserve"><value>Włączona: {0}</value></data>
   <data name="DeleteRuleTooltip" xml:space="preserve"><value>Usuń regułę</value></data>
   <data name="EmptyTitle" xml:space="preserve"><value>Brak reguł</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>Dotknij +, by dodać pierwszą regułę.</value></data>
@@ -133,7 +130,6 @@
   <data name="UpdateChecking" xml:space="preserve"><value>Sprawdzanie GitHub…</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>Masz najnowszą.</value></data>
   <data name="UpdateAvailableFormat" xml:space="preserve"><value>Update {0} dostępny (obecna {1}).</value></data>
-  <data name="UpdateConfirmFormat" xml:space="preserve"><value>Wersja {0} dostępna (masz {1}). Pobrać?</value></data>
   <data name="UpdateDownloading" xml:space="preserve"><value>Pobieranie…</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Nie odczytano release.</value></data>
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>Błąd sprawdzania: {0}</value></data>

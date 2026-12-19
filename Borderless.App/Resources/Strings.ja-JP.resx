@@ -31,8 +31,6 @@
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>ルール</value></data>
   <data name="ProcessRulesSubtitle" xml:space="preserve"><value>タイトル／exe で一致させ、枠なし・最前面・バックグラウンドミュートを適用。</value></data>
-  <data name="LabelTitle" xml:space="preserve"><value>タイトル:</value></data>
-  <data name="LabelExe" xml:space="preserve"><value>Exe:</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>枠なし</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>最前面</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>最大サイズ</value></data>
@@ -40,7 +38,6 @@
   <data name="BadgeLockCursor" xml:space="preserve"><value>カーソル固定</value></data>
   <data name="BadgeHideCursor" xml:space="preserve"><value>カーソル非表示</value></data>
   <data name="BadgeRemoveGameMenus" xml:space="preserve"><value>メニューなし</value></data>
-  <data name="EnabledFormat" xml:space="preserve"><value>有効: {0}</value></data>
   <data name="DeleteRuleTooltip" xml:space="preserve"><value>ルール削除</value></data>
   <data name="EmptyTitle" xml:space="preserve"><value>ルールなし</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>+ で最初のルールを追加。</value></data>
@@ -133,7 +130,6 @@
   <data name="UpdateChecking" xml:space="preserve"><value>GitHub を確認中…</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>最新です。</value></data>
   <data name="UpdateAvailableFormat" xml:space="preserve"><value>更新 {0} あり (現在 {1})。</value></data>
-  <data name="UpdateConfirmFormat" xml:space="preserve"><value>{0} が利用可能 (現在 {1})。導入しますか？</value></data>
   <data name="UpdateDownloading" xml:space="preserve"><value>ダウンロード中…</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>リリースを読めません。</value></data>
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>更新確認失敗: {0}</value></data>

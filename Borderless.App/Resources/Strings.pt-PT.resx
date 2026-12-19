@@ -31,8 +31,6 @@
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>Regras</value></data>
   <data name="ProcessRulesSubtitle" xml:space="preserve"><value>Associa título e/ou exe; aplica sem bordas, sempre no topo e mute em segundo plano.</value></data>
-  <data name="LabelTitle" xml:space="preserve"><value>Título:</value></data>
-  <data name="LabelExe" xml:space="preserve"><value>Exe:</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>Sem bordas</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>Sempre no topo</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>Tam. máx.</value></data>
@@ -40,7 +38,6 @@
   <data name="BadgeLockCursor" xml:space="preserve"><value>Bloquear cursor</value></data>
   <data name="BadgeHideCursor" xml:space="preserve"><value>Ocultar cursor</value></data>
   <data name="BadgeRemoveGameMenus" xml:space="preserve"><value>Sem menus</value></data>
-  <data name="EnabledFormat" xml:space="preserve"><value>Ativa: {0}</value></data>
   <data name="DeleteRuleTooltip" xml:space="preserve"><value>Eliminar regra</value></data>
   <data name="EmptyTitle" xml:space="preserve"><value>Sem regras ainda</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>Toca + para adicionar a primeira regra.</value></data>
@@ -133,7 +130,6 @@
   <data name="UpdateChecking" xml:space="preserve"><value>A verificar GitHub…</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>Estás atualizado.</value></data>
   <data name="UpdateAvailableFormat" xml:space="preserve"><value>Update {0} disponível (atual {1}).</value></data>
-  <data name="UpdateConfirmFormat" xml:space="preserve"><value>Versão {0} disponível (tens {1}). Transferir?</value></data>
   <data name="UpdateDownloading" xml:space="preserve"><value>A transferir update…</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Não foi possível ler o release.</value></data>
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>Falha ao procurar update: {0}</value></data>

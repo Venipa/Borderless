@@ -11,16 +11,6 @@ public sealed class RuleDefaults
 
     public bool IsExpandToScreen { get; set; } = true;
 
-    public bool UseCustomDimension { get; set; }
-
-    public int CustomX { get; set; }
-
-    public int CustomY { get; set; }
-
-    public int CustomWidth { get; set; }
-
-    public int CustomHeight { get; set; }
-
     public bool MuteInBackground { get; set; }
 
     public int BackgroundVolume { get; set; }

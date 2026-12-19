@@ -93,22 +93,11 @@ public sealed class WindowStyleService
         }
     }
 
-    public void Forget(nint hwnd)
+    private void Forget(nint hwnd)
     {
         _chromeBackups.Remove(hwnd);
         _managedHwnds.Remove(hwnd);
         _topMostState.Remove(hwnd);
-    }
-
-    public void PruneClosed()
-    {
-        foreach (var hwnd in CollectTrackedHwnds())
-        {
-            if (!NativeMethods.IsWindow(hwnd))
-            {
-                Forget(hwnd);
-            }
-        }
     }
 
     public static (int Width, int Height) GetPrimaryMonitorSize()

@@ -31,8 +31,6 @@
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>Правила</value></data>
   <data name="ProcessRulesSubtitle" xml:space="preserve"><value>Зіставте за заголовком і/або exe; без рамок, завжди зверху та mute у фоні.</value></data>
-  <data name="LabelTitle" xml:space="preserve"><value>Заголовок:</value></data>
-  <data name="LabelExe" xml:space="preserve"><value>Exe:</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>Без рамок</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>Завжди зверху</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>Макс. розмір</value></data>
@@ -40,7 +38,6 @@
   <data name="BadgeLockCursor" xml:space="preserve"><value>Блок. курсор</value></data>
   <data name="BadgeHideCursor" xml:space="preserve"><value>Прихов. курсор</value></data>
   <data name="BadgeRemoveGameMenus" xml:space="preserve"><value>Без меню</value></data>
-  <data name="EnabledFormat" xml:space="preserve"><value>Увімк.: {0}</value></data>
   <data name="DeleteRuleTooltip" xml:space="preserve"><value>Видалити правило</value></data>
   <data name="EmptyTitle" xml:space="preserve"><value>Ще немає правил</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>Натисніть +, щоб додати перше.</value></data>
@@ -133,7 +130,6 @@
   <data name="UpdateChecking" xml:space="preserve"><value>Перевірка GitHub…</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>У вас остання.</value></data>
   <data name="UpdateAvailableFormat" xml:space="preserve"><value>Update {0} доступний (зараз {1}).</value></data>
-  <data name="UpdateConfirmFormat" xml:space="preserve"><value>Версія {0} доступна (у вас {1}). Завантажити?</value></data>
   <data name="UpdateDownloading" xml:space="preserve"><value>Завантаження…</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Не вдалося прочитати release.</value></data>
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>Помилка перевірки: {0}</value></data>
