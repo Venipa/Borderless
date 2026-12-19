@@ -1,6 +1,6 @@
 ---
 title: Features
-description: "Features of Borderless: borderless windowed, always on top, cursor lock, background volume and per-game rules."
+description: "Features of Borderless: borderless windowed, resolution per game, cursor lock, game volume, hotkeys and per-game rules."
 ---
 
 ## Matching
@@ -8,27 +8,45 @@ description: "Features of Borderless: borderless windowed, always on top, cursor
 - Match by exact window title and/or executable name
 - Optional title **regex**
 - Match condition: **Both** (all filled fields), **And** (title + exe required), or **Or**
-- Live process picker when adding/editing a rule
+- Live process picker when adding/editing a rule, or choose the exe file
 - Per-rule enable/disable and live status (idle / active / error)
 
 ## Window & video
 
 - Force **borderless** chrome (re-asserted if the app restores borders)
 - **Always on top**
-- **Expand / max size** to the current monitor
+- **Expand / max size** to the current monitor, or to one you choose per rule on a [map of your monitors](/docs/usage#monitor-and-resolution)
 - **Custom position and size**
+- **Resolution and refresh rate** of the chosen monitor while the game runs. Only modes you tested and kept are used, and your normal one comes back afterwards, also after a crash
+- **Hide the taskbar** on the game's monitor while it is in front
 
 ## Input & audio
 
 - **Lock cursor** to the focused window (Alt+Tab releases)
 - **Hide cursor** while focused (Alt+Tab restores)
 - **Remove game menus** (window menu bar) while the rule is active
-- **Background audio**: mute the game or lower it to a set volume (5–100%) while it is not in front; your mixer level comes back when it is
+- **[Game volume](/docs/usage#game-volume)**: mute the game or lower it (5–100%) while it is not in front, and optionally set its level while in front, with a fade between the two
+- **[Lower other apps](/docs/usage#lower-other-apps)** you pick, such as music or a browser, while a game is in front
+
+## Performance
+
+- **Process priority** (below normal, above normal, high) while the game is in front
+- **Power plan** while the game is in front; the previous one comes back afterwards
+- A value that another program sets in the meantime is left alone
+
+## Hotkeys & tray
+
+- **[Global hotkeys](/docs/usage#hotkeys)** (off by default) to switch borderless, cursor lock or game volume for the game in front, or add a rule for it
+- **Tray menu**: switch single rules, pause all rules, add a rule from the last window
 
 ## App
 
-- Fluent UI ([AwAUI](https://github.com/AwAUI/AwAUI)), system tray, start with Windows, close to tray
+- Fluent UI ([AwAUI](https://github.com/AwAUI/AwAUI)), start with Windows, close to tray
+- Light and dark mode, following Windows
+- **[Import and export](/docs/usage#back-up-or-move-your-rules)** rules as a `.json` file
 - **Defaults** page for new-rule presets
 - Optional **GitHub Releases** updater: dialog and/or sidebar hint, download now or install after exit
 - Portable zip, bundled zip, and installer builds
 - UI languages: English, German, Spanish, French, Italian, Portuguese, Japanese, Korean, Polish, Ukrainian, Simplified Chinese, Traditional Chinese
+
+<img width="1100" height="720" loading="lazy" alt="Rule page in light mode" src="/app-screenshot-6.webp" />

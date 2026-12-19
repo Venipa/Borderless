@@ -1,26 +1,86 @@
 ---
 title: Usage
-description: "Add a rule by window title or exe and keep Borderless running to force borderless windowed on your games."
+description: "Add a rule by window title or exe, then set monitor, resolution, game volume and hotkeys for borderless windowed games."
 ---
 
 Borderless works with rules. One rule describes one game or window and the options to apply to it. A rule is applied as soon as a matching window shows up.
 
 ## Add a rule
 
-1. Start Borderless. On the **Rules** page click **Add rule** (or **Pick from running apps** on the empty page).
+1. Start Borderless. On the **Rules** page click the **+** button (or **Pick from running apps** on the empty page).
 2. Pick the running process, or type the match yourself:
    - **Window title**, for example `Counter-Strike 2`. Use the regex toggle (**Match title as regular expression**) for patterns like `^Marvel Rivals`.
-   - **Executable name**, for example `cs2.exe`.
+   - **Executable name**, for example `cs2.exe`. The list shows running apps while you type. If the game is not running, use **Choose executable…** at the bottom of the list and pick its file.
 3. Choose the **Match condition**: **Both** (all filled fields must match), **And** (title and exe are both required) or **Or** (either one is enough).
 4. Set the options below, then click **Save**.
 
+<img width="1100" height="720" loading="lazy" alt="Rule page for ELDEN RING with video, input, performance and audio options" src="/app-screenshot-1.webp" />
+
 ## Options
 
-- **Video:** **Borderless window**, **Always on top**, **Max size / expand to screen**, **Custom dimension** (X, Y, width, height; width and height 0 use the monitor size).
+- **Video:** **Borderless window**, **Always on top**, **Max size / expand to screen**, **Custom dimension** (X, Y, width, height; width and height 0 use the monitor size), **Monitor and resolution** and **Hide taskbar**.
 - **Input:** **Lock cursor to window**, **Hide mouse cursor**, **Remove game menus**.
-- **Audio:** **In background** is **Off**, **Mute** or **Custom**. Custom sets a background volume that is used while the game is not in front. Your mixer level comes back when it is.
+- **Audio:** **Game volume** and **Lower other apps**.
+- **Performance:** **Process priority** and **Power plan**.
 
 The **Defaults** page sets the options a new rule starts with. Some games already have their own borderless mode. If a rule fights the game, turn **Borderless window** off. See [Compatibility](/docs/compatibility).
+
+## Monitor and resolution
+
+Click the **Monitor and resolution** row to open it. While it is closed, its second line says what is set.
+
+<img width="1100" height="720" loading="lazy" alt="Opened monitor and resolution row with a map of two monitors, resolution and refresh rate lists, and the game volume sliders below" src="/app-screenshot-3.webp" />
+
+- **Monitor:** click a monitor on the map to move the game there. Click it again to leave the game on the monitor it is on. With only one monitor there is no map and the row is called **Resolution**.
+- **Resolution** and **Refresh rate** change that monitor while the game runs. Your normal mode comes back when the game closes or crashes. If Borderless itself is cut off, it comes back the next time Borderless starts.
+
+A resolution has to be tested once before a rule uses it:
+
+1. Choose a monitor, then a resolution, a refresh rate or both.
+2. Click **Test**. The monitor switches for 15 seconds.
+3. Click **Keep** if the picture is fine. If you do nothing, it changes back on its own.
+
+An orange second line means something needs your attention, for example a resolution that is not tested yet or a monitor that is not connected.
+
+**Hide taskbar** hides the taskbar on the game's monitor while the game is in front.
+
+## Game volume
+
+**Game volume** is **Off**, **Mute** or **Custom**:
+
+- **Mute** silences the game while it is not in front.
+- **Custom** has two levels: **In front** while you play and **In background** while you do something else.
+
+Borderless fades between the levels. Turn the fade off or change its speed under **Settings > Audio**. If you change a lowered game in the Windows mixer, the rule takes over the new level.
+
+## Lower other apps
+
+Turn music, a browser or other apps down while a game is in front:
+
+1. Open **Settings > Audio** and add the apps under **Apps to lower**.
+2. Set the level with **Lower to**.
+3. Turn on **Lower other apps** in the rules that should use it.
+
+<img width="900" height="560" loading="lazy" alt="Audio settings with fade speed, Spotify and Discord as apps to lower, and the level they are lowered to" src="/app-screenshot-5.webp" />
+
+## Process priority and power plan
+
+Both are set while the game is in front, and the previous value comes back afterwards. If another program, such as Process Lasso, changes the value in the meantime, Borderless leaves it alone.
+
+## Hotkeys
+
+Turn on **Global hotkeys** under **Settings > Hotkeys**. They are off by default and work while a game is in front:
+
+| Action | Default |
+| --- | --- |
+| Add a rule from the window in front | `Ctrl+Alt+N` |
+| Borderless on / off | `Ctrl+Alt+B` |
+| Cursor lock on / off | `Ctrl+Alt+L` |
+| Game volume on / off | `Ctrl+Alt+V` |
+
+Click a combination to record a new one. A short note over the game confirms the change.
+
+<img width="900" height="560" loading="lazy" alt="Hotkey settings with the four actions and their key combinations" src="/app-screenshot-4.webp" />
 
 ## Keep it running
 
@@ -28,7 +88,18 @@ Matching windows are re-applied about once per second, so a game that restores i
 
 ## Tray
 
-Under **Settings** you can turn on **Start on startup**, **Close to tray** and **Start in tray**. With close to tray, closing the window keeps Borderless running. The tray menu has **Show**, **Hide** and **Quit**. Quit to stop applying rules.
+Under **Settings** you can turn on **Start on startup**, **Close to tray** and **Start in tray**. With close to tray, closing the window keeps Borderless running.
+
+The tray menu can:
+
+- switch single rules on and off (**Rules**)
+- add a rule from the last window you used (**Add rule from last window…**)
+- pause everything (**Pause all rules**, then **Resume rules**)
+- **Show**, **Hide** and **Quit**. Quit to stop applying rules.
+
+## Back up or move your rules
+
+**Settings > Rules** has **Export…** and **Import…**. Export writes all rules to a `.json` file. Import shows how many rules are new and how many you already have, then you choose between **Keep mine** and replacing them. An imported resolution has to be tested on your PC before it is used.
 
 ## Admin rights
 

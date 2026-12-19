@@ -22,7 +22,7 @@
 
 Windows desktop app that keeps games and other windows in borderless (and related) layouts. Match by window title and/or executable, then re-apply styles while Borderless is running — useful when a title already runs borderless, fights chrome, or needs extra input/audio rules.
 
-<img width="1100" height="720" alt="Rule editor with background volume" src="docs/public/app-screenshot-1.png" />
+<img width="1100" height="720" alt="Rule page for ELDEN RING with video, input, performance and audio options" src="docs/public/app-screenshot-1.png" />
 
 <img width="1100" height="720" alt="Rule list" src="docs/public/app-screenshot-2.png" />
 
@@ -33,7 +33,7 @@ Windows desktop app that keeps games and other windows in borderless (and relate
 - Match by exact window title and/or executable name
 - Optional title **regex**
 - Match condition: **Both** (all filled fields), **And** (title + exe required), or **Or**
-- Live process picker when adding/editing a rule
+- Live process picker when adding/editing a rule, or choose the exe file
 - Per-rule enable/disable and live status (idle / active / error)
 
 ### Window & video
@@ -56,6 +56,7 @@ Windows desktop app that keeps games and other windows in borderless (and relate
 
 ### App
 - Fluent UI ([AwAUI](https://github.com/AwAUI/AwAUI)), system tray, start with Windows, close to tray
+- **Light and dark mode**, following Windows
 - **Tray menu**: switch single rules, pause all rules, add a rule from the last window
 - **Import / export** rules as a `.json` file
 - **Defaults** page for new-rule presets

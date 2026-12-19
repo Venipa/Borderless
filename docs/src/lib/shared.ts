@@ -32,7 +32,7 @@ export const seoKeywords = [
   'Lossless Scaling alternative',
 ].join(', ');
 export const ogHomeAlt =
-  'Borderless: borderless windowed for any game, next to the app rule editor for ELDEN RING with borderless window and background volume options';
+  'Borderless: borderless windowed for any game, next to the app rule editor for ELDEN RING with borderless window, monitor and resolution, cursor and performance options';
 
 /** Developer notes that should stay out of search results and the sitemap. */
 export const noindexDocs = new Set(['/docs/awaui-reference']);

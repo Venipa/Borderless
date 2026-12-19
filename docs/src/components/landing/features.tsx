@@ -1,6 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import {
+  ArrowLeftRightIcon,
   EyeOffIcon,
+  GaugeIcon,
+  KeyboardIcon,
   LockIcon,
   MenuIcon,
   MaximizeIcon,
@@ -8,6 +11,7 @@ import {
   ScanSearchIcon,
   SquareDashedIcon,
   TerminalSquareIcon,
+  Volume1Icon,
   type LucideIcon,
 } from 'lucide-react';
 import { Crop } from './crop';
@@ -22,7 +26,8 @@ interface Box {
 interface Tile {
   title: string;
   text: string;
-  /** Heading id on the features docs page. */
+  /** Docs page and heading id. */
+  page?: 'features' | 'usage';
   anchor: string;
   crop?: { file: string; alt: string; box: Box };
   icon?: LucideIcon;
@@ -33,14 +38,15 @@ interface Tile {
 // Order matters: on large screens each wide tile fills a 2x2 block beside four small tiles.
 const tiles: Tile[] = [
   {
-    title: 'Background audio',
-    text: 'Mute the game or lower it to 5–100% while it is not in front. Your mixer level comes back when it is.',
-    anchor: 'input--audio',
+    title: 'Game volume',
+    text: 'One level in front, another in the background, with a fade in between. Or just mute the game while it is not in front.',
+    page: 'usage',
+    anchor: 'game-volume',
     wide: true,
     crop: {
-      file: '/app-screenshot-1.webp',
-      alt: 'Audio card with Off, Mute and Custom buttons and a volume slider at 20%',
-      box: { x: 253, y: 573, width: 407, height: 137 },
+      file: '/app-screenshot-3.webp',
+      alt: 'Audio card with Off, Mute and Custom buttons, 80% volume in front and 20% in the background',
+      box: { x: 253, y: 533, width: 404, height: 136 },
     },
   },
   { title: 'Borderless', text: 'Re-applied if the game restores its frame.', anchor: 'window--video', icon: SquareDashedIcon },
@@ -57,11 +63,27 @@ const tiles: Tile[] = [
     crop: {
       file: '/app-screenshot-2.webp',
       alt: 'List of process rules for ELDEN RING, Cyberpunk 2077 and other games',
-      box: { x: 253, y: 190, width: 823, height: 250 },
+      box: { x: 253, y: 220, width: 823, height: 260 },
     },
   },
   { title: 'Hide cursor', text: 'Hidden while the game has focus. Alt+Tab shows it again.', anchor: 'input--audio', icon: EyeOffIcon },
   { title: 'Remove game menus', text: 'Strips the window menu bar while the rule is active.', anchor: 'input--audio', icon: MenuIcon },
+  {
+    title: 'Monitor and resolution',
+    text: 'Choose the monitor, resolution and refresh rate per game. Your normal mode comes back when the game closes.',
+    page: 'usage',
+    anchor: 'monitor-and-resolution',
+    wide: true,
+    crop: {
+      file: '/app-screenshot-3.webp',
+      alt: 'Map of two monitors with a resolution of 1920 × 1080 and a refresh rate of 144 Hz',
+      box: { x: 254, y: 206, width: 402, height: 220 },
+    },
+  },
+  { title: 'Hotkeys', text: 'Switch borderless, cursor lock or volume without leaving the game.', page: 'usage', anchor: 'hotkeys', icon: KeyboardIcon },
+  { title: 'Lower other apps', text: 'Music or a browser fades down while you play.', page: 'usage', anchor: 'lower-other-apps', icon: Volume1Icon },
+  { title: 'Priority and power plan', text: 'Set while the game is in front, and back to normal afterwards.', page: 'usage', anchor: 'process-priority-and-power-plan', icon: GaugeIcon },
+  { title: 'Import and export', text: 'Back up your rules or move them to another PC.', page: 'usage', anchor: 'back-up-or-move-your-rules', icon: ArrowLeftRightIcon },
 ];
 
 export function Features() {
@@ -75,11 +97,11 @@ export function Features() {
       </p>
 
       <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {tiles.map(({ title, text, anchor, crop, icon: Icon, wide }) => (
+        {tiles.map(({ title, text, page = 'features', anchor, crop, icon: Icon, wide }) => (
           <li key={title} className={wide ? 'md:col-span-2 lg:row-span-2' : undefined}>
             <Link
               to="/docs/$/"
-              params={{ _splat: 'features' }}
+              params={{ _splat: page }}
               hash={anchor}
               className={`flex h-full flex-col gap-4 rounded-2xl border border-fd-border bg-fd-card p-5 transition-colors hover:bg-fd-accent/60 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring`}
             >

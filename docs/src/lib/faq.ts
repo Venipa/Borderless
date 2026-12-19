@@ -26,7 +26,12 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Can it lower game volume in the background?',
-    a: 'Yes. Mute the game or set a level from 5 to 100% while it is not in front. Your mixer level comes back when it is.',
+    a: 'Yes. Mute the game or set a level from 5 to 100% while it is not in front. You can also set its level while you play, and Borderless fades between the two.',
+  },
+  {
+    q: 'Can it change the resolution for a single game?',
+    a: 'Yes. Choose a monitor, resolution and refresh rate in the rule and test it once. Borderless switches while the game runs and changes back when it closes. See Monitor and resolution in the docs.',
+    link: { text: 'Monitor and resolution', to: 'usage' },
   },
 ];
 
