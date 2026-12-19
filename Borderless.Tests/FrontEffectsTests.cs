@@ -174,8 +174,20 @@ public class FrontEffectsTests
     {
         var rule = new ProcessRule
         {
-            WindowTitle = "A", MonitorId = "mon", HideTaskbar = true, LowerOtherApps = true, Priority = GamePriority.High, PowerPlan = Mine.ToString()
+            WindowTitle = "A", UseTitleRegex = true, ExecutableName = "a.exe", MatchCondition = MatchCondition.Or, IsEnabled = false,
+            IsBorderless = false, IsAlwaysOnTop = true, IsExpandToScreen = false, UseCustomDimension = true,
+            CustomX = 1, CustomY = 2, CustomWidth = 3, CustomHeight = 4,
+            MonitorId = "mon", ResolutionWidth = 5, ResolutionHeight = 6, RefreshRate = 7,
+            HideTaskbar = true, LowerOtherApps = true, Priority = GamePriority.High, PowerPlan = Mine.ToString(),
+            MuteInBackground = true, BackgroundVolume = 8, ForegroundVolume = 9,
+            LockCursor = true, HideCursor = true, RemoveGameMenus = true
         };
+
+        // A saved option that is missing above would be lost by the editor without failing this test.
+        var plain = JsonSerializer.SerializeToNode(new ProcessRule(), AppJson.Default.ProcessRule)!.AsObject();
+        var filled = JsonSerializer.SerializeToNode(rule, AppJson.Default.ProcessRule)!.AsObject();
+        Assert.Empty(filled.Where(p => p.Value?.ToJsonString() == plain[p.Key]?.ToJsonString()).Select(p => p.Key));
+
         var editor = new RuleEditorViewModel(new ProcessCatalogService(), rule);
         Assert.False(editor.IsDirty);
         Assert.True(editor.TryBuild(out var built));
