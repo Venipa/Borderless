@@ -237,7 +237,6 @@ public sealed class RuleEngineService : IDisposable
                 return;
             }
 
-            var foreground = NativeMethods.GetForegroundWindow();
             var matches = new List<WindowMatch>();
             var matchedMutePids = new HashSet<int>();
             var now = Environment.TickCount64;
@@ -269,7 +268,7 @@ public sealed class RuleEngineService : IDisposable
                     return true;
                 }
 
-                matches.Add(new WindowMatch(hwnd, (int)pid, executableName, rule, hwnd == foreground));
+                matches.Add(new WindowMatch(hwnd, (int)pid, executableName, rule));
                 if (rule.MuteInBackground)
                 {
                     matchedMutePids.Add((int)pid);
@@ -341,21 +340,8 @@ public sealed class RuleEngineService : IDisposable
 
         _lastMatches = matches;
 
-        var activeHwnds = new HashSet<nint>(matches.Count);
-        var foregroundHwnd = nint.Zero;
-        var foregroundWantsClip = false;
-        var foregroundWantsHide = false;
-
-        foreach (var match in matches)
-        {
-            activeHwnds.Add(match.Hwnd);
-            if (match.IsForeground)
-            {
-                foregroundHwnd = match.Hwnd;
-                foregroundWantsClip = match.Rule.LockCursor;
-                foregroundWantsHide = match.Rule.HideCursor;
-            }
-        }
+        // The foreground now, not the one when this tick started, so it never undoes a newer hook switch.
+        var front = NativeMethods.GetForegroundWindow();
 
         IReadOnlyList<ProcessRule> rules;
         lock (_rulesGate)
@@ -365,12 +351,8 @@ public sealed class RuleEngineService : IDisposable
 
         // Before the windows are placed, so Max size fills the new resolution with one move.
         DisplayModes.Sync(rules, matches.Select(m => m.Rule.Id).ToHashSet(), Environment.TickCount64);
-        _windowStyleService.SyncActiveWindows(activeHwnds);
-        _inputCaptureService.SyncActiveWindows(
-            activeHwnds,
-            foregroundHwnd,
-            foregroundWantsClip,
-            foregroundWantsHide);
+        _windowStyleService.SyncActiveWindows(matches.Select(m => m.Hwnd).ToHashSet());
+        ReleaseCursor(matches, front);
 
         var statuses = new Dictionary<Guid, RuleLiveStatus>();
         foreach (var match in matches)
@@ -378,7 +360,7 @@ public sealed class RuleEngineService : IDisposable
             try
             {
                 _windowStyleService.ApplyVideo(match.Hwnd, match.Rule);
-                _inputCaptureService.Apply(match.Hwnd, match.Rule, match.IsForeground);
+                _inputCaptureService.Apply(match.Hwnd, match.Rule, match.Hwnd == front);
 
                 if (!statuses.TryGetValue(match.Rule.Id, out var existing) || existing != RuleLiveStatus.Error)
                 {
@@ -391,8 +373,6 @@ public sealed class RuleEngineService : IDisposable
             }
         }
 
-        // The foreground now, not the one read when this tick started, so it never undoes a newer hook switch.
-        var front = NativeMethods.GetForegroundWindow();
         ApplyVolumes(matches, front, statuses);
 
         foreach (var stalePid in _muteTrackedPids.Except(matchedMutePids).ToList())
@@ -416,9 +396,18 @@ public sealed class RuleEngineService : IDisposable
         TrackLastWindow(hwnd);
         if (!_disposed && _lastMatches.Count > 0)
         {
+            ReleaseCursor(_lastMatches, hwnd);
             ApplyVolumes(_lastMatches, hwnd, null);
             ApplyFront(_lastMatches, hwnd);
         }
+    }
+
+    /// <summary>Frees and shows the cursor when the window in front has no rule that locks or hides it.</summary>
+    private void ReleaseCursor(List<WindowMatch> matches, nint foreground)
+    {
+        var rule = matches.FirstOrDefault(m => m.Hwnd == foreground).Rule;
+        _inputCaptureService.SyncActiveWindows(
+            matches.Select(m => m.Hwnd).ToHashSet(), foreground, rule is { LockCursor: true }, rule is { HideCursor: true });
     }
 
     private void ApplyFront(List<WindowMatch> matches, nint foreground)
@@ -523,7 +512,7 @@ public sealed class RuleEngineService : IDisposable
         }
     }
 
-    private readonly record struct WindowMatch(nint Hwnd, int ProcessId, string? ExecutableName, ProcessRule Rule, bool IsForeground);
+    private readonly record struct WindowMatch(nint Hwnd, int ProcessId, string? ExecutableName, ProcessRule Rule);
 
     private readonly record struct CachedExe(string? Name, long ExpiresAt);
 }
