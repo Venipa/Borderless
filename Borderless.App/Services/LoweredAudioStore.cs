@@ -19,7 +19,10 @@ public sealed class LoweredAudioEntry
     /// <summary>Set for an app lowered by "Lower other apps": its executable name; the process does not matter then.</summary>
     public string? App { get; set; }
 
-    /// <summary>The level <see cref="App"/> was lowered to; it only gets its level back while it still has this one.</summary>
+    /// <summary>The game's executable name, for when it closed together with Borderless.</summary>
+    public string? Name { get; set; }
+
+    /// <summary>The level it was lowered to; an app only gets its level back while it still has this one.</summary>
     public float SetLevel { get; set; }
 }
 
@@ -39,9 +42,9 @@ public sealed class LoweredAudioStore
         _filePath = Path.Combine(folder, "lowered-audio.json");
     }
 
-    public void Set(int processId, float level, bool muted)
+    public void Set(int processId, float level, bool muted, string? name = null, float setLevel = 0)
     {
-        if (_entries.TryGetValue(processId, out var entry) && entry.Level == level && entry.Muted == muted)
+        if (_entries.TryGetValue(processId, out var entry) && entry.Level == level && entry.Muted == muted && entry.SetLevel == setLevel)
         {
             return;
         }
@@ -52,6 +55,8 @@ public sealed class LoweredAudioStore
             ProcessStartTimeUtc = entry?.ProcessStartTimeUtc ?? TryGetStartTimeUtc(processId),
             Level = level,
             Muted = muted,
+            Name = name,
+            SetLevel = setLevel,
         };
         Write();
     }
@@ -99,6 +104,10 @@ public sealed class LoweredAudioStore
             else if (ShouldRestore(entry, TryGetStartTimeUtc(entry.ProcessId)))
             {
                 restore(entry.ProcessId, entry.Level);
+            }
+            else if (entry is { Muted: false, Name: { } name } && entry.SetLevel < entry.Level)
+            {
+                _apps[name] = new LoweredAudioEntry { App = name, Level = entry.Level, SetLevel = entry.SetLevel };
             }
         }
 

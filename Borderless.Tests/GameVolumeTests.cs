@@ -77,6 +77,36 @@ public class GameVolumeTests
     }
 
     [Fact]
+    public void ClosedWhileLowered_OnlyWhenItWasReallyLowered()
+    {
+        var kept = AudioMuteService.ClosedWhileLowered("a.exe", new Target(10, null), 0.8f)!;
+        Assert.Equal(("a.exe", 0.8f, 0.1f), (kept.App, kept.Level, kept.SetLevel));
+        Assert.Null(AudioMuteService.ClosedWhileLowered("a.exe", new Target(null, null), 0.8f)); // in front
+        Assert.Null(AudioMuteService.ClosedWhileLowered("a.exe", new Target(0, null), 0.8f));    // muted: the level was not touched
+        Assert.Null(AudioMuteService.ClosedWhileLowered("a.exe", new Target(90, null), 0.8f));   // was already quieter
+        Assert.Null(AudioMuteService.ClosedWhileLowered("a.exe", new Target(10, null), null));
+        Assert.Null(AudioMuteService.ClosedWhileLowered(null, new Target(10, null), 0.8f));
+    }
+
+    [Fact]
+    public void GameThatClosedTogetherWithBorderless_IsKeptByName()
+    {
+        var folder = Directory.CreateTempSubdirectory("borderless-tests-");
+        try
+        {
+            // No process has this id, so the game is gone on the next start.
+            new LoweredAudioStore(folder.FullName).Set(int.MaxValue, 0.8f, false, "a.exe", 0.1f);
+            var next = new LoweredAudioStore(folder.FullName);
+            next.RestoreLeftovers((_, _) => Assert.Fail("The process is gone."));
+            Assert.Equal((0.8f, 0.1f), (next.FindApp("a.exe")!.Level, next.FindApp("a.exe")!.SetLevel));
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+
+    [Fact]
     public void LoweredAudioStore_StoresStartTimeOfRunningProcess()
     {
         var folder = Directory.CreateTempSubdirectory("borderless-tests-");
