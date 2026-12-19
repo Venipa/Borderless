@@ -279,4 +279,7 @@
   <data name="KeepResolutionLeftOne" xml:space="preserve"><value>Повернення через {0} с.</value></data>
   <data name="KeepResolutionKeep" xml:space="preserve"><value>Залишити</value></data>
   <data name="KeepResolutionBack" xml:space="preserve"><value>Повернути</value></data>
+  <data name="DataUnreadable" xml:space="preserve"><value>Borderless не зміг прочитати ці файли й запустився без них. Перш ніж записати їх знову, він збереже копію із закінченням .bak.</value></data>
+  <data name="RulesNotSaved" xml:space="preserve"><value>Не вдалося зберегти правила: {0}</value></data>
+  <data name="StartupFailed" xml:space="preserve"><value>Windows не дозволила автоматичний запуск Borderless, тому параметр вимкнено. {0}</value></data>
 </root>

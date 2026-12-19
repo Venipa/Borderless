@@ -16,6 +16,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
 {
     private static readonly TimeSpan SaveDebounce = TimeSpan.FromMilliseconds(450);
     private Task _lastSave = Task.CompletedTask;
+    private Task _lastStartup = Task.CompletedTask;
 
     private readonly SettingsStore _store;
     private readonly StartupRegistrationService _startup;
@@ -210,7 +211,12 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         ];
         _suppressSave = false;
 
-        _startup.Apply(StartOnStartup);
+        // Without the saved choice, the startup task stays as it is.
+        if (_store.UnreadablePath is null)
+        {
+            ApplyStartup(StartOnStartup);
+        }
+
         UpdateStatusMessage = Loc.Get("UpdateStatusIdle");
         Loc.Source.PropertyChanged += OnLocChanged;
     }
@@ -537,8 +543,29 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     partial void OnStartOnStartupChanged(bool value)
     {
         ScheduleSave();
-        _ = Task.Run(() => _startup.Apply(value));
+        ApplyStartup(value);
     }
+
+    // One after the other, so quick clicks end at the last one.
+    private void ApplyStartup(bool enabled) => _lastStartup = _lastStartup.ContinueWith(_ =>
+    {
+        try
+        {
+            _startup.Apply(enabled);
+        }
+        catch (Exception ex) when (enabled)
+        {
+            UiDispatch.Post(() =>
+            {
+                StartOnStartup = false;
+                MessageDialog.Error(Loc.Format("StartupFailed", ex.Message), AppMetadata.Product);
+            });
+        }
+        catch
+        {
+            // Nothing to switch off.
+        }
+    }, TaskScheduler.Default);
 
     partial void OnCloseToTrayChanged(bool value) => ScheduleSave();
 

@@ -279,4 +279,7 @@
   <data name="KeepResolutionLeftOne" xml:space="preserve"><value>Se restablece en {0} segundo.</value></data>
   <data name="KeepResolutionKeep" xml:space="preserve"><value>Conservar</value></data>
   <data name="KeepResolutionBack" xml:space="preserve"><value>Restablecer</value></data>
+  <data name="DataUnreadable" xml:space="preserve"><value>Borderless no pudo leer estos archivos y se inició sin ellos. Antes de volver a escribirlos, guarda una copia terminada en .bak.</value></data>
+  <data name="RulesNotSaved" xml:space="preserve"><value>No se pudieron guardar tus reglas: {0}</value></data>
+  <data name="StartupFailed" xml:space="preserve"><value>Windows no permitió que Borderless se inicie con Windows, así que la opción está desactivada. {0}</value></data>
 </root>

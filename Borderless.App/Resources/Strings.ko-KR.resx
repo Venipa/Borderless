@@ -279,4 +279,7 @@
   <data name="KeepResolutionLeftOne" xml:space="preserve"><value>{0}초 후에 되돌립니다.</value></data>
   <data name="KeepResolutionKeep" xml:space="preserve"><value>유지</value></data>
   <data name="KeepResolutionBack" xml:space="preserve"><value>되돌리기</value></data>
+  <data name="DataUnreadable" xml:space="preserve"><value>다음 파일을 읽을 수 없어 파일 없이 시작했습니다. 다시 쓰기 전에 .bak으로 끝나는 사본을 남깁니다.</value></data>
+  <data name="RulesNotSaved" xml:space="preserve"><value>규칙을 저장할 수 없습니다: {0}</value></data>
+  <data name="StartupFailed" xml:space="preserve"><value>Windows가 Borderless 자동 시작을 허용하지 않아 이 옵션이 꺼졌습니다. {0}</value></data>
 </root>

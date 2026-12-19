@@ -151,6 +151,7 @@ public sealed class BorderlessApp : Application
         UiRefresh.Watch(MainViewModel);
         UiRefresh.Watch(Loc.Source);
 
+        var unreadable = new[] { ruleStore.UnreadablePath, settingsStore.UnreadablePath }.OfType<string>().ToList();
         var startHidden = MainViewModel.Settings.StartInTray && !_restoreWhenReady;
         _mainWindow = new Window(new WindowOptions
         {
@@ -178,6 +179,11 @@ public sealed class BorderlessApp : Application
                 _mainWindow.Hide();
             Native.FramePacing.Active = false;
                 RefreshTray();
+            }
+
+            if (unreadable.Count > 0)
+            {
+                UiDispatch.Post(() => MessageDialog.Warning($"{Loc.Get("DataUnreadable")}\n\n{string.Join('\n', unreadable)}", AppMetadata.Product));
             }
 
             _ = MainViewModel.Settings.CheckForUpdatesOnStartupAsync();

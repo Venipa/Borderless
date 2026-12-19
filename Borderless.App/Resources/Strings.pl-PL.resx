@@ -279,4 +279,7 @@
   <data name="KeepResolutionLeftOne" xml:space="preserve"><value>Powrót za {0} s.</value></data>
   <data name="KeepResolutionKeep" xml:space="preserve"><value>Zachowaj</value></data>
   <data name="KeepResolutionBack" xml:space="preserve"><value>Przywróć</value></data>
+  <data name="DataUnreadable" xml:space="preserve"><value>Borderless nie mógł odczytać tych plików i uruchomił się bez nich. Zanim zapisze je ponownie, zachowa kopię z końcówką .bak.</value></data>
+  <data name="RulesNotSaved" xml:space="preserve"><value>Nie można zapisać reguł: {0}</value></data>
+  <data name="StartupFailed" xml:space="preserve"><value>Windows nie pozwolił na automatyczne uruchamianie Borderless, więc opcja jest teraz wyłączona. {0}</value></data>
 </root>

@@ -10,40 +10,34 @@ namespace Borderless.App.Services;
 /// </summary>
 public sealed class RuleStore
 {
-    private readonly string _filePath;
+    private readonly DataFile<List<ProcessRule>> _file;
 
-    public RuleStore()
+    public RuleStore(string? folder = null)
     {
-        var folder = Path.Combine(
+        folder ??= Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "Borderless");
         Directory.CreateDirectory(folder);
-        _filePath = Path.Combine(folder, "rules.json");
+        _file = new(Path.Combine(folder, "rules.json"), AppJson.Default.ListProcessRule);
     }
+
+    public string? UnreadablePath => _file.UnreadablePath;
 
     public IReadOnlyList<ProcessRule> Load()
     {
-        if (!File.Exists(_filePath))
+        var rules = _file.Load() ?? [];
+        // JSON null gets past the non-nullable annotations.
+        rules.RemoveAll(r => r is null);
+        foreach (var rule in rules)
         {
-            return [];
+            rule.WindowTitle ??= string.Empty;
+            rule.ExecutableName ??= string.Empty;
         }
 
-        try
-        {
-            var json = File.ReadAllText(_filePath);
-            var rules = JsonSerializer.Deserialize(json, AppJson.Default.ListProcessRule);
-            return rules ?? [];
-        }
-        catch
-        {
-            return [];
-        }
+        return rules;
     }
 
-    public void Save(IEnumerable<ProcessRule> rules)
-    {
-        Write(_filePath, rules);
-    }
+    public void Save(IEnumerable<ProcessRule> rules) => _file.Save(rules.ToList());
 
     public static void Write(string path, IEnumerable<ProcessRule> rules) =>
         AtomicFile.WriteAllText(path, JsonSerializer.Serialize(rules.ToList(), AppJson.Default.ListProcessRule));

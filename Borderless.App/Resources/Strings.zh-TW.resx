@@ -279,4 +279,7 @@
   <data name="KeepResolutionLeftOne" xml:space="preserve"><value>{0} 秒後還原。</value></data>
   <data name="KeepResolutionKeep" xml:space="preserve"><value>保留</value></data>
   <data name="KeepResolutionBack" xml:space="preserve"><value>還原</value></data>
+  <data name="DataUnreadable" xml:space="preserve"><value>Borderless 無法讀取以下檔案，已在沒有它們的情況下啟動。再次寫入之前，會保留一個以 .bak 結尾的副本。</value></data>
+  <data name="RulesNotSaved" xml:space="preserve"><value>無法儲存規則: {0}</value></data>
+  <data name="StartupFailed" xml:space="preserve"><value>Windows 不允許 Borderless 開機啟動，因此該選項已關閉。{0}</value></data>
 </root>

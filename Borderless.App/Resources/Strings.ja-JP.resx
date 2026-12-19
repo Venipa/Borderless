@@ -279,4 +279,7 @@
   <data name="KeepResolutionLeftOne" xml:space="preserve"><value>{0} 秒後に元に戻ります。</value></data>
   <data name="KeepResolutionKeep" xml:space="preserve"><value>維持する</value></data>
   <data name="KeepResolutionBack" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="DataUnreadable" xml:space="preserve"><value>次のファイルを読み込めなかったため、ファイルなしで起動しました。上書きする前に、末尾が .bak のコピーを残します。</value></data>
+  <data name="RulesNotSaved" xml:space="preserve"><value>ルールを保存できませんでした: {0}</value></data>
+  <data name="StartupFailed" xml:space="preserve"><value>Windows が Borderless の自動起動を許可しなかったため、この設定はオフになりました。{0}</value></data>
 </root>
