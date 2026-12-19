@@ -3,6 +3,7 @@ using AwAUI.Svg;
 using AwAUI.UI;
 using Borderless.App.Localization;
 using Borderless.App.Models;
+using Borderless.App.Native;
 using Borderless.App.ViewModels;
 
 namespace Borderless.App.Views;
@@ -14,7 +15,7 @@ public partial class RuleEditorPage
     private readonly Ref<Element> _execHost = new();
     private readonly Ref<Element> _titleInput = new();
     private readonly SmoothWheel _wheel = new();
-    private readonly SmoothWheel _pickerWheel = new();
+    private readonly PickerKeys _pickerKeys = new();
     private IDisposable? _refresh;
     private int _openPickerVersion;
 
@@ -98,6 +99,7 @@ public partial class RuleEditorPage
         if (refreshSnapshot || ed.AllProcesses.Count == 0)
         {
             await ed.RefreshProcessSnapshotAsync();
+            AppIcons.Load(ed.AllProcesses.Select(p => p.Path));
         }
 
         if (version == _openPickerVersion)
@@ -117,80 +119,19 @@ public partial class RuleEditorPage
         ed.CloseProcessPicker();
     }
 
-    /// <summary>One line of text with every case-insensitive match of <paramref name="filter"/> marked.</summary>
-    private static Node Marked(string text, string? filter)
-    {
-        var line = new Span { Class = "mk-line" };
-        var f = filter?.Trim();
-        var from = 0;
-        while (!string.IsNullOrEmpty(f) && from < text.Length)
-        {
-            var at = text.IndexOf(f, from, StringComparison.OrdinalIgnoreCase);
-            if (at < 0)
-            {
-                break;
-            }
-
-            if (at > from)
-            {
-                line.Children.Add(new Text(text[from..at]));
-            }
-
-            line.Children.Add(new Span { Class = "hl", Children = [new Text(text.Substring(at, f.Length))] });
-            from = at + f.Length;
-        }
-
-        if (from < text.Length)
-        {
-            line.Children.Add(new Text(text[from..]));
-        }
-
-        return line;
-    }
-
-    // Keyboard row in the process list; reset when the filter changes.
-    private int _active;
-    private string? _activeFilter;
-
-    private int ActiveIndex(RuleEditorViewModel ed)
-    {
-        if (_activeFilter != ed.ExecutableName)
-        {
-            _activeFilter = ed.ExecutableName;
-            _active = 0;
-        }
-
-        return Math.Clamp(_active, 0, Math.Max(0, ed.FilteredProcesses.Count - 1));
-    }
-
-    private void HoverItem(int index)
-    {
-        if (_active != index)
-        {
-            _active = index;
-            Invalidate();
-        }
-    }
+    private static List<PickerRow> ProcessRows(IReadOnlyList<ProcessSuggestion> processes) =>
+        [.. processes.Select(p => new PickerRow(PickerRowKind.App, p.ExecutableName, p.WindowTitle, p.Path))];
 
     private void OnExecKey(RuleEditorViewModel ed, KeyEvent e)
     {
-        var count = ed.FilteredProcesses.Count;
-        if (e.Key is "ArrowDown" or "ArrowUp")
+        if (ed.IsProcessPickerOpen)
         {
-            e.PreventDefault();
-            if (!ed.IsProcessPickerOpen)
-            {
-                ed.OpenProcessPicker();
-                return;
-            }
-
-            _active = Math.Clamp(ActiveIndex(ed) + (e.Key == "ArrowDown" ? 1 : -1), 0, Math.Max(0, count - 1));
-            Invalidate();
+            _pickerKeys.Handler?.Invoke(e);
         }
-        else if (e.Key == "Enter" && ed.IsProcessPickerOpen && count > 0)
+        else if (e.Key is "ArrowDown" or "ArrowUp")
         {
             e.PreventDefault();
-            ed.SelectProcess(ed.FilteredProcesses[ActiveIndex(ed)]);
+            ed.OpenProcessPicker();
         }
     }
 

@@ -65,26 +65,8 @@
                              InnerRightContent="@ClearButton(ed.ExecutableName, () => ed.ExecutableName = string.Empty)" />
                     @if (ed.IsProcessPickerOpen)
                     {
-                        <div class="picker" @onpointerdown="e => e.PreventDefault()">
-                            <ScrollViewer Class="picker-scroll" ScrollController="@_pickerWheel.Controller">
-                                <div @onwheel="_pickerWheel.OnWheel">
-                                    @{ var active = ActiveIndex(ed); }
-                                    @for (var i = 0; i < ed.FilteredProcesses.Count; i++)
-                                    {
-                                        var p = ed.FilteredProcesses[i];
-                                        var index = i;
-                                        <div class="@(index == active ? "picker-item picker-active" : "picker-item")" @key="p"
-                                             @onclick="() => ed.SelectProcess(p)" @onpointerenter="() => HoverItem(index)">
-                                            <Svg Document="@Icons.AppGeneric" Class="picker-icon" />
-                                            <div class="picker-lines">
-                                                <div class="picker-exe">@Marked(p.ExecutableName, ed.ExecutableName)</div>
-                                                <div class="picker-title">@Marked(p.WindowTitle, ed.ExecutableName)</div>
-                                            </div>
-                                        </div>
-                                    }
-                                </div>
-                            </ScrollViewer>
-                        </div>
+                        var processes = ed.FilteredProcesses;
+                        <PickerList Rows="@ProcessRows(processes)" Query="@ed.ExecutableName" Picked="i => ed.SelectProcess(processes[i])" Keys="@_pickerKeys" />
                     }
                 </div>
 

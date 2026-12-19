@@ -252,9 +252,15 @@
   <data name="LowerOtherAppsHint" xml:space="preserve"><value>前面にある間、{0} を {1}% に</value></data>
   <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>先に設定でアプリを追加してください。</value></data>
   <data name="AppsToLower" xml:space="preserve"><value>音量を下げるアプリ</value></data>
-  <data name="AppsToLowerHint" xml:space="preserve"><value>音を再生しているアプリから選びます。</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>ゲームが前面にある間、音量が下がります。</value></data>
   <data name="AddApp" xml:space="preserve"><value>アプリを追加</value></data>
-  <data name="AddAppNone" xml:space="preserve"><value>音を再生している他のアプリはありません。</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>アプリが見つかりません。</value></data>
+  <data name="AppPickerPlaceholder" xml:space="preserve"><value>アプリを検索、または名前を入力 (例: Spotify.exe)</value></data>
+  <data name="AppsWithSound" xml:space="preserve"><value>音声あり</value></data>
+  <data name="OtherApps" xml:space="preserve"><value>その他のアプリ</value></data>
+  <data name="ChooseExecutable" xml:space="preserve"><value>実行ファイルを選択…</value></data>
+  <data name="AddNamedApp" xml:space="preserve"><value>「{0}」を追加</value></data>
+  <data name="AppAlreadyAdded" xml:space="preserve"><value>{0} は追加済みです。</value></data>
   <data name="RemoveApp" xml:space="preserve"><value>{0} を削除</value></data>
   <data name="LowerTo" xml:space="preserve"><value>下げる音量</value></data>
   <data name="ResolutionLabel" xml:space="preserve"><value>解像度</value></data>

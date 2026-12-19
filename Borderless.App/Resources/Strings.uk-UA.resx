@@ -252,9 +252,15 @@
   <data name="LowerOtherAppsHint" xml:space="preserve"><value>{0} до {1}% на передньому плані</value></data>
   <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>Спочатку додайте програми в налаштуваннях.</value></data>
   <data name="AppsToLower" xml:space="preserve"><value>Програми для стишення</value></data>
-  <data name="AppsToLowerHint" xml:space="preserve"><value>Виберіть із програм, що відтворюють звук.</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>Вони стихають, поки гра на передньому плані.</value></data>
   <data name="AddApp" xml:space="preserve"><value>Додати програму</value></data>
-  <data name="AddAppNone" xml:space="preserve"><value>Інші програми не відтворюють звук.</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>Програм не знайдено.</value></data>
+  <data name="AppPickerPlaceholder" xml:space="preserve"><value>Шукайте або введіть назву, напр. Spotify.exe</value></data>
+  <data name="AppsWithSound" xml:space="preserve"><value>Зі звуком</value></data>
+  <data name="OtherApps" xml:space="preserve"><value>Інші програми</value></data>
+  <data name="ChooseExecutable" xml:space="preserve"><value>Вибрати виконуваний файл…</value></data>
+  <data name="AddNamedApp" xml:space="preserve"><value>Додати «{0}»</value></data>
+  <data name="AppAlreadyAdded" xml:space="preserve"><value>{0} уже додано.</value></data>
   <data name="RemoveApp" xml:space="preserve"><value>Вилучити {0}</value></data>
   <data name="LowerTo" xml:space="preserve"><value>Стишити до</value></data>
   <data name="ResolutionLabel" xml:space="preserve"><value>Роздільна здатність</value></data>

@@ -252,9 +252,15 @@
   <data name="LowerOtherAppsHint" xml:space="preserve"><value>{0} à {1}% au premier plan</value></data>
   <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>Ajoutez d'abord des applications dans les paramètres.</value></data>
   <data name="AppsToLower" xml:space="preserve"><value>Applications à baisser</value></data>
-  <data name="AppsToLowerHint" xml:space="preserve"><value>Choisissez parmi les applications qui émettent du son.</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>Leur volume baisse quand un jeu est au premier plan.</value></data>
   <data name="AddApp" xml:space="preserve"><value>Ajouter une application</value></data>
-  <data name="AddAppNone" xml:space="preserve"><value>Aucune autre application n'émet de son.</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>Aucune application trouvée.</value></data>
+  <data name="AppPickerPlaceholder" xml:space="preserve"><value>Rechercher ou saisir un nom, ex. Spotify.exe</value></data>
+  <data name="AppsWithSound" xml:space="preserve"><value>Avec du son</value></data>
+  <data name="OtherApps" xml:space="preserve"><value>Autres applications</value></data>
+  <data name="ChooseExecutable" xml:space="preserve"><value>Choisir un exécutable…</value></data>
+  <data name="AddNamedApp" xml:space="preserve"><value>Ajouter « {0} »</value></data>
+  <data name="AppAlreadyAdded" xml:space="preserve"><value>{0} est déjà ajouté.</value></data>
   <data name="RemoveApp" xml:space="preserve"><value>Retirer {0}</value></data>
   <data name="LowerTo" xml:space="preserve"><value>Baisser à</value></data>
   <data name="ResolutionLabel" xml:space="preserve"><value>Résolution</value></data>

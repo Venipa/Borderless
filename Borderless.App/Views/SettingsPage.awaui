@@ -54,27 +54,7 @@
                                       IsEnabled="@S.FadeVolume" />
                         </div>
                     </div>
-                    <div class="split-row row-gap">
-                        <div class="split-text">
-                            <text class="split-title">@Loc.Get("AppsToLower")</text>
-                            <text class="muted">@Loc.Get("AppsToLowerHint")</text>
-                        </div>
-                        <DropDownButton IsOpenChanged="OnAddAppOpen" Placement="Placement.BottomEnd" MenuAriaLabel="@Loc.Get("AddApp")" Items="@AppItems()">@Loc.Get("AddApp")</DropDownButton>
-                    </div>
-                    @if (S.LowerApps.Count > 0)
-                    {
-                        <div class="chips">
-                            @foreach (var app in S.LowerApps)
-                            {
-                                <div class="chip" @key="app">
-                                    <text class="chip-text">@app</text>
-                                    <Button Class="chip-remove" AriaLabel="@Loc.Format("RemoveApp", app)" @onclick="() => S.LowerApps = [.. S.LowerApps.Where(a => a != app)]">
-                                        <Svg Document="@Icons.X" Class="chip-x" />
-                                    </Button>
-                                </div>
-                            }
-                        </div>
-                    }
+                    <AppsToLower />
                     <VolumeRow Label="@Loc.Get("LowerTo")" Value="@S.LowerAppsLevel" IsEnabled="@(S.LowerApps.Count > 0)" ValueChanged="v => S.LowerAppsLevel = v" />
                 </div>
             }

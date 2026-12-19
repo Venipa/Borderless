@@ -74,38 +74,6 @@ public partial class SettingsPage
         }
     }
 
-    // Null until the list was read for the menu that is open.
-    private IReadOnlyList<string>? _audioApps;
-
-    private void OnAddAppOpen(bool open)
-    {
-        _audioApps = null;
-        if (open)
-        {
-            _ = LoadAudioAppsAsync();
-        }
-    }
-
-    private async Task LoadAudioAppsAsync()
-    {
-        var apps = await Vm.ReadAppsToLowerAsync().ConfigureAwait(false);
-        UiDispatch.Post(() =>
-        {
-            _audioApps = apps;
-            Invalidate();
-        });
-    }
-
-    private NodeList AppItems()
-    {
-        if (_audioApps is not { Count: > 0 } apps)
-        {
-            return [new MenuFlyoutItem { IsEnabled = false, Children = [new Text(_audioApps is null ? "…" : Loc.Get("AddAppNone"))] }];
-        }
-
-        return [.. apps.Select(app => new MenuFlyoutItem { OnClick = _ => S.LowerApps = [.. S.LowerApps, app], Children = [new Text(app)] })];
-    }
-
     private static FilePickerOptions JsonPicker(string title) => new()
     {
         Title = title,

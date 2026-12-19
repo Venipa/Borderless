@@ -252,9 +252,15 @@
   <data name="LowerOtherAppsHint" xml:space="preserve"><value>{0} auf {1}% im Vordergrund</value></data>
   <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>Füge zuerst Apps in den Einstellungen hinzu.</value></data>
   <data name="AppsToLower" xml:space="preserve"><value>Leiser zu stellende Apps</value></data>
-  <data name="AppsToLowerHint" xml:space="preserve"><value>Wähle aus Apps, die gerade Ton abspielen.</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>Sie werden leiser, während ein Spiel im Vordergrund ist.</value></data>
   <data name="AddApp" xml:space="preserve"><value>App hinzufügen</value></data>
-  <data name="AddAppNone" xml:space="preserve"><value>Keine anderen Apps spielen Ton ab.</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>Keine Apps gefunden.</value></data>
+  <data name="AppPickerPlaceholder" xml:space="preserve"><value>Apps suchen oder Namen eingeben, z. B. Spotify.exe</value></data>
+  <data name="AppsWithSound" xml:space="preserve"><value>Mit Ton</value></data>
+  <data name="OtherApps" xml:space="preserve"><value>Andere Apps</value></data>
+  <data name="ChooseExecutable" xml:space="preserve"><value>Programmdatei auswählen…</value></data>
+  <data name="AddNamedApp" xml:space="preserve"><value>„{0}“ hinzufügen</value></data>
+  <data name="AppAlreadyAdded" xml:space="preserve"><value>{0} ist bereits hinzugefügt.</value></data>
   <data name="RemoveApp" xml:space="preserve"><value>{0} entfernen</value></data>
   <data name="LowerTo" xml:space="preserve"><value>Absenken auf</value></data>
   <data name="ResolutionLabel" xml:space="preserve"><value>Auflösung</value></data>

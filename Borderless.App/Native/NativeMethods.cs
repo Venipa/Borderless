@@ -234,7 +234,10 @@ internal static class NativeMethods
     public const uint SpiSetCursors = 0x0057;
 
     /// <summary>File name of a process image (e.g. game.exe), or null when it can't be read (exited, access denied).</summary>
-    public static string? TryGetProcessFileName(int processId)
+    public static string? TryGetProcessFileName(int processId) =>
+        System.IO.Path.GetFileName(TryGetProcessPath(processId)) is { } name && !string.IsNullOrWhiteSpace(name) ? name : null;
+
+    public static string? TryGetProcessPath(int processId)
     {
         var handle = OpenProcess(ProcessQueryLimitedInformation, false, processId);
         if (handle == IntPtr.Zero)
@@ -246,13 +249,7 @@ internal static class NativeMethods
         {
             var buffer = new StringBuilder(1024);
             var size = buffer.Capacity;
-            if (!QueryFullProcessImageName(handle, 0, buffer, ref size) || size <= 0)
-            {
-                return null;
-            }
-
-            var fileName = System.IO.Path.GetFileName(buffer.ToString());
-            return string.IsNullOrWhiteSpace(fileName) ? null : fileName;
+            return QueryFullProcessImageName(handle, 0, buffer, ref size) && size > 0 ? buffer.ToString() : null;
         }
         finally
         {

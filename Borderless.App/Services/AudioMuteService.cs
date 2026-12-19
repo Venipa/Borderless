@@ -111,8 +111,8 @@ public sealed unsafe class AudioMuteService : IDisposable
     /// <summary>Startup: puts back apps a previous run left lowered, now or when they open a session again.</summary>
     public void RestoreApps() => Post(() => ApplyApps(_apps));
 
-    /// <summary>Executable names of the apps that have an audio session now.</summary>
-    public Task<IReadOnlyList<string>> ReadAppsAsync()
+    /// <summary>Paths of the apps that have an audio session now.</summary>
+    public Task<IReadOnlyList<string>> ReadAppPathsAsync()
     {
         var result = new TaskCompletionSource<IReadOnlyList<string>>(TaskCreationOptions.RunContinuationsAsynchronously);
         Post(() =>
@@ -122,7 +122,7 @@ public sealed unsafe class AudioMuteService : IDisposable
             {
                 EnumerateSessions(control =>
                 {
-                    if (ProcessIdOf(control) is { } pid && NativeMethods.TryGetProcessFileName(pid) is { } app)
+                    if (ProcessIdOf(control) is { } pid && NativeMethods.TryGetProcessPath(pid) is { } app)
                     {
                         apps.Add(app);
                     }

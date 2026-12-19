@@ -1,0 +1,31 @@
+<div class="atl">
+    <text class="atl-title">@Loc.Get("AppsToLower")</text>
+    <text class="muted">@Loc.Get("AppsToLowerHint")</text>
+    <div class="atl-host" @ref="_host" @onkeydown="OnKey" @onfocusin="() => Open()" @onfocusout="OnFocusOut" @onpointerdown="_ => Open()">
+        <TextBox Text="@_query"
+                 TextChanged="OnQueryChanged"
+                 AriaLabel="@Loc.Get("AddApp")"
+                 Watermark="@Loc.Get("AppPickerPlaceholder")"
+                 InnerLeftContent="@SearchIcon" />
+        @if (_open)
+        {
+            var rows = Rows();
+            <PickerList Rows="@rows" Query="@_query" EmptyText="@EmptyText()" Picked="i => Add(rows[i])"
+                        Footer="@Loc.Get("ChooseExecutable")" FooterPicked="() => _ = ChooseAsync()" Keys="@_keys" />
+        }
+    </div>
+    @if (S.LowerApps.Count > 0)
+    {
+        <div class="chips">
+            @foreach (var app in S.LowerApps)
+            {
+                <div class="chip" @key="app">
+                    <text class="chip-text">@app</text>
+                    <Button Class="chip-remove" AriaLabel="@Loc.Format("RemoveApp", app)" @onclick="() => S.LowerApps = [.. S.LowerApps.Where(a => a != app)]">
+                        <Svg Document="@Icons.X" Class="chip-x" />
+                    </Button>
+                </div>
+            }
+        </div>
+    }
+</div>

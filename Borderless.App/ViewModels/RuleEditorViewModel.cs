@@ -107,9 +107,6 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     private string? _validationMessage;
 
     [ObservableProperty]
-    private bool _isLoadingProcesses;
-
-    [ObservableProperty]
     private bool _isDimensionDialogOpen;
 
     [ObservableProperty]
@@ -124,9 +121,11 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     [ObservableProperty]
     private double _draftHeight;
 
-    public ObservableCollection<ProcessSuggestion> AllProcesses { get; } = [];
+    // Replaced as a whole: one refresh per change instead of one per row.
+    public IReadOnlyList<ProcessSuggestion> AllProcesses { get; private set; } = [];
 
-    public ObservableCollection<ProcessSuggestion> FilteredProcesses { get; } = [];
+    [ObservableProperty]
+    private IReadOnlyList<ProcessSuggestion> _filteredProcesses = [];
 
     public IReadOnlyList<MatchConditionOption> MatchConditionOptions { get; } = MatchConditionOption.CreateAll();
 
@@ -384,21 +383,12 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     public void RefreshFilteredProcesses()
     {
         var filter = ExecutableName?.Trim() ?? string.Empty;
-        IEnumerable<ProcessSuggestion> query = AllProcesses;
-        if (!string.IsNullOrEmpty(filter))
-        {
-            query = AllProcesses.Where(p =>
+        FilteredProcesses = filter.Length == 0
+            ? AllProcesses
+            : AllProcesses.Where(p =>
                 p.ExecutableName.Contains(filter, StringComparison.OrdinalIgnoreCase)
                 || p.WindowTitle.Contains(filter, StringComparison.OrdinalIgnoreCase)
-                || p.DisplayText.Contains(filter, StringComparison.OrdinalIgnoreCase));
-        }
-
-        var matches = query.Take(80).ToList();
-        FilteredProcesses.Clear();
-        foreach (var match in matches)
-        {
-            FilteredProcesses.Add(match);
-        }
+                || p.DisplayText.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
 
         if (IsProcessPickerOpen && FilteredProcesses.Count == 0)
         {
@@ -582,9 +572,6 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     {
         var version = Interlocked.Increment(ref _refreshVersion);
 
-        await UiDispatch.InvokeAsync(() => IsLoadingProcesses = true)
-            .ConfigureAwait(false);
-
         IReadOnlyList<ProcessSuggestion> processes;
         try
         {
@@ -612,19 +599,12 @@ public sealed partial class RuleEditorViewModel : ObservableObject
                 return;
             }
 
-            AllProcesses.Clear();
-            foreach (var process in processes)
-            {
-                AllProcesses.Add(process);
-            }
-
+            AllProcesses = processes;
             RefreshFilteredProcesses();
             if (IsProcessPickerOpen)
             {
                 IsProcessPickerOpen = FilteredProcesses.Count > 0;
             }
-
-            IsLoadingProcesses = false;
         }).ConfigureAwait(false);
     }
 }

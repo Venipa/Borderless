@@ -1,0 +1,23 @@
+@{ Sync(); }
+<div class="picker" @ref="_box" @onpointerdown="KeepFocus">
+    @if (Rows.Count > 0)
+    {
+        <div class="@(Footer is null ? "picker-view" : "picker-view picker-footed")" @onwheel="_wheel.OnWheel">
+            @* tabindex -1: Tab goes on to the next field; the arrow keys reach the list from the search field. *@
+            <ItemsRepeater Class="picker-scroll" ItemsSource="@Enumerable.Range(0, Rows.Count).ToList()" ItemTemplate="i => Row((int)i!)"
+                           ItemHeight="@((double?)null)" EstimatedItemHeight="@RowHeight" ScrollController="@_wheel.Controller" tabindex="-1" />
+        </div>
+    }
+    else if (EmptyText.Length > 0)
+    {
+        <text class="picker-none">@EmptyText</text>
+    }
+    @if (Footer is not null)
+    {
+        <div class="@(_active == Rows.Count ? "picker-foot picker-active" : "picker-foot")" role="button"
+             @onclick="() => FooterPicked?.Invoke()" @onpointerenter="() => Activate(Rows.Count)">
+            <Svg Document="@Icons.Folder" Class="picker-icon" />
+            <text class="picker-exe">@Footer</text>
+        </div>
+    }
+</div>

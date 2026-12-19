@@ -252,9 +252,15 @@
   <data name="LowerOtherAppsHint" xml:space="preserve"><value>{0} do {1}% na pierwszym planie</value></data>
   <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>Najpierw dodaj aplikacje w ustawieniach.</value></data>
   <data name="AppsToLower" xml:space="preserve"><value>Aplikacje do ściszenia</value></data>
-  <data name="AppsToLowerHint" xml:space="preserve"><value>Wybierz spośród aplikacji odtwarzających dźwięk.</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>Są ściszane, gdy gra jest na pierwszym planie.</value></data>
   <data name="AddApp" xml:space="preserve"><value>Dodaj aplikację</value></data>
-  <data name="AddAppNone" xml:space="preserve"><value>Żadna inna aplikacja nie odtwarza dźwięku.</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>Nie znaleziono aplikacji.</value></data>
+  <data name="AppPickerPlaceholder" xml:space="preserve"><value>Szukaj lub wpisz nazwę, np. Spotify.exe</value></data>
+  <data name="AppsWithSound" xml:space="preserve"><value>Z dźwiękiem</value></data>
+  <data name="OtherApps" xml:space="preserve"><value>Inne aplikacje</value></data>
+  <data name="ChooseExecutable" xml:space="preserve"><value>Wybierz plik wykonywalny…</value></data>
+  <data name="AddNamedApp" xml:space="preserve"><value>Dodaj „{0}”</value></data>
+  <data name="AppAlreadyAdded" xml:space="preserve"><value>{0} jest już na liście.</value></data>
   <data name="RemoveApp" xml:space="preserve"><value>Usuń {0}</value></data>
   <data name="LowerTo" xml:space="preserve"><value>Ścisz do</value></data>
   <data name="ResolutionLabel" xml:space="preserve"><value>Rozdzielczość</value></data>

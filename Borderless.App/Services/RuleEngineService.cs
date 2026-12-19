@@ -74,7 +74,7 @@ public sealed class RuleEngineService : IDisposable
     /// <summary>Executable names and level (percent) for rules with "Lower other apps". Set on the UI thread.</summary>
     public (IReadOnlyList<string> Names, int Percent) OtherApps { get; set; } = ([], 30);
 
-    public Task<IReadOnlyList<string>> ReadAudioAppsAsync() => _audioMuteService.ReadAppsAsync();
+    public Task<IReadOnlyList<string>> ReadAudioAppPathsAsync() => _audioMuteService.ReadAppPathsAsync();
 
     public void UpdateRules(IEnumerable<ProcessRule> rules)
     {

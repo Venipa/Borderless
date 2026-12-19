@@ -252,9 +252,15 @@
   <data name="LowerOtherAppsHint" xml:space="preserve"><value>앞에 있는 동안 {0} 앱을 {1}%로</value></data>
   <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>먼저 설정에서 앱을 추가하세요.</value></data>
   <data name="AppsToLower" xml:space="preserve"><value>소리를 줄일 앱</value></data>
-  <data name="AppsToLowerHint" xml:space="preserve"><value>소리를 재생 중인 앱에서 선택하세요.</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>게임이 앞에 있는 동안 소리가 줄어듭니다.</value></data>
   <data name="AddApp" xml:space="preserve"><value>앱 추가</value></data>
-  <data name="AddAppNone" xml:space="preserve"><value>소리를 재생 중인 다른 앱이 없습니다.</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>앱을 찾을 수 없습니다.</value></data>
+  <data name="AppPickerPlaceholder" xml:space="preserve"><value>앱 검색 또는 이름 입력 (예: Spotify.exe)</value></data>
+  <data name="AppsWithSound" xml:space="preserve"><value>소리 있음</value></data>
+  <data name="OtherApps" xml:space="preserve"><value>기타 앱</value></data>
+  <data name="ChooseExecutable" xml:space="preserve"><value>실행 파일 선택…</value></data>
+  <data name="AddNamedApp" xml:space="preserve"><value>"{0}" 추가</value></data>
+  <data name="AppAlreadyAdded" xml:space="preserve"><value>{0}은(는) 이미 추가되었습니다.</value></data>
   <data name="RemoveApp" xml:space="preserve"><value>{0} 제거</value></data>
   <data name="LowerTo" xml:space="preserve"><value>줄일 수준</value></data>
   <data name="ResolutionLabel" xml:space="preserve"><value>해상도</value></data>

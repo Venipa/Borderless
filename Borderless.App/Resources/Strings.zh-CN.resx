@@ -252,9 +252,15 @@
   <data name="LowerOtherAppsHint" xml:space="preserve"><value>在前台时将 {0} 降至 {1}%</value></data>
   <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>请先在设置中添加应用。</value></data>
   <data name="AppsToLower" xml:space="preserve"><value>要降低音量的应用</value></data>
-  <data name="AppsToLowerHint" xml:space="preserve"><value>从正在播放声音的应用中选择。</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>游戏在前台时,它们的音量会降低。</value></data>
   <data name="AddApp" xml:space="preserve"><value>添加应用</value></data>
-  <data name="AddAppNone" xml:space="preserve"><value>没有其他应用正在播放声音。</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>未找到应用。</value></data>
+  <data name="AppPickerPlaceholder" xml:space="preserve"><value>搜索应用或输入名称,例如 Spotify.exe</value></data>
+  <data name="AppsWithSound" xml:space="preserve"><value>有声音</value></data>
+  <data name="OtherApps" xml:space="preserve"><value>其他应用</value></data>
+  <data name="ChooseExecutable" xml:space="preserve"><value>选择可执行文件…</value></data>
+  <data name="AddNamedApp" xml:space="preserve"><value>添加“{0}”</value></data>
+  <data name="AppAlreadyAdded" xml:space="preserve"><value>{0} 已添加。</value></data>
   <data name="RemoveApp" xml:space="preserve"><value>移除 {0}</value></data>
   <data name="LowerTo" xml:space="preserve"><value>降至</value></data>
   <data name="ResolutionLabel" xml:space="preserve"><value>分辨率</value></data>
