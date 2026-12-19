@@ -47,7 +47,8 @@ public sealed class WindowStyleService
             _chromeBackups.Remove(hwnd);
         }
 
-        if (rule.IsExpandToScreen || rule.UseCustomDimension)
+        // A minimized window has no size of its own, so it would be moved on every tick.
+        if ((rule.IsExpandToScreen || rule.UseCustomDimension) && !NativeMethods.IsIconic(hwnd))
         {
             ApplyBounds(hwnd, rule);
         }
