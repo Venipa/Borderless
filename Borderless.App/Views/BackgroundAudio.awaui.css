@@ -3,15 +3,18 @@
     flex-direction: column;
 }
 
+/* A label that does not fit next to its control goes above it. */
 .bga-head {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    justify-content: flex-end;
+    gap: 6px 12px;
 }
 
 .bga-title {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
     font-size: 14px;
 }
