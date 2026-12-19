@@ -105,13 +105,12 @@
   <data name="SettingsTitle" xml:space="preserve"><value>設定</value></data>
   <data name="SettingsSubtitle" xml:space="preserve"><value>アプリ動作とアップデート。</value></data>
   <data name="SettingsGeneralGroup" xml:space="preserve"><value>一般</value></data>
-  <data name="SettingsLanguageGroup" xml:space="preserve"><value>言語</value></data>
   <data name="SettingsLanguageLabel" xml:space="preserve"><value>表示言語</value></data>
   <data name="SettingsLanguageSystem" xml:space="preserve"><value>システム</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>起動時に開始</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>トレイに閉じる</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>トレイで起動</value></data>
-  <data name="SettingsUpdaterGroup" xml:space="preserve"><value>更新</value></data>
+  <data name="SettingsUpdatesGroup" xml:space="preserve"><value>更新</value></data>
   <data name="SettingsEnableUpdater" xml:space="preserve"><value>アップデータを有効</value></data>
   <data name="SettingsShowUpdateDialog" xml:space="preserve"><value>新しいバージョンが見つかったら更新ダイアログを表示</value></data>
   <data name="SettingsShowUpdateDialogHint" xml:space="preserve"><value>オフの場合、サイドバーの通知のみ表示されます。</value></data>
@@ -128,7 +127,6 @@
   <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>Store 版では利用できません。Microsoft Store が常にインストールを確認します。</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>更新を確認</value></data>
   <data name="SettingsCheckUpdatesButton" xml:space="preserve"><value>今すぐ確認</value></data>
-  <data name="SettingsAboutGroup" xml:space="preserve"><value>情報</value></data>
   <data name="AboutVersionFormat" xml:space="preserve"><value>バージョン {0}</value></data>
   <data name="AboutAuthorFormat" xml:space="preserve"><value>作者: {0}</value></data>
   <data name="UpdateStatusIdle" xml:space="preserve"><value>未確認です。</value></data>

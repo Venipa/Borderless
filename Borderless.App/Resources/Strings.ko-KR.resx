@@ -105,13 +105,12 @@
   <data name="SettingsTitle" xml:space="preserve"><value>설정</value></data>
   <data name="SettingsSubtitle" xml:space="preserve"><value>앱 동작과 업데이트.</value></data>
   <data name="SettingsGeneralGroup" xml:space="preserve"><value>일반</value></data>
-  <data name="SettingsLanguageGroup" xml:space="preserve"><value>언어</value></data>
   <data name="SettingsLanguageLabel" xml:space="preserve"><value>표시 언어</value></data>
   <data name="SettingsLanguageSystem" xml:space="preserve"><value>시스템</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>시작 시 실행</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>트레이로 닫기</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>트레이에서 시작</value></data>
-  <data name="SettingsUpdaterGroup" xml:space="preserve"><value>업데이터</value></data>
+  <data name="SettingsUpdatesGroup" xml:space="preserve"><value>업데이트</value></data>
   <data name="SettingsEnableUpdater" xml:space="preserve"><value>업데이터 사용</value></data>
   <data name="SettingsShowUpdateDialog" xml:space="preserve"><value>새 버전 발견 시 업데이트 대화상자 표시</value></data>
   <data name="SettingsShowUpdateDialogHint" xml:space="preserve"><value>끄면 사이드바 알림만 표시됩니다.</value></data>
@@ -128,7 +127,6 @@
   <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>Store 빌드에서는 사용할 수 없습니다. Microsoft Store가 항상 설치를 확인합니다.</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>업데이트 확인</value></data>
   <data name="SettingsCheckUpdatesButton" xml:space="preserve"><value>지금 확인</value></data>
-  <data name="SettingsAboutGroup" xml:space="preserve"><value>정보</value></data>
   <data name="AboutVersionFormat" xml:space="preserve"><value>버전 {0}</value></data>
   <data name="AboutAuthorFormat" xml:space="preserve"><value>제작자: {0}</value></data>
   <data name="UpdateStatusIdle" xml:space="preserve"><value>아직 확인 안 함.</value></data>

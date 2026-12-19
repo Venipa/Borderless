@@ -105,13 +105,12 @@
   <data name="SettingsTitle" xml:space="preserve"><value>Ajustes</value></data>
   <data name="SettingsSubtitle" xml:space="preserve"><value>Comportamiento de la app y actualizaciones.</value></data>
   <data name="SettingsGeneralGroup" xml:space="preserve"><value>General</value></data>
-  <data name="SettingsLanguageGroup" xml:space="preserve"><value>Idioma</value></data>
   <data name="SettingsLanguageLabel" xml:space="preserve"><value>Idioma de la interfaz</value></data>
   <data name="SettingsLanguageSystem" xml:space="preserve"><value>Sistema</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>Iniciar con Windows</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>Cerrar a la bandeja</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>Iniciar en la bandeja</value></data>
-  <data name="SettingsUpdaterGroup" xml:space="preserve"><value>Actualizador</value></data>
+  <data name="SettingsUpdatesGroup" xml:space="preserve"><value>Actualizaciones</value></data>
   <data name="SettingsEnableUpdater" xml:space="preserve"><value>Activar actualizador</value></data>
   <data name="SettingsShowUpdateDialog" xml:space="preserve"><value>Mostrar diálogo de update al encontrar versión nueva</value></data>
   <data name="SettingsShowUpdateDialogHint" xml:space="preserve"><value>Si está desactivado, solo se muestra el aviso de la barra lateral.</value></data>
@@ -128,7 +127,6 @@
   <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>No disponible en versiones de Store. Microsoft Store siempre confirma las instalaciones.</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>Buscar actualizaciones</value></data>
   <data name="SettingsCheckUpdatesButton" xml:space="preserve"><value>Comprobar</value></data>
-  <data name="SettingsAboutGroup" xml:space="preserve"><value>Acerca de</value></data>
   <data name="AboutVersionFormat" xml:space="preserve"><value>Versión {0}</value></data>
   <data name="AboutAuthorFormat" xml:space="preserve"><value>Autor: {0}</value></data>
   <data name="UpdateStatusIdle" xml:space="preserve"><value>Aún sin comprobación.</value></data>

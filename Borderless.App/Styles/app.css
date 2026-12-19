@@ -788,6 +788,49 @@
     color: var(--aw-text-muted);
 }
 
+/* Settings tabs: plain text with the accent line of .pill-toggle. The negative margin lines the first label up with the title. */
+.settings-tabs {
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-left: -9px;
+}
+
+.settings-tabs > .aw-button[part="tab"] {
+    position: relative;
+    height: 36px;
+    min-width: 0;
+    flex-shrink: 0;
+    padding: 0 9px 4px 9px;
+    border-width: 0;
+    background-color: transparent;
+    color: var(--aw-text-muted);
+    white-space: nowrap;
+    transition: background-color 83ms ease-out;
+}
+
+.settings-tabs > .aw-button[part="tab"]:hover {
+    background-color: var(--aw-subtle-hover);
+}
+
+.settings-tabs > .aw-button[part="tab"]:active {
+    background-color: var(--aw-subtle-pressed);
+}
+
+.settings-tabs > .aw-button[part="tab"][aria-selected="true"] {
+    color: var(--aw-text);
+}
+
+.settings-tabs > .aw-button[part="tab"][aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--aw-accent);
+}
+
 /* A switch row below another control in the same card. */
 .row-gap {
     margin-top: 12px;

@@ -105,13 +105,12 @@
   <data name="SettingsTitle" xml:space="preserve"><value>設定</value></data>
   <data name="SettingsSubtitle" xml:space="preserve"><value>應用程式行為與更新偏好。</value></data>
   <data name="SettingsGeneralGroup" xml:space="preserve"><value>一般</value></data>
-  <data name="SettingsLanguageGroup" xml:space="preserve"><value>語言</value></data>
   <data name="SettingsLanguageLabel" xml:space="preserve"><value>顯示語言</value></data>
   <data name="SettingsLanguageSystem" xml:space="preserve"><value>系統</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>開機啟動</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>關閉到系統匣</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>啟動到系統匣</value></data>
-  <data name="SettingsUpdaterGroup" xml:space="preserve"><value>更新</value></data>
+  <data name="SettingsUpdatesGroup" xml:space="preserve"><value>更新</value></data>
   <data name="SettingsEnableUpdater" xml:space="preserve"><value>啟用更新程式</value></data>
   <data name="SettingsShowUpdateDialog" xml:space="preserve"><value>發現新版本時顯示更新對話框</value></data>
   <data name="SettingsShowUpdateDialogHint" xml:space="preserve"><value>關閉後僅顯示側欄提醒。</value></data>
@@ -128,7 +127,6 @@
   <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>Store 版本無法使用。Microsoft Store 一律會確認安裝。</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>檢查更新</value></data>
   <data name="SettingsCheckUpdatesButton" xml:space="preserve"><value>立即檢查</value></data>
-  <data name="SettingsAboutGroup" xml:space="preserve"><value>關於</value></data>
   <data name="AboutVersionFormat" xml:space="preserve"><value>版本 {0}</value></data>
   <data name="AboutAuthorFormat" xml:space="preserve"><value>作者: {0}</value></data>
   <data name="UpdateStatusIdle" xml:space="preserve"><value>尚未檢查。</value></data>

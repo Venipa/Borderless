@@ -105,13 +105,12 @@
   <data name="SettingsTitle" xml:space="preserve"><value>Impostazioni</value></data>
   <data name="SettingsSubtitle" xml:space="preserve"><value>Comportamento app e aggiornamenti.</value></data>
   <data name="SettingsGeneralGroup" xml:space="preserve"><value>Generale</value></data>
-  <data name="SettingsLanguageGroup" xml:space="preserve"><value>Lingua</value></data>
   <data name="SettingsLanguageLabel" xml:space="preserve"><value>Lingua interfaccia</value></data>
   <data name="SettingsLanguageSystem" xml:space="preserve"><value>Sistema</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>Avvia con Windows</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>Chiudi nel tray</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>Avvia nel tray</value></data>
-  <data name="SettingsUpdaterGroup" xml:space="preserve"><value>Aggiornamenti</value></data>
+  <data name="SettingsUpdatesGroup" xml:space="preserve"><value>Aggiornamenti</value></data>
   <data name="SettingsEnableUpdater" xml:space="preserve"><value>Abilita updater</value></data>
   <data name="SettingsShowUpdateDialog" xml:space="preserve"><value>Mostra dialogo update se trovata nuova versione</value></data>
   <data name="SettingsShowUpdateDialogHint" xml:space="preserve"><value>Se disattivo, viene mostrato solo il promemoria nella barra laterale.</value></data>
@@ -128,7 +127,6 @@
   <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>Non disponibile per le build Store. Microsoft Store conferma sempre le installazioni.</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>Cerca aggiornamenti</value></data>
   <data name="SettingsCheckUpdatesButton" xml:space="preserve"><value>Controlla</value></data>
-  <data name="SettingsAboutGroup" xml:space="preserve"><value>Info</value></data>
   <data name="AboutVersionFormat" xml:space="preserve"><value>Versione {0}</value></data>
   <data name="AboutAuthorFormat" xml:space="preserve"><value>Autore: {0}</value></data>
   <data name="UpdateStatusIdle" xml:space="preserve"><value>Nessun controllo ancora.</value></data>

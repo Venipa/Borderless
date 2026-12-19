@@ -24,6 +24,20 @@ public partial class SettingsPage
 
     protected override void OnUnmount() => _refresh?.Dispose();
 
+    // By SettingsTab.
+    private static readonly string[] TabTexts = ["SettingsGeneralGroup", "HotkeysGroup", "SettingsAudioGroup", "NavRules", "SettingsUpdatesGroup"];
+
+    private static string TabId(int index) => "settings-tab-" + index;
+
+    private static List<TabStripItem> Tabs() =>
+        [.. TabTexts.Select((text, i) => new TabStripItem(Loc.Get(text)) { Id = TabId(i), ControlsId = "settings-panel" })];
+
+    private void SelectTab(int index)
+    {
+        S.SettingsTab = (SettingsTab)index;
+        _wheel.Controller.JumpTo(0, 0);
+    }
+
     private static int LanguageIndex
     {
         get

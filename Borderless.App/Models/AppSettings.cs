@@ -91,6 +91,22 @@ public sealed class AppSettings
     public string HotkeyCursorLock { get; set; } = "Ctrl+Alt+L";
 
     public string HotkeyGameVolume { get; set; } = "Ctrl+Alt+V";
+
+    /// <summary>Name of the settings tab that was open last.</summary>
+    public string SettingsTab { get; set; } = nameof(Models.SettingsTab.General);
+
+    /// <summary>Only an exact name counts; anything else is General.</summary>
+    public static SettingsTab ParseTab(string? name) =>
+        Enum.GetValues<SettingsTab>().FirstOrDefault(tab => tab.ToString() == name);
+}
+
+public enum SettingsTab
+{
+    General,
+    Hotkeys,
+    Audio,
+    Rules,
+    Updates
 }
 
 public enum FadeSpeed

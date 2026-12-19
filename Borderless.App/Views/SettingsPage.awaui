@@ -1,123 +1,127 @@
 <div class="page page-flush">
+    <div class="settings-head">
+        <text class="page-title">@Loc.Get("SettingsTitle")</text>
+        <text class="page-caption">@Loc.Get("SettingsSubtitle")</text>
+        <div class="divider page-divider"></div>
+        <TabStrip Class="settings-tabs" AriaLabel="@Loc.Get("SettingsTitle")" Items="@Tabs()"
+                  SelectedIndex="@((int)S.SettingsTab)" SelectedIndexChanged="SelectTab" />
+    </div>
     <ScrollViewer Class="page-scroll" ScrollController="@_wheel.Controller">
-        <div class="page-body" @onwheel="_wheel.OnWheel">
-            <text class="page-title">@Loc.Get("SettingsTitle")</text>
-            <text class="page-caption">@Loc.Get("SettingsSubtitle")</text>
-            <div class="divider page-divider"></div>
-
-            <text class="group-title">@Loc.Get("SettingsGeneralGroup")</text>
-            <div class="group-card">
-                <SwitchOptionRow Title="@Loc.Get("SettingsStartOnStartup")"
-                                 IsChecked="@S.StartOnStartup" IsCheckedChanged="v => S.StartOnStartup = v" />
-                <SwitchOptionRow Title="@Loc.Get("SettingsCloseToTray")"
-                                 IsChecked="@S.CloseToTray" IsCheckedChanged="v => S.CloseToTray = v" />
-                <SwitchOptionRow Title="@Loc.Get("SettingsStartInTray")"
-                                 IsChecked="@S.StartInTray" IsCheckedChanged="v => S.StartInTray = v" />
-            </div>
-
-            <text class="group-title">@Loc.Get("HotkeysGroup")</text>
-            <div class="group-card">
-                <SwitchOptionRow Title="@Loc.Get("HotkeysEnabled")" Description="@Loc.Get("HotkeysEnabledHint")"
-                                 IsChecked="@S.HotkeysEnabled" IsCheckedChanged="v => S.HotkeysEnabled = v" />
-                <HotkeyRow Hotkey="HotkeyAction.AddRule" />
-                <HotkeyRow Hotkey="HotkeyAction.Borderless" />
-                <HotkeyRow Hotkey="HotkeyAction.CursorLock" />
-                <HotkeyRow Hotkey="HotkeyAction.GameVolume" />
-            </div>
-
-            <text class="group-title">@Loc.Get("NavRules")</text>
-            <div class="group-card">
-                <div class="split-row">
-                    <div class="split-text">
-                        <text class="split-title">@Loc.Get("RulesBackupLabel")</text>
-                        <text class="muted">@(Vm.HasRules ? Loc.Plural("RuleCount", Vm.Rules.Count) : Loc.Get("EmptyTitle"))</text>
-                    </div>
-                    <Button @onclick="() => _ = ImportAsync()">@Loc.Get("ImportButton")</Button>
-                    <Button IsEnabled="@Vm.HasRules" @onclick="() => _ = ExportAsync()">@Loc.Get("ExportButton")</Button>
-                </div>
-            </div>
-
-            <text class="group-title">@Loc.Get("SettingsAudioGroup")</text>
-            <div class="group-card">
-                <SwitchOptionRow Title="@Loc.Get("SettingsFadeVolume")" Description="@Loc.Get("SettingsFadeVolumeHint")"
-                                 IsChecked="@S.FadeVolume" IsCheckedChanged="v => S.FadeVolume = v" />
-                <div class="split-row">
-                    <text class="@(S.FadeVolume ? "split-label" : "split-label split-label-disabled")">@Loc.Get("SettingsFadeSpeed")</text>
-                    <div class="split-control">
-                        <ComboBox ItemsSource="@FadeSpeeds"
-                                  SelectedIndex="@((int)S.FadeSpeed)"
-                                  SelectedIndexChanged="OnFadeSpeedChanged"
-                                  ItemText="FadeSpeedText"
-                                  IsEnabled="@S.FadeVolume" />
+        <div class="page-body settings-body" @key="S.SettingsTab" id="settings-panel" role="tabpanel" aria-labelledby="@TabId((int)S.SettingsTab)" @onwheel="_wheel.OnWheel">
+            @if (S.SettingsTab == SettingsTab.General)
+            {
+                <div class="group-card">
+                    <SwitchOptionRow Title="@Loc.Get("SettingsStartOnStartup")"
+                                     IsChecked="@S.StartOnStartup" IsCheckedChanged="v => S.StartOnStartup = v" />
+                    <SwitchOptionRow Title="@Loc.Get("SettingsCloseToTray")"
+                                     IsChecked="@S.CloseToTray" IsCheckedChanged="v => S.CloseToTray = v" />
+                    <SwitchOptionRow Title="@Loc.Get("SettingsStartInTray")"
+                                     IsChecked="@S.StartInTray" IsCheckedChanged="v => S.StartInTray = v" />
+                    <div class="split-row">
+                        <text class="split-label">@Loc.Get("SettingsLanguageLabel")</text>
+                        <div class="split-control">
+                            <ComboBox ItemsSource="@S.LanguageOptions"
+                                      SelectedIndex="@LanguageIndex"
+                                      SelectedIndexChanged="OnLanguageChanged"
+                                      ItemText="LanguageText" />
+                        </div>
                     </div>
                 </div>
-                <div class="split-row row-gap">
-                    <div class="split-text">
-                        <text class="split-title">@Loc.Get("AppsToLower")</text>
-                        <text class="muted">@Loc.Get("AppsToLowerHint")</text>
-                    </div>
-                    <DropDownButton IsOpenChanged="OnAddAppOpen" Placement="Placement.BottomEnd" MenuAriaLabel="@Loc.Get("AddApp")" Items="@AppItems()">@Loc.Get("AddApp")</DropDownButton>
+            }
+            else if (S.SettingsTab == SettingsTab.Hotkeys)
+            {
+                <div class="group-card">
+                    <SwitchOptionRow Title="@Loc.Get("HotkeysEnabled")" Description="@Loc.Get("HotkeysEnabledHint")"
+                                     IsChecked="@S.HotkeysEnabled" IsCheckedChanged="v => S.HotkeysEnabled = v" />
+                    <HotkeyRow Hotkey="HotkeyAction.AddRule" />
+                    <HotkeyRow Hotkey="HotkeyAction.Borderless" />
+                    <HotkeyRow Hotkey="HotkeyAction.CursorLock" />
+                    <HotkeyRow Hotkey="HotkeyAction.GameVolume" />
                 </div>
-                @if (S.LowerApps.Count > 0)
-                {
-                    <div class="chips">
-                        @foreach (var app in S.LowerApps)
-                        {
-                            <div class="chip" @key="app">
-                                <text class="chip-text">@app</text>
-                                <Button Class="chip-remove" AriaLabel="@Loc.Format("RemoveApp", app)" @onclick="() => S.LowerApps = [.. S.LowerApps.Where(a => a != app)]">
-                                    <Svg Document="@Icons.X" Class="chip-x" />
-                                </Button>
-                            </div>
-                        }
+            }
+            else if (S.SettingsTab == SettingsTab.Audio)
+            {
+                <div class="group-card">
+                    <SwitchOptionRow Title="@Loc.Get("SettingsFadeVolume")" Description="@Loc.Get("SettingsFadeVolumeHint")"
+                                     IsChecked="@S.FadeVolume" IsCheckedChanged="v => S.FadeVolume = v" />
+                    <div class="split-row">
+                        <text class="@(S.FadeVolume ? "split-label" : "split-label split-label-disabled")">@Loc.Get("SettingsFadeSpeed")</text>
+                        <div class="split-control">
+                            <ComboBox ItemsSource="@FadeSpeeds"
+                                      SelectedIndex="@((int)S.FadeSpeed)"
+                                      SelectedIndexChanged="OnFadeSpeedChanged"
+                                      ItemText="FadeSpeedText"
+                                      IsEnabled="@S.FadeVolume" />
+                        </div>
                     </div>
-                }
-                <VolumeRow Label="@Loc.Get("LowerTo")" Value="@S.LowerAppsLevel" IsEnabled="@(S.LowerApps.Count > 0)" ValueChanged="v => S.LowerAppsLevel = v" />
-            </div>
-
-            <text class="group-title">@Loc.Get("SettingsLanguageGroup")</text>
-            <div class="group-card group-gap">
-                <div class="split-row">
-                    <text class="split-label">@Loc.Get("SettingsLanguageLabel")</text>
-                    <div class="split-control">
-                        <ComboBox ItemsSource="@S.LanguageOptions"
-                                  SelectedIndex="@LanguageIndex"
-                                  SelectedIndexChanged="OnLanguageChanged"
-                                  ItemText="LanguageText" />
+                    <div class="split-row row-gap">
+                        <div class="split-text">
+                            <text class="split-title">@Loc.Get("AppsToLower")</text>
+                            <text class="muted">@Loc.Get("AppsToLowerHint")</text>
+                        </div>
+                        <DropDownButton IsOpenChanged="OnAddAppOpen" Placement="Placement.BottomEnd" MenuAriaLabel="@Loc.Get("AddApp")" Items="@AppItems()">@Loc.Get("AddApp")</DropDownButton>
+                    </div>
+                    @if (S.LowerApps.Count > 0)
+                    {
+                        <div class="chips">
+                            @foreach (var app in S.LowerApps)
+                            {
+                                <div class="chip" @key="app">
+                                    <text class="chip-text">@app</text>
+                                    <Button Class="chip-remove" AriaLabel="@Loc.Format("RemoveApp", app)" @onclick="() => S.LowerApps = [.. S.LowerApps.Where(a => a != app)]">
+                                        <Svg Document="@Icons.X" Class="chip-x" />
+                                    </Button>
+                                </div>
+                            }
+                        </div>
+                    }
+                    <VolumeRow Label="@Loc.Get("LowerTo")" Value="@S.LowerAppsLevel" IsEnabled="@(S.LowerApps.Count > 0)" ValueChanged="v => S.LowerAppsLevel = v" />
+                </div>
+            }
+            else if (S.SettingsTab == SettingsTab.Rules)
+            {
+                <div class="group-card">
+                    <div class="split-row">
+                        <div class="split-text">
+                            <text class="split-title">@Loc.Get("RulesBackupLabel")</text>
+                            <text class="muted">@(Vm.HasRules ? Loc.Plural("RuleCount", Vm.Rules.Count) : Loc.Get("EmptyTitle"))</text>
+                        </div>
+                        <Button @onclick="() => _ = ImportAsync()">@Loc.Get("ImportButton")</Button>
+                        <Button IsEnabled="@Vm.HasRules" @onclick="() => _ = ExportAsync()">@Loc.Get("ExportButton")</Button>
                     </div>
                 </div>
-            </div>
+            }
+            else
+            {
+                <div class="group-card">
+                    <SwitchOptionRow Title="@Loc.Get("SettingsEnableUpdater")" IsEnabled="@S.AllowsUpdates"
+                                     IsChecked="@S.UpdaterEnabled" IsCheckedChanged="v => S.UpdaterEnabled = v" />
+                    <SwitchOptionRow Title="@Loc.Get("SettingsShowUpdateDialog")" InfoTip="@Loc.Get("SettingsShowUpdateDialogHint")"
+                                     IsEnabled="@(S.AllowsUpdates && S.UpdaterEnabled)"
+                                     IsChecked="@S.ShowUpdateDialog" IsCheckedChanged="v => S.ShowUpdateDialog = v" />
+                    <SwitchOptionRow Title="@Loc.Get("SettingsAutoUpdate")" Description="@S.AutoUpdateDisabledHint"
+                                     IsEnabled="@(S.AllowsUpdates && S.IsAutoUpdateSettingEnabled)"
+                                     IsChecked="@S.AutoUpdateWithoutConfirmation" IsCheckedChanged="v => S.AutoUpdateWithoutConfirmation = v" />
+                </div>
 
-            <text class="group-title">@Loc.Get("SettingsUpdaterGroup")</text>
-            <div class="group-card">
-                <SwitchOptionRow Title="@Loc.Get("SettingsEnableUpdater")" IsEnabled="@S.AllowsUpdates"
-                                 IsChecked="@S.UpdaterEnabled" IsCheckedChanged="v => S.UpdaterEnabled = v" />
-                <SwitchOptionRow Title="@Loc.Get("SettingsShowUpdateDialog")" InfoTip="@Loc.Get("SettingsShowUpdateDialogHint")"
-                                 IsEnabled="@(S.AllowsUpdates && S.UpdaterEnabled)"
-                                 IsChecked="@S.ShowUpdateDialog" IsCheckedChanged="v => S.ShowUpdateDialog = v" />
-                <SwitchOptionRow Title="@Loc.Get("SettingsAutoUpdate")" Description="@S.AutoUpdateDisabledHint"
-                                 IsEnabled="@(S.AllowsUpdates && S.IsAutoUpdateSettingEnabled)"
-                                 IsChecked="@S.AutoUpdateWithoutConfirmation" IsCheckedChanged="v => S.AutoUpdateWithoutConfirmation = v" />
-            </div>
-
-            <div class="group-card group-gap">
-                <div class="split-row">
-                    <div class="split-text">
-                        <text class="split-title">@Loc.Get("SettingsCheckUpdates")</text>
-                        <text class="muted">@S.UpdateStatusMessage</text>
+                <div class="group-card">
+                    <div class="split-row">
+                        <div class="split-text">
+                            <text class="split-title">@Loc.Get("SettingsCheckUpdates")</text>
+                            <text class="muted">@S.UpdateStatusMessage</text>
+                        </div>
+                        <Button Command="@S.CheckForUpdatesCommand" IsEnabled="@(S.AllowsUpdates && !S.IsCheckingForUpdates)">@Loc.Get("SettingsCheckUpdatesButton")</Button>
                     </div>
-                    <Button Command="@S.CheckForUpdatesCommand" IsEnabled="@(S.AllowsUpdates && !S.IsCheckingForUpdates)">@Loc.Get("SettingsCheckUpdatesButton")</Button>
                 </div>
-            </div>
 
-            <text class="group-title">@Loc.Get("SettingsAboutGroup")</text>
-            <div class="group-card">
-                <text class="split-title">@S.AppVersionText</text>
-                <text class="muted about-author">@S.AppAuthorText</text>
-                <div class="about-link">
-                    <HyperlinkButton NavigateUri="@S.RepositoryUrl" Command="@S.OpenRepositoryCommand">@S.RepositoryUrl</HyperlinkButton>
+                <div class="group-card">
+                    <text class="split-title">@S.AppVersionText</text>
+                    <text class="muted about-author">@S.AppAuthorText</text>
+                    <div class="about-link">
+                        <HyperlinkButton NavigateUri="@S.RepositoryUrl" Command="@S.OpenRepositoryCommand">@S.RepositoryUrl</HyperlinkButton>
+                    </div>
                 </div>
-            </div>
+            }
         </div>
     </ScrollViewer>
 </div>

@@ -109,6 +109,9 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool _hotkeysEnabled;
 
+    [ObservableProperty]
+    private SettingsTab _settingsTab;
+
     /// <summary>The action whose key box is recording; no hotkey is registered meanwhile, so all can be recorded.</summary>
     [ObservableProperty]
     private HotkeyAction? _recordingHotkey;
@@ -192,6 +195,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         LowerApps = settings.LowerApps ?? [];
         LowerAppsLevel = Math.Clamp(settings.LowerAppsLevel, 5, 100);
         HotkeysEnabled = settings.HotkeysEnabled;
+        SettingsTab = AppSettings.ParseTab(settings.SettingsTab);
         _hotkeys =
         [
             HotkeyText.Parse(settings.HotkeyAddRule),
@@ -582,6 +586,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     partial void OnLowerAppsChanged(IReadOnlyList<string> value) => ScheduleSave();
     partial void OnLowerAppsLevelChanged(int value) => ScheduleSave();
     partial void OnHotkeysEnabledChanged(bool value) => ScheduleSave();
+    partial void OnSettingsTabChanged(SettingsTab value) => ScheduleSave();
 
     private void ScheduleSave()
     {
@@ -661,6 +666,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         HotkeyAddRule = HotkeyText.Format(GetHotkey(HotkeyAction.AddRule)),
         HotkeyBorderless = HotkeyText.Format(GetHotkey(HotkeyAction.Borderless)),
         HotkeyCursorLock = HotkeyText.Format(GetHotkey(HotkeyAction.CursorLock)),
-        HotkeyGameVolume = HotkeyText.Format(GetHotkey(HotkeyAction.GameVolume))
+        HotkeyGameVolume = HotkeyText.Format(GetHotkey(HotkeyAction.GameVolume)),
+        SettingsTab = SettingsTab.ToString()
     };
 }

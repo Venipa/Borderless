@@ -1,3 +1,14 @@
+.settings-head {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    padding: 16px 24px 0 24px;
+}
+
+.settings-body {
+    padding-top: 12px;
+}
+
 .split-row {
     display: flex;
     flex-direction: row;
