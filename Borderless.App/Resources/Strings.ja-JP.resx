@@ -115,9 +115,17 @@
   <data name="SettingsEnableUpdater" xml:space="preserve"><value>アップデータを有効</value></data>
   <data name="SettingsShowUpdateDialog" xml:space="preserve"><value>新しいバージョンが見つかったら更新ダイアログを表示</value></data>
   <data name="SettingsShowUpdateDialogHint" xml:space="preserve"><value>オフの場合、サイドバーの通知のみ表示されます。</value></data>
+  <data name="SettingsAudioGroup" xml:space="preserve"><value>音声</value></data>
+  <data name="SettingsFadeVolume" xml:space="preserve"><value>レベル間をフェード</value></data>
+  <data name="SettingsFadeVolumeHint" xml:space="preserve"><value>ゲームがバックグラウンドに移る時や戻る時に、音量をなめらかに切り替えます。</value></data>
+  <data name="SettingsFadeSpeed" xml:space="preserve"><value>フェード速度</value></data>
+  <data name="FadeSpeedShort" xml:space="preserve"><value>短い</value></data>
+  <data name="FadeSpeedMedium" xml:space="preserve"><value>普通</value></data>
+  <data name="FadeSpeedLong" xml:space="preserve"><value>長い</value></data>
   <data name="UpdateHintLabelFormat" xml:space="preserve"><value>更新 {0}</value></data>
   <data name="UpdateHintSubtitle" xml:space="preserve"><value>アップデートあり</value></data>
   <data name="SettingsAutoUpdate" xml:space="preserve"><value>見つかったら確認なしで更新</value></data>
+  <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>Store 版では利用できません。Microsoft Store が常にインストールを確認します。</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>更新を確認</value></data>
   <data name="SettingsCheckUpdatesButton" xml:space="preserve"><value>今すぐ確認</value></data>
   <data name="SettingsAboutGroup" xml:space="preserve"><value>情報</value></data>
@@ -133,6 +141,17 @@
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>更新確認失敗: {0}</value></data>
   <data name="UpdateApplyErrorFormat" xml:space="preserve"><value>更新インストール失敗: {0}</value></data>
   <data name="UpdateNoAsset" xml:space="preserve"><value>setup/zip が見つかりません。</value></data>
+  <data name="UpdateNotVerified" xml:space="preserve"><value>ダウンロードした更新が GitHub 公開のチェックサムと一致しないため、開始しませんでした。</value></data>
+  <data name="EditRuleMenu" xml:space="preserve"><value>編集</value></data>
+  <data name="DiscardChangesTitle" xml:space="preserve"><value>変更を破棄しますか？</value></data>
+  <data name="DiscardChangesText" xml:space="preserve"><value>このルールには未保存の変更があります。今戻ると失われます。</value></data>
+  <data name="KeepEditing" xml:space="preserve"><value>編集を続ける</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>破棄</value></data>
+  <data name="DeleteRuleTitle" xml:space="preserve"><value>ルールを削除しますか？</value></data>
+  <data name="DeleteRuleText" xml:space="preserve"><value>「{0}」を削除します。元に戻せません。</value></data>
+  <data name="DeleteRuleConfirm" xml:space="preserve"><value>削除</value></data>
+  <data name="UpdateStoreAvailable" xml:space="preserve"><value>Store の更新があります。</value></data>
+  <data name="UpdateStoreNoDownload" xml:space="preserve"><value>Store 版は Microsoft Store から更新されます。ファイルのダウンロードでは更新できません。</value></data>
   <data name="UpdateWindowTitle" xml:space="preserve"><value>アップデートがあります</value></data>
   <data name="UpdateWindowHeadline" xml:space="preserve"><value>新しいバージョンの準備ができました</value></data>
   <data name="UpdateWindowVersionFormat" xml:space="preserve"><value>バージョン {0} · 現在 {1}</value></data>
@@ -145,10 +164,31 @@
   <data name="TrayShow" xml:space="preserve"><value>表示</value></data>
   <data name="TrayHide" xml:space="preserve"><value>非表示</value></data>
   <data name="TrayQuit" xml:space="preserve"><value>終了</value></data>
+  <data name="NavTogglePane" xml:space="preserve"><value>ナビゲーションを切り替え</value></data>
+  <data name="ClearSearchTooltip" xml:space="preserve"><value>検索をクリア</value></data>
+  <data name="ViewErrorTitle" xml:space="preserve"><value>この画面で問題が発生しました。</value></data>
+  <data name="ViewErrorRetry" xml:space="preserve"><value>再試行</value></data>
   <data name="RulesGroupActive" xml:space="preserve">
     <value>動作中</value>
   </data>
   <data name="RulesGroupInactive" xml:space="preserve">
     <value>停止中</value>
   </data>
+  <data name="VolumeMute" xml:space="preserve"><value>ミュート</value></data>
+  <data name="BadgeBackgroundVolume" xml:space="preserve"><value>バックグラウンド音量 {0}%</value></data>
+  <data name="EmptyAddRule" xml:space="preserve"><value>ルール追加</value></data>
+  <data name="EmptyPickRunning" xml:space="preserve"><value>実行中のアプリから選択</value></data>
+  <data name="SearchClear" xml:space="preserve"><value>検索をクリア</value></data>
+  <data name="SearchCreateRule" xml:space="preserve"><value>「{0}」のルール</value></data>
+  <data name="RuleActiveToggle" xml:space="preserve"><value>有効</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>未保存の変更</value></data>
+  <data name="BackgroundAudioLabel" xml:space="preserve"><value>バックグラウンド</value></data>
+  <data name="AudioOff" xml:space="preserve"><value>オフ</value></data>
+  <data name="AudioMute" xml:space="preserve"><value>ミュート</value></data>
+  <data name="AudioCustom" xml:space="preserve"><value>カスタム</value></data>
+  <data name="AudioMuteHint" xml:space="preserve"><value>ゲームが前面にない間はミュートされます。</value></data>
+  <data name="GameVolumeLabel" xml:space="preserve"><value>ゲーム音量</value></data>
+  <data name="InFrontLabel" xml:space="preserve"><value>前面</value></data>
+  <data name="GameVolumeHint" xml:space="preserve"><value>プレイ中は前面の音量、前面にない間は下げます。</value></data>
+  <data name="LiveLevelTooltip" xml:space="preserve"><value>{0} の現在のレベル</value></data>
 </root>

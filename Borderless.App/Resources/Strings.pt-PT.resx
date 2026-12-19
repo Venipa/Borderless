@@ -115,9 +115,17 @@
   <data name="SettingsEnableUpdater" xml:space="preserve"><value>Ativar atualizador</value></data>
   <data name="SettingsShowUpdateDialog" xml:space="preserve"><value>Mostrar diálogo de update ao encontrar nova versão</value></data>
   <data name="SettingsShowUpdateDialogHint" xml:space="preserve"><value>Se desligado, só aparece o aviso na barra lateral.</value></data>
+  <data name="SettingsAudioGroup" xml:space="preserve"><value>Áudio</value></data>
+  <data name="SettingsFadeVolume" xml:space="preserve"><value>Desvanecer entre níveis</value></data>
+  <data name="SettingsFadeVolumeHint" xml:space="preserve"><value>Mudança suave quando um jogo vai para segundo plano ou volta.</value></data>
+  <data name="SettingsFadeSpeed" xml:space="preserve"><value>Velocidade do desvanecimento</value></data>
+  <data name="FadeSpeedShort" xml:space="preserve"><value>Curta</value></data>
+  <data name="FadeSpeedMedium" xml:space="preserve"><value>Média</value></data>
+  <data name="FadeSpeedLong" xml:space="preserve"><value>Longa</value></data>
   <data name="UpdateHintLabelFormat" xml:space="preserve"><value>Update {0}</value></data>
   <data name="UpdateHintSubtitle" xml:space="preserve"><value>Update disponível</value></data>
   <data name="SettingsAutoUpdate" xml:space="preserve"><value>Instalar update ao detetar (sem perguntar)</value></data>
+  <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>Indisponível em versões da Store. A Microsoft Store confirma sempre as instalações.</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>Procurar atualizações</value></data>
   <data name="SettingsCheckUpdatesButton" xml:space="preserve"><value>Verificar</value></data>
   <data name="SettingsAboutGroup" xml:space="preserve"><value>Acerca de</value></data>
@@ -133,6 +141,17 @@
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>Falha ao procurar update: {0}</value></data>
   <data name="UpdateApplyErrorFormat" xml:space="preserve"><value>Falha ao instalar update: {0}</value></data>
   <data name="UpdateNoAsset" xml:space="preserve"><value>Sem setup/zip no release.</value></data>
+  <data name="UpdateNotVerified" xml:space="preserve"><value>A atualização transferida não corresponde à soma de verificação publicada pelo GitHub, por isso não foi iniciada.</value></data>
+  <data name="EditRuleMenu" xml:space="preserve"><value>Editar</value></data>
+  <data name="DiscardChangesTitle" xml:space="preserve"><value>Descartar alterações?</value></data>
+  <data name="DiscardChangesText" xml:space="preserve"><value>Esta regra tem alterações por guardar. Se voltares agora, perdem-se.</value></data>
+  <data name="KeepEditing" xml:space="preserve"><value>Continuar a editar</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>Descartar</value></data>
+  <data name="DeleteRuleTitle" xml:space="preserve"><value>Eliminar regra?</value></data>
+  <data name="DeleteRuleText" xml:space="preserve"><value>«{0}» será removida. Não é possível anular.</value></data>
+  <data name="DeleteRuleConfirm" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="UpdateStoreAvailable" xml:space="preserve"><value>Está disponível uma atualização da Store.</value></data>
+  <data name="UpdateStoreNoDownload" xml:space="preserve"><value>As versões da Store atualizam-se pela Microsoft Store, não por transferência de ficheiro.</value></data>
   <data name="UpdateWindowTitle" xml:space="preserve"><value>Atualização disponível</value></data>
   <data name="UpdateWindowHeadline" xml:space="preserve"><value>Uma nova versão está pronta</value></data>
   <data name="UpdateWindowVersionFormat" xml:space="preserve"><value>Versão {0} · tens {1}</value></data>
@@ -145,10 +164,31 @@
   <data name="TrayShow" xml:space="preserve"><value>Mostrar</value></data>
   <data name="TrayHide" xml:space="preserve"><value>Ocultar</value></data>
   <data name="TrayQuit" xml:space="preserve"><value>Sair</value></data>
+  <data name="NavTogglePane" xml:space="preserve"><value>Alternar navegação</value></data>
+  <data name="ClearSearchTooltip" xml:space="preserve"><value>Limpar pesquisa</value></data>
+  <data name="ViewErrorTitle" xml:space="preserve"><value>Esta vista teve um problema.</value></data>
+  <data name="ViewErrorRetry" xml:space="preserve"><value>Tentar novamente</value></data>
   <data name="RulesGroupActive" xml:space="preserve">
     <value>Ativas</value>
   </data>
   <data name="RulesGroupInactive" xml:space="preserve">
     <value>Inativas</value>
   </data>
+  <data name="VolumeMute" xml:space="preserve"><value>Silenciar</value></data>
+  <data name="BadgeBackgroundVolume" xml:space="preserve"><value>Volume em segundo plano {0}%</value></data>
+  <data name="EmptyAddRule" xml:space="preserve"><value>Adicionar regra</value></data>
+  <data name="EmptyPickRunning" xml:space="preserve"><value>Escolher das aplicações em execução</value></data>
+  <data name="SearchClear" xml:space="preserve"><value>Limpar pesquisa</value></data>
+  <data name="SearchCreateRule" xml:space="preserve"><value>Regra para «{0}»</value></data>
+  <data name="RuleActiveToggle" xml:space="preserve"><value>Ativa</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Alterações por guardar</value></data>
+  <data name="BackgroundAudioLabel" xml:space="preserve"><value>Em segundo plano</value></data>
+  <data name="AudioOff" xml:space="preserve"><value>Desligado</value></data>
+  <data name="AudioMute" xml:space="preserve"><value>Silenciar</value></data>
+  <data name="AudioCustom" xml:space="preserve"><value>Personalizado</value></data>
+  <data name="AudioMuteHint" xml:space="preserve"><value>Silenciado enquanto o jogo não está em primeiro plano.</value></data>
+  <data name="GameVolumeLabel" xml:space="preserve"><value>Volume do jogo</value></data>
+  <data name="InFrontLabel" xml:space="preserve"><value>Em primeiro plano</value></data>
+  <data name="GameVolumeHint" xml:space="preserve"><value>Em primeiro plano enquanto jogas, reduzido quando o jogo não está em primeiro plano.</value></data>
+  <data name="LiveLevelTooltip" xml:space="preserve"><value>Nível atual de {0}</value></data>
 </root>

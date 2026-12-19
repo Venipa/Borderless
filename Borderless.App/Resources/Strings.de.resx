@@ -125,6 +125,7 @@
   <data name="UpdateHintLabelFormat" xml:space="preserve"><value>Update {0}</value></data>
   <data name="UpdateHintSubtitle" xml:space="preserve"><value>Update verfügbar</value></data>
   <data name="SettingsAutoUpdate" xml:space="preserve"><value>Update sofort installieren, sobald eines gefunden wird (ohne Nachfrage)</value></data>
+  <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>Für Store-Builds nicht verfügbar. Der Microsoft Store bestätigt Installationen immer.</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>Nach Updates suchen</value></data>
   <data name="SettingsCheckUpdatesButton" xml:space="preserve"><value>Jetzt prüfen</value></data>
   <data name="SettingsAboutGroup" xml:space="preserve"><value>Info</value></data>
@@ -149,6 +150,8 @@
   <data name="DeleteRuleTitle" xml:space="preserve"><value>Regel löschen?</value></data>
   <data name="DeleteRuleText" xml:space="preserve"><value>„{0}“ wird entfernt. Das lässt sich nicht rückgängig machen.</value></data>
   <data name="DeleteRuleConfirm" xml:space="preserve"><value>Löschen</value></data>
+  <data name="UpdateStoreAvailable" xml:space="preserve"><value>Ein Store-Update ist verfügbar.</value></data>
+  <data name="UpdateStoreNoDownload" xml:space="preserve"><value>Store-Builds werden über den Microsoft Store aktualisiert, nicht per Download.</value></data>
   <data name="UpdateWindowTitle" xml:space="preserve"><value>Update verfügbar</value></data>
   <data name="UpdateWindowHeadline" xml:space="preserve"><value>Eine neue Version ist bereit</value></data>
   <data name="UpdateWindowVersionFormat" xml:space="preserve"><value>Version {0} · installiert {1}</value></data>
@@ -161,6 +164,10 @@
   <data name="TrayShow" xml:space="preserve"><value>Anzeigen</value></data>
   <data name="TrayHide" xml:space="preserve"><value>Ausblenden</value></data>
   <data name="TrayQuit" xml:space="preserve"><value>Beenden</value></data>
+  <data name="NavTogglePane" xml:space="preserve"><value>Navigation umschalten</value></data>
+  <data name="ClearSearchTooltip" xml:space="preserve"><value>Suche löschen</value></data>
+  <data name="ViewErrorTitle" xml:space="preserve"><value>Diese Ansicht hat ein Problem.</value></data>
+  <data name="ViewErrorRetry" xml:space="preserve"><value>Erneut versuchen</value></data>
   <data name="RulesGroupActive" xml:space="preserve">
     <value>Aktiv</value>
   </data>
@@ -180,4 +187,8 @@
   <data name="AudioMute" xml:space="preserve"><value>Stumm</value></data>
   <data name="AudioCustom" xml:space="preserve"><value>Eigene</value></data>
   <data name="AudioMuteHint" xml:space="preserve"><value>Stumm, solange das Spiel nicht im Vordergrund ist.</value></data>
+  <data name="GameVolumeLabel" xml:space="preserve"><value>Spiellautstärke</value></data>
+  <data name="InFrontLabel" xml:space="preserve"><value>Im Vordergrund</value></data>
+  <data name="GameVolumeHint" xml:space="preserve"><value>Im Vordergrund beim Spielen, leiser, solange das Spiel nicht im Vordergrund ist.</value></data>
+  <data name="LiveLevelTooltip" xml:space="preserve"><value>Aktueller Pegel von {0}</value></data>
 </root>

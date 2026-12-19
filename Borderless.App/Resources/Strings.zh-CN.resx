@@ -115,9 +115,17 @@
   <data name="SettingsEnableUpdater" xml:space="preserve"><value>启用更新器</value></data>
   <data name="SettingsShowUpdateDialog" xml:space="preserve"><value>发现新版本时显示更新对话框</value></data>
   <data name="SettingsShowUpdateDialogHint" xml:space="preserve"><value>关闭后仅显示侧栏提醒。</value></data>
+  <data name="SettingsAudioGroup" xml:space="preserve"><value>音频</value></data>
+  <data name="SettingsFadeVolume" xml:space="preserve"><value>音量渐变</value></data>
+  <data name="SettingsFadeVolumeHint" xml:space="preserve"><value>游戏切到后台或回到前台时平滑过渡。</value></data>
+  <data name="SettingsFadeSpeed" xml:space="preserve"><value>渐变速度</value></data>
+  <data name="FadeSpeedShort" xml:space="preserve"><value>短</value></data>
+  <data name="FadeSpeedMedium" xml:space="preserve"><value>中</value></data>
+  <data name="FadeSpeedLong" xml:space="preserve"><value>长</value></data>
   <data name="UpdateHintLabelFormat" xml:space="preserve"><value>更新 {0}</value></data>
   <data name="UpdateHintSubtitle" xml:space="preserve"><value>有可用更新</value></data>
   <data name="SettingsAutoUpdate" xml:space="preserve"><value>发现更新立即安装（不询问）</value></data>
+  <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>Store 版本不可用。Microsoft Store 始终会确认安装。</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>检查更新</value></data>
   <data name="SettingsCheckUpdatesButton" xml:space="preserve"><value>立即检查</value></data>
   <data name="SettingsAboutGroup" xml:space="preserve"><value>关于</value></data>
@@ -133,6 +141,17 @@
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>检查更新失败: {0}</value></data>
   <data name="UpdateApplyErrorFormat" xml:space="preserve"><value>安装更新失败: {0}</value></data>
   <data name="UpdateNoAsset" xml:space="preserve"><value>发布中无 setup/zip。</value></data>
+  <data name="UpdateNotVerified" xml:space="preserve"><value>下载的更新与 GitHub 发布的校验和不一致，因此未启动。</value></data>
+  <data name="EditRuleMenu" xml:space="preserve"><value>编辑</value></data>
+  <data name="DiscardChangesTitle" xml:space="preserve"><value>放弃更改？</value></data>
+  <data name="DiscardChangesText" xml:space="preserve"><value>此规则有未保存的更改。现在返回将丢失这些更改。</value></data>
+  <data name="KeepEditing" xml:space="preserve"><value>继续编辑</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>放弃</value></data>
+  <data name="DeleteRuleTitle" xml:space="preserve"><value>删除规则？</value></data>
+  <data name="DeleteRuleText" xml:space="preserve"><value>将删除“{0}”。此操作无法撤销。</value></data>
+  <data name="DeleteRuleConfirm" xml:space="preserve"><value>删除</value></data>
+  <data name="UpdateStoreAvailable" xml:space="preserve"><value>有可用的 Store 更新。</value></data>
+  <data name="UpdateStoreNoDownload" xml:space="preserve"><value>Store 版本通过 Microsoft Store 更新，而非下载文件。</value></data>
   <data name="UpdateWindowTitle" xml:space="preserve"><value>有可用更新</value></data>
   <data name="UpdateWindowHeadline" xml:space="preserve"><value>新版本已就绪</value></data>
   <data name="UpdateWindowVersionFormat" xml:space="preserve"><value>版本 {0} · 当前 {1}</value></data>
@@ -145,10 +164,31 @@
   <data name="TrayShow" xml:space="preserve"><value>显示</value></data>
   <data name="TrayHide" xml:space="preserve"><value>隐藏</value></data>
   <data name="TrayQuit" xml:space="preserve"><value>退出</value></data>
+  <data name="NavTogglePane" xml:space="preserve"><value>切换导航</value></data>
+  <data name="ClearSearchTooltip" xml:space="preserve"><value>清除搜索</value></data>
+  <data name="ViewErrorTitle" xml:space="preserve"><value>此视图出现问题。</value></data>
+  <data name="ViewErrorRetry" xml:space="preserve"><value>重试</value></data>
   <data name="RulesGroupActive" xml:space="preserve">
     <value>运行中</value>
   </data>
   <data name="RulesGroupInactive" xml:space="preserve">
     <value>未运行</value>
   </data>
+  <data name="VolumeMute" xml:space="preserve"><value>静音</value></data>
+  <data name="BadgeBackgroundVolume" xml:space="preserve"><value>后台音量 {0}%</value></data>
+  <data name="EmptyAddRule" xml:space="preserve"><value>添加规则</value></data>
+  <data name="EmptyPickRunning" xml:space="preserve"><value>从运行中的应用选择</value></data>
+  <data name="SearchClear" xml:space="preserve"><value>清除搜索</value></data>
+  <data name="SearchCreateRule" xml:space="preserve"><value>“{0}”的规则</value></data>
+  <data name="RuleActiveToggle" xml:space="preserve"><value>启用</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>未保存的更改</value></data>
+  <data name="BackgroundAudioLabel" xml:space="preserve"><value>后台</value></data>
+  <data name="AudioOff" xml:space="preserve"><value>关</value></data>
+  <data name="AudioMute" xml:space="preserve"><value>静音</value></data>
+  <data name="AudioCustom" xml:space="preserve"><value>自定义</value></data>
+  <data name="AudioMuteHint" xml:space="preserve"><value>游戏不在前台时静音。</value></data>
+  <data name="GameVolumeLabel" xml:space="preserve"><value>游戏音量</value></data>
+  <data name="InFrontLabel" xml:space="preserve"><value>前台</value></data>
+  <data name="GameVolumeHint" xml:space="preserve"><value>游玩时为前台音量，游戏不在前台时调低。</value></data>
+  <data name="LiveLevelTooltip" xml:space="preserve"><value>{0} 的当前音量</value></data>
 </root>

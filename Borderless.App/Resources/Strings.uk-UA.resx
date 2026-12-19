@@ -115,9 +115,17 @@
   <data name="SettingsEnableUpdater" xml:space="preserve"><value>Увімкнути updater</value></data>
   <data name="SettingsShowUpdateDialog" xml:space="preserve"><value>Показувати діалог оновлення при новій версії</value></data>
   <data name="SettingsShowUpdateDialogHint" xml:space="preserve"><value>Якщо вимкнено — лише підказка в бічній панелі.</value></data>
+  <data name="SettingsAudioGroup" xml:space="preserve"><value>Звук</value></data>
+  <data name="SettingsFadeVolume" xml:space="preserve"><value>Плавна зміна рівнів</value></data>
+  <data name="SettingsFadeVolumeHint" xml:space="preserve"><value>Плавний перехід, коли гра йде у фон або повертається.</value></data>
+  <data name="SettingsFadeSpeed" xml:space="preserve"><value>Швидкість переходу</value></data>
+  <data name="FadeSpeedShort" xml:space="preserve"><value>Коротка</value></data>
+  <data name="FadeSpeedMedium" xml:space="preserve"><value>Середня</value></data>
+  <data name="FadeSpeedLong" xml:space="preserve"><value>Довга</value></data>
   <data name="UpdateHintLabelFormat" xml:space="preserve"><value>Update {0}</value></data>
   <data name="UpdateHintSubtitle" xml:space="preserve"><value>Оновлення доступне</value></data>
   <data name="SettingsAutoUpdate" xml:space="preserve"><value>Ставити update одразу (без запиту)</value></data>
+  <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>Недоступно для збірок зі Store. Microsoft Store завжди підтверджує встановлення.</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>Перевірити оновлення</value></data>
   <data name="SettingsCheckUpdatesButton" xml:space="preserve"><value>Перевірити</value></data>
   <data name="SettingsAboutGroup" xml:space="preserve"><value>Про програму</value></data>
@@ -133,6 +141,17 @@
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>Помилка перевірки: {0}</value></data>
   <data name="UpdateApplyErrorFormat" xml:space="preserve"><value>Помилка встановлення: {0}</value></data>
   <data name="UpdateNoAsset" xml:space="preserve"><value>Немає setup/zip у release.</value></data>
+  <data name="UpdateNotVerified" xml:space="preserve"><value>Завантажене оновлення не збігається з контрольною сумою, яку опублікував GitHub, тому його не запущено.</value></data>
+  <data name="EditRuleMenu" xml:space="preserve"><value>Редагувати</value></data>
+  <data name="DiscardChangesTitle" xml:space="preserve"><value>Скасувати зміни?</value></data>
+  <data name="DiscardChangesText" xml:space="preserve"><value>У цьому правилі є незбережені зміни. Якщо повернутися зараз, вони втратяться.</value></data>
+  <data name="KeepEditing" xml:space="preserve"><value>Продовжити</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>Скасувати зміни</value></data>
+  <data name="DeleteRuleTitle" xml:space="preserve"><value>Видалити правило?</value></data>
+  <data name="DeleteRuleText" xml:space="preserve"><value>«{0}» буде видалено. Це не можна скасувати.</value></data>
+  <data name="DeleteRuleConfirm" xml:space="preserve"><value>Видалити</value></data>
+  <data name="UpdateStoreAvailable" xml:space="preserve"><value>Доступне оновлення зі Store.</value></data>
+  <data name="UpdateStoreNoDownload" xml:space="preserve"><value>Збірки зі Store оновлюються через Microsoft Store, а не завантаженням файлу.</value></data>
   <data name="UpdateWindowTitle" xml:space="preserve"><value>Доступне оновлення</value></data>
   <data name="UpdateWindowHeadline" xml:space="preserve"><value>Нова версія готова</value></data>
   <data name="UpdateWindowVersionFormat" xml:space="preserve"><value>Версія {0} · у вас {1}</value></data>
@@ -145,10 +164,31 @@
   <data name="TrayShow" xml:space="preserve"><value>Показати</value></data>
   <data name="TrayHide" xml:space="preserve"><value>Сховати</value></data>
   <data name="TrayQuit" xml:space="preserve"><value>Вийти</value></data>
+  <data name="NavTogglePane" xml:space="preserve"><value>Перемкнути навігацію</value></data>
+  <data name="ClearSearchTooltip" xml:space="preserve"><value>Очистити пошук</value></data>
+  <data name="ViewErrorTitle" xml:space="preserve"><value>У цьому поданні сталася помилка.</value></data>
+  <data name="ViewErrorRetry" xml:space="preserve"><value>Повторити</value></data>
   <data name="RulesGroupActive" xml:space="preserve">
     <value>Активні</value>
   </data>
   <data name="RulesGroupInactive" xml:space="preserve">
     <value>Неактивні</value>
   </data>
+  <data name="VolumeMute" xml:space="preserve"><value>Без звуку</value></data>
+  <data name="BadgeBackgroundVolume" xml:space="preserve"><value>Гучність у фоні {0}%</value></data>
+  <data name="EmptyAddRule" xml:space="preserve"><value>Додати правило</value></data>
+  <data name="EmptyPickRunning" xml:space="preserve"><value>Вибрати із запущених програм</value></data>
+  <data name="SearchClear" xml:space="preserve"><value>Очистити пошук</value></data>
+  <data name="SearchCreateRule" xml:space="preserve"><value>Правило для «{0}»</value></data>
+  <data name="RuleActiveToggle" xml:space="preserve"><value>Активне</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Незбережені зміни</value></data>
+  <data name="BackgroundAudioLabel" xml:space="preserve"><value>У фоні</value></data>
+  <data name="AudioOff" xml:space="preserve"><value>Вимк.</value></data>
+  <data name="AudioMute" xml:space="preserve"><value>Без звуку</value></data>
+  <data name="AudioCustom" xml:space="preserve"><value>Власна</value></data>
+  <data name="AudioMuteHint" xml:space="preserve"><value>Без звуку, поки гра не на передньому плані.</value></data>
+  <data name="GameVolumeLabel" xml:space="preserve"><value>Гучність гри</value></data>
+  <data name="InFrontLabel" xml:space="preserve"><value>На передньому плані</value></data>
+  <data name="GameVolumeHint" xml:space="preserve"><value>На передньому плані під час гри, тихіше, коли гра не на передньому плані.</value></data>
+  <data name="LiveLevelTooltip" xml:space="preserve"><value>Поточний рівень {0}</value></data>
 </root>

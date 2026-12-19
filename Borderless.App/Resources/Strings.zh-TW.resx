@@ -115,9 +115,17 @@
   <data name="SettingsEnableUpdater" xml:space="preserve"><value>啟用更新程式</value></data>
   <data name="SettingsShowUpdateDialog" xml:space="preserve"><value>發現新版本時顯示更新對話框</value></data>
   <data name="SettingsShowUpdateDialogHint" xml:space="preserve"><value>關閉後僅顯示側欄提醒。</value></data>
+  <data name="SettingsAudioGroup" xml:space="preserve"><value>音訊</value></data>
+  <data name="SettingsFadeVolume" xml:space="preserve"><value>音量漸變</value></data>
+  <data name="SettingsFadeVolumeHint" xml:space="preserve"><value>遊戲切到背景或回到前景時平順過渡。</value></data>
+  <data name="SettingsFadeSpeed" xml:space="preserve"><value>漸變速度</value></data>
+  <data name="FadeSpeedShort" xml:space="preserve"><value>短</value></data>
+  <data name="FadeSpeedMedium" xml:space="preserve"><value>中</value></data>
+  <data name="FadeSpeedLong" xml:space="preserve"><value>長</value></data>
   <data name="UpdateHintLabelFormat" xml:space="preserve"><value>更新 {0}</value></data>
   <data name="UpdateHintSubtitle" xml:space="preserve"><value>有可用更新</value></data>
   <data name="SettingsAutoUpdate" xml:space="preserve"><value>發現更新立即安裝（不詢問）</value></data>
+  <data name="SettingsAutoUpdateStoreDisabledHint" xml:space="preserve"><value>Store 版本無法使用。Microsoft Store 一律會確認安裝。</value></data>
   <data name="SettingsCheckUpdates" xml:space="preserve"><value>檢查更新</value></data>
   <data name="SettingsCheckUpdatesButton" xml:space="preserve"><value>立即檢查</value></data>
   <data name="SettingsAboutGroup" xml:space="preserve"><value>關於</value></data>
@@ -133,6 +141,17 @@
   <data name="UpdateCheckErrorFormat" xml:space="preserve"><value>檢查更新失敗: {0}</value></data>
   <data name="UpdateApplyErrorFormat" xml:space="preserve"><value>安裝更新失敗: {0}</value></data>
   <data name="UpdateNoAsset" xml:space="preserve"><value>發行中無 setup/zip。</value></data>
+  <data name="UpdateNotVerified" xml:space="preserve"><value>下載的更新與 GitHub 發布的總和檢查碼不符，因此未啟動。</value></data>
+  <data name="EditRuleMenu" xml:space="preserve"><value>編輯</value></data>
+  <data name="DiscardChangesTitle" xml:space="preserve"><value>捨棄變更？</value></data>
+  <data name="DiscardChangesText" xml:space="preserve"><value>此規則有未儲存的變更。現在返回將遺失這些變更。</value></data>
+  <data name="KeepEditing" xml:space="preserve"><value>繼續編輯</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>捨棄</value></data>
+  <data name="DeleteRuleTitle" xml:space="preserve"><value>刪除規則？</value></data>
+  <data name="DeleteRuleText" xml:space="preserve"><value>將刪除「{0}」。此動作無法復原。</value></data>
+  <data name="DeleteRuleConfirm" xml:space="preserve"><value>刪除</value></data>
+  <data name="UpdateStoreAvailable" xml:space="preserve"><value>有可用的 Store 更新。</value></data>
+  <data name="UpdateStoreNoDownload" xml:space="preserve"><value>Store 版本透過 Microsoft Store 更新，而非下載檔案。</value></data>
   <data name="UpdateWindowTitle" xml:space="preserve"><value>有可用更新</value></data>
   <data name="UpdateWindowHeadline" xml:space="preserve"><value>新版本已就緒</value></data>
   <data name="UpdateWindowVersionFormat" xml:space="preserve"><value>版本 {0} · 目前 {1}</value></data>
@@ -145,10 +164,31 @@
   <data name="TrayShow" xml:space="preserve"><value>顯示</value></data>
   <data name="TrayHide" xml:space="preserve"><value>隱藏</value></data>
   <data name="TrayQuit" xml:space="preserve"><value>結束</value></data>
+  <data name="NavTogglePane" xml:space="preserve"><value>切換導覽</value></data>
+  <data name="ClearSearchTooltip" xml:space="preserve"><value>清除搜尋</value></data>
+  <data name="ViewErrorTitle" xml:space="preserve"><value>此檢視發生問題。</value></data>
+  <data name="ViewErrorRetry" xml:space="preserve"><value>重試</value></data>
   <data name="RulesGroupActive" xml:space="preserve">
     <value>執行中</value>
   </data>
   <data name="RulesGroupInactive" xml:space="preserve">
     <value>未執行</value>
   </data>
+  <data name="VolumeMute" xml:space="preserve"><value>靜音</value></data>
+  <data name="BadgeBackgroundVolume" xml:space="preserve"><value>背景音量 {0}%</value></data>
+  <data name="EmptyAddRule" xml:space="preserve"><value>新增規則</value></data>
+  <data name="EmptyPickRunning" xml:space="preserve"><value>從執行中的應用程式選擇</value></data>
+  <data name="SearchClear" xml:space="preserve"><value>清除搜尋</value></data>
+  <data name="SearchCreateRule" xml:space="preserve"><value>「{0}」的規則</value></data>
+  <data name="RuleActiveToggle" xml:space="preserve"><value>啟用</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>未儲存的變更</value></data>
+  <data name="BackgroundAudioLabel" xml:space="preserve"><value>背景</value></data>
+  <data name="AudioOff" xml:space="preserve"><value>關</value></data>
+  <data name="AudioMute" xml:space="preserve"><value>靜音</value></data>
+  <data name="AudioCustom" xml:space="preserve"><value>自訂</value></data>
+  <data name="AudioMuteHint" xml:space="preserve"><value>遊戲不在前景時靜音。</value></data>
+  <data name="GameVolumeLabel" xml:space="preserve"><value>遊戲音量</value></data>
+  <data name="InFrontLabel" xml:space="preserve"><value>前景</value></data>
+  <data name="GameVolumeHint" xml:space="preserve"><value>遊玩時為前景音量，遊戲不在前景時調低。</value></data>
+  <data name="LiveLevelTooltip" xml:space="preserve"><value>{0} 目前的音量</value></data>
 </root>
