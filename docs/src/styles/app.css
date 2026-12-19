@@ -45,6 +45,36 @@ html > body[data-scroll-locked] {
   block-size: auto;
 }
 
+/* Below the 14px of the version summary, so the notes stay secondary. */
+.release-details .prose {
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.release-details .prose ul {
+  margin-block: 0;
+}
+
+.release-details .prose li {
+  margin-block: 3px;
+}
+
+.release-details .prose h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.release-details .prose ul + h4 {
+  margin-top: 14px;
+}
+
+.release-details .prose small {
+  color: var(--color-fd-muted-foreground);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+
 @keyframes press-ripple {
   from {
     transform: translate(-50%, -50%) scale(0.2);

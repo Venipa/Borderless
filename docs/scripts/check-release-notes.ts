@@ -35,4 +35,17 @@ assert.ok(html.includes('<pre><code>code'), 'code block kept');
 assert.equal((html.match(/<p>\s*<\/p>/g) ?? []).length, 0, 'no empty paragraphs');
 assert.equal(renderReleaseBody('[![b](https://img.shields.io/x.svg)](https://sourceforge.net/x)'), null, 'badge-only body is empty');
 
+const commits = renderReleaseBody(
+  ['## Features', '', '- fix: hand-written', '', '## Changes', '', '- chore: tidy (1254417)', '- fix(#2): pin issue (bad5d96)', '- feat: tray option (7899e39) #4', '- Revise README (c4b2b2d)'].join('\n'),
+);
+assert.ok(commits);
+assert.equal(
+  renderToStaticMarkup(toJsxRuntime(commits as unknown as Root, { Fragment, jsx, jsxs })).replace(/\n/g, ''),
+  '<h5>Features</h5><ul><li>fix: hand-written</li></ul>' +
+    '<h5>New</h5><ul><li>Tray option <small>7899e39</small> #4</li></ul>' +
+    '<h5>Fixed</h5><ul><li>Pin issue <small>bad5d96</small></li></ul>' +
+    '<h5>Other</h5><ul><li>Tidy <small>1254417</small></li><li>Revise README <small>c4b2b2d</small></li></ul>',
+  'commit lists are grouped, other lists stay',
+);
+
 console.log('release-notes: ok');

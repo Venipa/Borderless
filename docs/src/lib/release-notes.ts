@@ -1,5 +1,5 @@
 import type { Root as HastRoot } from 'hast';
-import type { Root as MdastRoot, RootContent } from 'mdast';
+import type { List, Root as MdastRoot, PhrasingContent, RootContent } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
@@ -85,6 +85,59 @@ function cleanTree(tree: MdastRoot) {
   }
 }
 
+const COMMIT_TYPE = /^(feat|fix|chore|docs|perf|test|ci|build|refactor|style|revert)(?:\([^)]*\))?!?:\s+/;
+const COMMIT_HASH = /\s*\(([0-9a-f]{7,10})\)/;
+
+type CommitGroup = 'New' | 'Fixed' | 'Other';
+
+/** Takes "fix: " off a commit line, marks its hash as small print and returns the group it belongs to. */
+function cleanCommitLine(content: PhrasingContent[]): CommitGroup {
+  const first = content[0];
+  if (first?.type !== 'text') return 'Other';
+
+  const type = COMMIT_TYPE.exec(first.value)?.[1];
+  const text = first.value.replace(COMMIT_TYPE, '');
+  first.value = text.charAt(0).toUpperCase() + text.slice(1);
+
+  const at = content.findIndex((node) => node.type === 'text' && COMMIT_HASH.test(node.value));
+  const node = content[at];
+  const match = node?.type === 'text' ? COMMIT_HASH.exec(node.value) : null;
+  if (node?.type === 'text' && match) {
+    content.splice(
+      at,
+      1,
+      { type: 'text', value: `${node.value.slice(0, match.index)} ` },
+      { type: 'emphasis', data: { hName: 'small' }, children: [{ type: 'text', value: match[1] ?? '' }] },
+      { type: 'text', value: node.value.slice(match.index + match[0].length) },
+    );
+  }
+  return type === 'feat' ? 'New' : type === 'fix' ? 'Fixed' : 'Other';
+}
+
+/** Splits the commit list the release workflow writes under "Changes" into New, Fixed and Other. */
+function groupCommits(tree: MdastRoot) {
+  const at = tree.children.findIndex((node) => node.type === 'heading' && textOf(node) === 'Changes');
+  const heading = tree.children[at];
+  const list = tree.children[at + 1];
+  if (heading?.type !== 'heading' || list?.type !== 'list' || !list.children.some((item) => COMMIT_TYPE.test(textOf(item)))) return;
+
+  const groups: Record<CommitGroup, List['children']> = { New: [], Fixed: [], Other: [] };
+  for (const item of list.children) {
+    const line = item.children[0];
+    groups[line?.type === 'paragraph' ? cleanCommitLine(line.children) : 'Other'].push(item);
+  }
+  tree.children.splice(
+    at,
+    2,
+    ...Object.entries(groups)
+      .filter(([, items]) => items.length > 0)
+      .flatMap(([title, items]): RootContent[] => [
+        { ...heading, children: [{ type: 'text', value: title }] },
+        { ...list, children: items },
+      ]),
+  );
+}
+
 /** Headings in a release body sit below the page's own section headings. */
 const HEADING_SHIFT = 3;
 
@@ -92,6 +145,7 @@ const processor = unified()
   .use(remarkParse)
   .use(remarkGfm)
   .use(() => cleanTree)
+  .use(() => groupCommits)
   // Raw HTML is dropped (allowDangerousHtml stays off), so nothing in a release body can inject markup.
   .use(remarkRehype);
 
