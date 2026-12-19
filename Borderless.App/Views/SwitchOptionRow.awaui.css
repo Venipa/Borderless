@@ -52,7 +52,7 @@
     font-size: 10px;
     line-height: 13px;
     margin-top: 2px;
-    color: rgba(255, 255, 255, 0.545);
+    color: var(--bl-text-faint);
 }
 
 .sor-switch {

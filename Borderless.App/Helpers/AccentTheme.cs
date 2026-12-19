@@ -71,18 +71,25 @@ public static class AccentTheme
 
     private static StyleSheet BuildSheet(UISettings settings)
     {
-        // WinUI dark: AccentFillColorDefault = Light2; secondary (hover) 90 %, tertiary (pressed) 80 % opacity.
-        var fill = settings.GetColorValue(UIColorType.AccentLight2);
+        // WinUI AccentFillColorDefault: Light2 in dark mode, Dark1 in light mode.
         return StyleSheet.Parse($$"""
-            :root:root[data-aw-fluent] {
-                --aw-accent: {{Hex(fill)}};
-                --aw-accent-hover: {{Rgba(fill, 0.9)}};
-                --aw-accent-pressed: {{Rgba(fill, 0.8)}};
-                --aw-accent-text: #000000;
-                --aw-focus: {{Hex(fill)}};
+            {{Rule(settings.GetColorValue(UIColorType.AccentLight2), "#000000")}}
+            @media (prefers-color-scheme: light) {
+                {{Rule(settings.GetColorValue(UIColorType.AccentDark1), "#ffffff")}}
             }
             """, "accent");
     }
+
+    // Hover is 90 %, pressed 80 % opacity.
+    private static string Rule(UiColor fill, string text) => $$"""
+        :root:root[data-aw-fluent] {
+            --aw-accent: {{Hex(fill)}};
+            --aw-accent-hover: {{Rgba(fill, 0.9)}};
+            --aw-accent-pressed: {{Rgba(fill, 0.8)}};
+            --aw-accent-text: {{text}};
+            --aw-focus: {{Hex(fill)}};
+        }
+        """;
 
     private static string Hex(UiColor c) => $"#{c.R:x2}{c.G:x2}{c.B:x2}";
 

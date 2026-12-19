@@ -35,9 +35,8 @@ public static class Program
             .ConfigureHost((host, ctx) =>
             {
                 host.UseFluentTheme();
-                FluentTheme.SetVariant(host.Root, FluentThemeVariant.Dark);
                 AccentTheme.Attach(host);
-                // Windows 11 style bars: thin, rounded, fade out when idle (AwAUI's classic bar is a light-theme grey).
+                // Windows 11 style bars: thin, rounded, fade out when idle (AwAUI's classic bar is a fixed grey).
                 host.Pipeline.ScrollbarStyle = ScrollbarStyle.Overlay;
                 BorderlessApp.OnHostReady(ctx.Platform);
             })

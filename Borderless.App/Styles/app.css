@@ -1,4 +1,4 @@
-/* Shared look for all views (Fluent dark tokens from AwAUI.Themes.Fluent). */
+/* Shared look for all views. Follows the Windows light or dark setting: every color is a token with a value for both. */
 :root:root[data-aw-fluent] {
     /* Windows 11 type: Segoe UI Variable, falling back to Segoe UI on Windows 10. */
     --aw-font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
@@ -25,6 +25,61 @@
     --aw-layer-edge: rgba(0, 0, 0, 0.1);             /* CardStrokeColorDefault */
     --bl-flyout: #2c2c2c;                            /* AcrylicInAppFillColorDefault, opaque */
     --bl-flyout-edge: rgba(117, 117, 117, 0.4);      /* SurfaceStrokeColorFlyout */
+    --bl-text-faint: rgba(255, 255, 255, 0.545);     /* TextFillColorTertiary */
+    --bl-placeholder: rgba(255, 255, 255, 0.72);
+    --bl-icon: rgba(255, 255, 255, 0.9);             /* thin glyphs need more than TextSecondary to read as secondary */
+    --bl-focus: #ffffff;                             /* FocusStrokeColorOuter */
+    --bl-scrollbar: rgba(255, 255, 255, 0.545);      /* ControlStrongFillColorDefault */
+    --bl-button-edge: rgba(255, 255, 255, 0.094);
+    --bl-input-line: rgba(255, 255, 255, 0.12);
+    --bl-input-active: rgba(30, 30, 30, 0.7);        /* ControlFillColorInputActive */
+    --bl-key-edge: rgba(255, 255, 255, 0.18);
+    --bl-row-line: rgba(255, 255, 255, 0.07);
+    --bl-tick: rgba(255, 255, 255, 0.36);
+    --bl-faint: rgba(255, 255, 255, 0.04);
+    --bl-inset: rgba(0, 0, 0, 0.18);
+    --bl-scrim: rgba(0, 0, 0, 0.6);
+    --bl-warning: #e8b86b;
+    --bl-error: #ff6b6b;
+}
+
+@media (prefers-color-scheme: light) {
+    :root:root[data-aw-fluent] {
+        --aw-text: rgba(0, 0, 0, 0.894);
+        --aw-text-muted: rgba(0, 0, 0, 0.606);
+        --aw-surface: rgba(255, 255, 255, 0.7);
+        --aw-border: rgba(0, 0, 0, 0.08);
+        --aw-control: rgba(255, 255, 255, 0.7);
+        --aw-control-hover: rgba(249, 249, 249, 0.5);
+        --aw-control-pressed: rgba(249, 249, 249, 0.3);
+        --aw-control-edge: rgba(0, 0, 0, 0.162);
+        --aw-input-edge: rgba(0, 0, 0, 0.446);
+        --aw-disabled-surface: rgba(249, 249, 249, 0.3);
+        --aw-disabled-border: rgba(0, 0, 0, 0.058);
+        --aw-disabled-text: rgba(0, 0, 0, 0.361);
+        --aw-subtle-hover: rgba(0, 0, 0, 0.037);
+        --aw-subtle-pressed: rgba(0, 0, 0, 0.024);
+        --aw-layer: rgba(255, 255, 255, 0.5);
+        --aw-layer-edge: rgba(0, 0, 0, 0.058);
+        --bl-flyout: #f9f9f9;
+        --bl-flyout-edge: rgba(0, 0, 0, 0.12);
+        --bl-text-faint: rgba(0, 0, 0, 0.58);        /* TextFillColorTertiary is too light for 10px text */
+        --bl-placeholder: rgba(0, 0, 0, 0.606);
+        --bl-icon: rgba(0, 0, 0, 0.75);
+        --bl-focus: rgba(0, 0, 0, 0.894);
+        --bl-scrollbar: rgba(0, 0, 0, 0.446);
+        --bl-button-edge: rgba(0, 0, 0, 0.12);       /* ControlStrokeColorDefault is too faint on a white page */
+        --bl-input-line: rgba(0, 0, 0, 0.162);
+        --bl-input-active: #ffffff;
+        --bl-key-edge: rgba(0, 0, 0, 0.162);
+        --bl-row-line: rgba(0, 0, 0, 0.08);
+        --bl-tick: rgba(0, 0, 0, 0.36);
+        --bl-faint: rgba(0, 0, 0, 0.03);
+        --bl-inset: rgba(0, 0, 0, 0.04);
+        --bl-scrim: rgba(0, 0, 0, 0.3);
+        --bl-warning: #9d5d00;
+        --bl-error: #c42b1c;
+    }
 }
 
 /* Popups must stay opaque: AwAUI paints them with the translucent control/surface fills set above. */
@@ -79,9 +134,9 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.26);
 }
 
-/* Fluent keyboard focus: white 2px ring (FocusStrokeColorOuter), not the accent. */
+/* Fluent keyboard focus: white or black 2px ring, not the accent. */
 :is(.aw-button, .aw-toggle-switch, .aw-checkbox, .aw-radio-button, .aw-hyperlink-button, .aw-combobox, .nav-item, .rule-row):focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--bl-focus);
     outline-offset: 1px;
 }
 
@@ -95,7 +150,7 @@
 
 /* WinUI buttons: soft elevation edge, not AwAUI's strong input underline. Accent buttons keep their fill edge. */
 .aw-button:not(.accent):not([data-state="on"]) {
-    border-color: rgba(255, 255, 255, 0.094);
+    border-color: var(--bl-button-edge);
     border-bottom-color: var(--aw-control-edge);
 }
 
@@ -103,17 +158,17 @@
     color: var(--aw-text-muted);
 }
 
-/* WinUI dark scrollbar: thin, strong-stroke thumb on a clear track (AwAUI's classic bar is light grey). */
+/* WinUI scrollbar: thin, strong-stroke thumb on a clear track (AwAUI's classic bar is light grey). */
 :root,
 .aw-scroll-viewer {
-    scrollbar-color: rgba(255, 255, 255, 0.545) transparent;
+    scrollbar-color: var(--bl-scrollbar) transparent;
 }
 
 /* WinUI text field focus: darker fill + accent underline, no outline ring. */
 /* Text box: subtle 1px bottom edge at rest, 2px accent line only on focus; 34px tall. */
 .aw-textbox {
     min-height: 34px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid var(--bl-input-line);
     padding-bottom: 1px;
 }
 
@@ -121,7 +176,7 @@
     border-bottom-width: 2px;
     padding-bottom: 0;
     outline: none;
-    background-color: rgba(30, 30, 30, 0.7);  /* ControlFillColorInputActive */
+    background-color: var(--bl-input-active);
 }
 
 /* Toggle switch: slide the thumb instead of jumping (no overshoot), grow it on hover like WinUI. */
@@ -422,6 +477,13 @@
     border-width: 0;
 }
 
+/* Its fill is white on a near-white page. */
+@media (prefers-color-scheme: light) {
+    .add-rule {
+        border-width: 1px;
+    }
+}
+
 /* Toggle pill: subtle surface, accent when on. */
 .pill-toggle {
     height: 36px;
@@ -605,7 +667,7 @@
 }
 
 .feature-icon {
-    color: rgba(255, 255, 255, 0.9); /* thin glyphs need more than TextSecondary to read as secondary */
+    color: var(--bl-icon);
 }
 
 .brand-icon {
@@ -622,7 +684,7 @@
 
 /* Placeholder: a touch softer than secondary text. */
 .aw-textbox > [part="input"]::placeholder {
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--bl-placeholder);
 }
 
 /* TextBox side slots: centre icons vertically (theme leaves them top-aligned). */
@@ -768,7 +830,7 @@
 
 .key-cap {
     padding: 1px 5px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid var(--bl-key-edge);
     border-radius: 3px;
     background-color: var(--aw-control);
 }
@@ -877,7 +939,7 @@
     border-style: solid;
     border-color: var(--aw-border);
     border-width: 1px 0;
-    background-color: rgba(0, 0, 0, 0.18);
+    background-color: var(--bl-inset);
 }
 
 .screen-head {
@@ -898,11 +960,11 @@
     text-align: left;
     font-size: 10px;
     line-height: 13px;
-    color: rgba(255, 255, 255, 0.545);
+    color: var(--bl-text-faint);
 }
 
 .screen-summary.screen-problem {
-    color: #e8b86b;
+    color: var(--bl-warning);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1094,7 +1156,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: var(--bl-scrim);
     /* Above the rule page's own stacked layers (the executable search sits at z-index 20). */
     z-index: 1000;
     animation: confirm-fade 150ms ease-out;

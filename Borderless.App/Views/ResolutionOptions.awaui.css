@@ -29,7 +29,7 @@
     margin-top: 2px;
     font-size: 10px;
     line-height: 13px;
-    color: rgba(255, 255, 255, 0.545);
+    color: var(--bl-text-faint);
 }
 
 .res-control {
