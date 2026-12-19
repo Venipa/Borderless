@@ -871,7 +871,13 @@
 }
 
 .screen-options > [part="content"][data-state="open"] {
-    padding: 10px 0 0 0;
+    /* Edge to edge: cancels the card's 14px padding. */
+    margin: 10px -14px 0 -14px;
+    padding: 12px 14px;
+    border-style: solid;
+    border-color: var(--aw-border);
+    border-width: 1px 0;
+    background-color: rgba(0, 0, 0, 0.18);
 }
 
 .screen-head {
