@@ -25,6 +25,9 @@
     --aw-layer-edge: rgba(0, 0, 0, 0.1);             /* CardStrokeColorDefault */
     --bl-flyout: #2c2c2c;                            /* AcrylicInAppFillColorDefault, opaque */
     --bl-flyout-edge: rgba(117, 117, 117, 0.4);      /* SurfaceStrokeColorFlyout */
+    --bl-window: transparent;                        /* Mica */
+    --bl-card: transparent;
+    --bl-list: rgba(58, 58, 58, 0.3);
     --bl-text-faint: rgba(255, 255, 255, 0.545);     /* TextFillColorTertiary */
     --bl-placeholder: rgba(255, 255, 255, 0.72);
     --bl-icon: rgba(255, 255, 255, 0.9);             /* thin glyphs need more than TextSecondary to read as secondary */
@@ -45,10 +48,11 @@
 
 @media (prefers-color-scheme: light) {
     :root:root[data-aw-fluent] {
-        --aw-text: rgba(0, 0, 0, 0.894);
-        --aw-text-muted: rgba(0, 0, 0, 0.606);
+        /* Grey sidebar, light page, white cards. Text is darker than WinUI's: most descriptions are only 10px. */
+        --aw-text: #000000;
+        --aw-text-muted: rgba(0, 0, 0, 0.74);
         --aw-surface: rgba(255, 255, 255, 0.7);
-        --aw-border: rgba(0, 0, 0, 0.08);
+        --aw-border: rgba(0, 0, 0, 0.14);
         --aw-control: rgba(255, 255, 255, 0.7);
         --aw-control-hover: rgba(249, 249, 249, 0.5);
         --aw-control-pressed: rgba(249, 249, 249, 0.3);
@@ -59,20 +63,23 @@
         --aw-disabled-text: rgba(0, 0, 0, 0.361);
         --aw-subtle-hover: rgba(0, 0, 0, 0.037);
         --aw-subtle-pressed: rgba(0, 0, 0, 0.024);
-        --aw-layer: rgba(255, 255, 255, 0.5);
-        --aw-layer-edge: rgba(0, 0, 0, 0.058);
+        --aw-layer: #f7f7f7;
+        --aw-layer-edge: rgba(0, 0, 0, 0.12);
         --bl-flyout: #f9f9f9;
         --bl-flyout-edge: rgba(0, 0, 0, 0.12);
-        --bl-text-faint: rgba(0, 0, 0, 0.58);        /* TextFillColorTertiary is too light for 10px text */
-        --bl-placeholder: rgba(0, 0, 0, 0.606);
-        --bl-icon: rgba(0, 0, 0, 0.75);
+        --bl-window: #e6e6e6;
+        --bl-card: #ffffff;
+        --bl-list: #ffffff;
+        --bl-text-faint: rgba(0, 0, 0, 0.72);
+        --bl-placeholder: rgba(0, 0, 0, 0.68);
+        --bl-icon: rgba(0, 0, 0, 0.85);
         --bl-focus: rgba(0, 0, 0, 0.894);
         --bl-scrollbar: rgba(0, 0, 0, 0.446);
         --bl-button-edge: rgba(0, 0, 0, 0.12);       /* ControlStrokeColorDefault is too faint on a white page */
         --bl-input-line: rgba(0, 0, 0, 0.162);
         --bl-input-active: #ffffff;
         --bl-key-edge: rgba(0, 0, 0, 0.162);
-        --bl-row-line: rgba(0, 0, 0, 0.08);
+        --bl-row-line: rgba(0, 0, 0, 0.1);
         --bl-tick: rgba(0, 0, 0, 0.36);
         --bl-faint: rgba(0, 0, 0, 0.03);
         --bl-inset: rgba(0, 0, 0, 0.04);
@@ -368,6 +375,7 @@
     flex-direction: column;
     border: 1px solid var(--aw-border);
     border-radius: 12px;
+    background-color: var(--bl-card);
     padding: 14px;
     margin-bottom: 10px;
 }

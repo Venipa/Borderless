@@ -28,5 +28,5 @@ public class ThemeColorTests
     }
 
     private static List<string> ColorTokens(string block) =>
-        [.. Regex.Matches(block, @"(--[\w-]+): (#|rgba)").Select(m => m.Groups[1].Value).Order()];
+        [.. Regex.Matches(block, @"(--[\w-]+): (#|rgba|transparent)").Select(m => m.Groups[1].Value).Order()];
 }

@@ -45,7 +45,7 @@
     flex-direction: column;
     border: 1px solid var(--aw-border);
     border-radius: 8px;
-    background-color: var(--aw-layer);
+    background-color: var(--bl-list);
     overflow: hidden;
 }
 
