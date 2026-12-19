@@ -95,6 +95,11 @@ public partial class RuleEditorPage
 
     private async Task OpenPickerAsync(RuleEditorViewModel ed, bool refreshSnapshot)
     {
+        if (ExecutableFile.IsChoosing)
+        {
+            return;
+        }
+
         var version = Interlocked.Increment(ref _openPickerVersion);
         if (refreshSnapshot || ed.AllProcesses.Count == 0)
         {
@@ -122,11 +127,17 @@ public partial class RuleEditorPage
     private static List<PickerRow> ProcessRows(IReadOnlyList<ProcessSuggestion> processes) =>
         [.. processes.Select(p => new PickerRow(PickerRowKind.App, p.ExecutableName, p.WindowTitle, p.Path))];
 
-    // Opens again when the changed name has matches: the list closes while nothing matches.
+    // Opens again after a pick or Escape.
     private static void OnExecChanged(RuleEditorViewModel ed, string name)
     {
         ed.ExecutableName = name;
         ed.OpenProcessPicker();
+    }
+
+    private static void ChooseExecutable(RuleEditorViewModel ed)
+    {
+        ed.CloseProcessPicker();
+        _ = ExecutableFile.ChooseAsync(name => ed.ExecutableName = name);
     }
 
     private void OnExecKey(RuleEditorViewModel ed, KeyEvent e)

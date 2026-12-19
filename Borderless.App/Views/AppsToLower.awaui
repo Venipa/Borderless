@@ -11,7 +11,7 @@
         {
             var rows = Rows();
             <PickerList Rows="@rows" Query="@_query" EmptyText="@EmptyText()" Picked="i => Add(rows[i])"
-                        Footer="@Loc.Get("ChooseExecutable")" FooterPicked="() => _ = ChooseAsync()" Keys="@_keys" />
+                        Footer="@Loc.Get("ChooseExecutable")" FooterPicked="Choose" Keys="@_keys" />
         }
     </div>
     @if (S.LowerApps.Count > 0)

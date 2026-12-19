@@ -32,7 +32,9 @@ public partial class PickerList
     private readonly SmoothWheel _wheel = new();
     private readonly Ref<Element> _box = new();
     private bool _shown;
-    private int _active;
+    // -1: nothing marked, so Enter does not open the file window while there are no rows.
+    private int _active = -1;
+    private int _lastCount;
     private string? _lastQuery;
 
     public IReadOnlyList<PickerRow> Rows { get; set; } = [];
@@ -84,9 +86,15 @@ public partial class PickerList
             }
 
             _lastQuery = Query;
-            _active = 0;
+            _active = -1;
+        }
+        else if (_lastCount != Rows.Count)
+        {
+            // Fewer rows must not move the mark from the last row to the footer.
+            _active = _active == _lastCount ? Rows.Count : Math.Min(_active, Rows.Count - 1);
         }
 
+        _lastCount = Rows.Count;
         _active = Settle(_active);
         ShowWhole();
     }
@@ -144,7 +152,7 @@ public partial class PickerList
                 ScrollToActive();
             }
         }
-        else if (e.Key == "Enter" && _active <= Last)
+        else if (e.Key == "Enter" && _active >= 0 && _active <= Last)
         {
             e.PreventDefault();
             if (_active == Rows.Count)
@@ -170,7 +178,12 @@ public partial class PickerList
     // The nearest line that can be picked.
     private int Settle(int index)
     {
-        index = Math.Clamp(index, 0, Math.Max(0, Last));
+        index = Math.Clamp(index, Rows.Count == 0 ? -1 : 0, Math.Max(0, Last));
+        if (index < 0)
+        {
+            return index;
+        }
+
         while (index < Last && index < Rows.Count && Rows[index].Kind == PickerRowKind.Header)
         {
             index++;

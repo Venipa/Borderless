@@ -256,7 +256,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     public void OpenProcessPicker()
     {
         RefreshFilteredProcesses();
-        IsProcessPickerOpen = FilteredProcesses.Count > 0;
+        IsProcessPickerOpen = true;
     }
 
     public void CloseProcessPicker()
@@ -389,11 +389,6 @@ public sealed partial class RuleEditorViewModel : ObservableObject
                 p.ExecutableName.Contains(filter, StringComparison.OrdinalIgnoreCase)
                 || p.WindowTitle.Contains(filter, StringComparison.OrdinalIgnoreCase)
                 || p.DisplayText.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
-
-        if (IsProcessPickerOpen && FilteredProcesses.Count == 0)
-        {
-            IsProcessPickerOpen = false;
-        }
     }
 
     public bool TryBuild(out ProcessRule? rule)
@@ -601,10 +596,6 @@ public sealed partial class RuleEditorViewModel : ObservableObject
 
             AllProcesses = processes;
             RefreshFilteredProcesses();
-            if (IsProcessPickerOpen)
-            {
-                IsProcessPickerOpen = FilteredProcesses.Count > 0;
-            }
         }).ConfigureAwait(false);
     }
 }

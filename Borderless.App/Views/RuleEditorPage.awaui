@@ -66,7 +66,8 @@
                     @if (ed.IsProcessPickerOpen)
                     {
                         var processes = ed.FilteredProcesses;
-                        <PickerList Rows="@ProcessRows(processes)" Query="@ed.ExecutableName" Picked="i => ed.SelectProcess(processes[i])" Keys="@_pickerKeys" />
+                        <PickerList Rows="@ProcessRows(processes)" Query="@ed.ExecutableName" EmptyText="@Loc.Get("AddAppNone")" Picked="i => ed.SelectProcess(processes[i])"
+                                    Footer="@Loc.Get("ChooseExecutable")" FooterPicked="() => ChooseExecutable(ed)" Keys="@_pickerKeys" />
                     }
                 </div>
 

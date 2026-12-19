@@ -1,5 +1,3 @@
-using System.IO;
-using AwAUI.Platform;
 using AwAUI.Svg;
 using AwAUI.UI;
 using Borderless.App.Localization;
@@ -22,7 +20,6 @@ public partial class AppsToLower
     private IReadOnlyList<AppChoice>? _apps;
     private string _query = string.Empty;
     private bool _open;
-    private bool _choosing;
 
     private static AppSettingsViewModel S => BorderlessApp.MainViewModel.Settings;
 
@@ -55,8 +52,7 @@ public partial class AppsToLower
 
     private void Open()
     {
-        // The field gets the focus back when the file window closes.
-        if (_open || _choosing)
+        if (_open || ExecutableFile.IsChoosing)
         {
             return;
         }
@@ -132,30 +128,9 @@ public partial class AppsToLower
         Invalidate();
     }
 
-    private async Task ChooseAsync()
+    private void Choose()
     {
-        if (_choosing || BorderlessApp.MainWindow?.StorageProvider is not { } storage)
-        {
-            return;
-        }
-
-        _choosing = true;
         Close();
-        try
-        {
-            var file = await storage.OpenFileAsync(new FilePickerOptions
-            {
-                Title = Loc.Get("ChooseExecutable").TrimEnd('…'),
-                FileTypes = { new FilePickerFileType("EXE") { Patterns = { "*.exe" } } }
-            });
-            if (file is not null)
-            {
-                UiDispatch.Post(() => Add(Path.GetFileName(file.Path)));
-            }
-        }
-        finally
-        {
-            UiDispatch.Post(() => _choosing = false);
-        }
+        _ = ExecutableFile.ChooseAsync(Add);
     }
 }
