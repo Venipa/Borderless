@@ -20,75 +20,72 @@
 
 ---
 
-Windows desktop app that keeps games and other windows in borderless (and related) layouts. Match by window title and/or executable, then re-apply styles while Borderless is running — useful when a title already runs borderless, fights chrome, or needs extra input/audio rules.
+Borderless is a Windows app that makes games and other windows borderless. You add a rule per game, by window title or exe, and Borderless applies it whenever that window is open.
 
 <img width="1100" height="720" alt="Rule page for ELDEN RING with video, input, performance and audio options" src="docs/public/app-screenshot-1.png" />
 
 <img width="1100" height="720" alt="Rule list" src="docs/public/app-screenshot-2.png" />
 
-
 ## Features
 
 ### Matching
-- Match by exact window title and/or executable name
-- Optional title **regex**
-- Match condition: **Both** (all filled fields), **And** (title + exe required), or **Or**
-- Live process picker when adding/editing a rule, or choose the exe file
-- Per-rule enable/disable and live status (idle / active / error)
+- By exact window title, exe name, or both
+- Regex for the title
+- Pick from running apps or choose the exe file
+- Turn single rules off, and see which ones are active
 
-### Window & video
-- Force **borderless** chrome (re-asserted if the app restores borders)
-- **Always on top**
-- **Expand / max size** to the current monitor, or to one chosen per rule on a map of your monitors
-- **Custom position and size**
-- **Resolution and refresh rate** of the chosen monitor while the game runs; only modes you tested and kept are used, and your normal one comes back afterwards, also after a crash
-- **Hide the taskbar** on the game's monitor while it is in front
+### Window and video
+- Remove the window frame, and remove it again if the game brings it back
+- Always on top
+- Fill the monitor, or set a custom position and size
+- Choose the monitor per game
+- Change resolution and refresh rate while the game runs. You test a mode once before it is used, and your normal one comes back afterwards, also after a crash
+- Hide the taskbar while the game is in front
 
-### Input & audio
-- **Lock cursor** to the focused window (Alt+Tab releases)
-- **Hide cursor** while focused (Alt+Tab restores)
-- **Remove game menus** (window menu bar) while the rule is active
-- **Game volume**: mute the game or lower it while it is not in front, and optionally set its level while in front; mixer changes made in the background are kept, and levels come back after a crash
-- **Lower other apps** you pick (music, browser) while a game is in front
-- **Process priority and power plan** while a game is in front; a value another program sets meanwhile is left alone
-- **Fades** between the two levels (Short / Medium / Long), starting the moment focus changes
-- **Global hotkeys** (off by default) to switch borderless, cursor lock or game volume for the game in front, or add a rule for it; a short note over the game confirms the change
+### Input and audio
+- Lock the cursor to the game or hide it (Alt+Tab releases it)
+- Remove the game's menu bar
+- Mute or lower the game in the background, and set its volume in front
+- Fade between the two volumes
+- Lower other apps, such as music or a browser, while you play
+
+### Performance
+- Set process priority and power plan while the game is in front. If another program changes them, Borderless leaves them alone
 
 ### App
-- Fluent UI ([AwAUI](https://github.com/AwAUI/AwAUI)), system tray, start with Windows, close to tray
-- **Light and dark mode**, following Windows
-- **Tray menu**: switch single rules, pause all rules, add a rule from the last window
-- **Import / export** rules as a `.json` file
-- **Defaults** page for new-rule presets
-- Optional **GitHub Releases** updater: dialog and/or sidebar hint, download now or install after exit
-- Single native exe (NativeAOT), no .NET runtime needed: portable zip, installer and MSIX
-- UI languages: English, German, Spanish, French, Italian, Portuguese, Japanese, Korean, Polish, Ukrainian, Simplified Chinese, Traditional Chinese
+- Global hotkeys for borderless, cursor lock, game volume and adding a rule (off by default)
+- Tray menu to switch rules, pause all of them or add one from the last window
+- Import and export rules as `.json`
+- Default options for new rules
+- Start with Windows, close to tray
+- Light and dark mode, following Windows
+- Optional updates from GitHub Releases
+- One exe, no .NET runtime needed
+- English, German, Spanish, French, Italian, Portuguese, Japanese, Korean, Polish, Ukrainian, Simplified and Traditional Chinese
 
 ## Docs
 
-User docs: https://borderless.venipa.net/
-
-Source lives in [`docs/`](docs/) (Fumadocs + static GitHub Pages).
+https://borderless.venipa.net (source in [`docs/`](docs/))
 
 ## Install
 
-1. Download the setup from [Releases](https://github.com/Venipa/Borderless/releases/latest).
+Download the setup from [Releases](https://github.com/Venipa/Borderless/releases/latest).
 
 | Asset | Notes |
 | --- | --- |
 | `*-win-x64-setup.exe` | Installer |
 | `*-win-x64.zip` | Portable single exe |
 | `*-win-x64-bundled.zip` | Same as the zip (kept for older updaters) |
-| `*-win-x64.msix` | MSIX. Unsigned unless CI signing secrets are set; sideload / trust publisher cert. |
+| `*-win-x64.msix` | MSIX package. Can be unsigned, and Windows does not install unsigned packages by double-click |
 
-Run as admin so other windows can be restyled.
+Borderless asks for admin rights when it starts. Without them it cannot change games that run as admin.
 
 ## Usage
 
 1. Start Borderless
-2. Add a rule (pick a process or enter title / exe; optional regex and match condition)
-3. Set options (borderless, expand, input, background audio, etc.)
-4. Leave it running; matching windows are re-applied about once per second
+2. Click **+** and pick the game, or type its title or exe
+3. Choose the options and save
+4. Leave Borderless running
 
 Rules and settings are stored in `%LocalAppData%\Borderless\`.
 
@@ -129,15 +126,15 @@ Optional CI MSIX secrets (repo Settings → Secrets):
 | Secret | Purpose |
 | --- | --- |
 | `MSIX_PACKAGE_IDENTITY_NAME` | Package/Identity/Name from Partner Center |
-| `MSIX_PUBLISHER` | Package/Identity/Publisher (`CN=…`) — must match signing cert |
+| `MSIX_PUBLISHER` | Package/Identity/Publisher (`CN=…`), must match the signing cert |
 | `MSIX_PUBLISHER_DISPLAY_NAME` | Package/Properties/PublisherDisplayName |
-| `MSIX_DISPLAY_NAME` | Package/Properties/DisplayName (+ VisualElements) — reserved Store name |
+| `MSIX_DISPLAY_NAME` | Package/Properties/DisplayName (+ VisualElements), the reserved Store name |
 | `MSIX_PFX_BASE64` | Optional signing cert (base64 PFX) |
 | `MSIX_PFX_PASSWORD` | Optional PFX password |
 
-Release MSIX step fails if the identity / display-name secrets are missing. Local unsigned packs use inert `Borderless.Dev` placeholders.
+The MSIX step of a release fails without the identity and display name secrets. Local unsigned packages use `Borderless.Dev` as a placeholder.
 
-Release tags: `vMAJOR.MINOR.PATCH.BUILD` (e.g. `v1.0.0.3`). CI builds them in GitHub Actions.
+Release tags: `vMAJOR.MINOR.PATCH.BUILD` (e.g. `v1.0.0.3`). GitHub Actions builds them.
 
 ## Stack
 
