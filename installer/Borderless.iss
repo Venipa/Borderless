@@ -58,10 +58,6 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "{#MyAppSourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
-[InstallDelete]
-; Wipe previous payload so old .NET runtime DLLs from earlier builds do not linger next to the AOT exe.
-Type: filesandordirs; Name: "{app}\*"
-
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
@@ -94,12 +90,16 @@ begin
   Result := not HasSetupSwitch('/NORUN');
 end;
 
+// The user can choose any folder: only one that is named after the app and has it inside is ours to clear.
+function IsOwnFolder(const Dir: String): Boolean;
+begin
+  Result := (CompareText(ExtractFileName(RemoveBackslash(Dir)), '{#MyAppName}') = 0)
+    and FileExists(AddBackslash(Dir) + '{#MyAppExeName}');
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
-  // Belt-and-suspenders: clear {app} before file copy on upgrade.
-  if CurStep = ssInstall then
-  begin
-    if DirExists(ExpandConstant('{app}')) then
-      DelTree(ExpandConstant('{app}'), False, True, True);
-  end;
+  // Upgrade: old .NET runtime DLLs from earlier builds must not linger next to the AOT exe.
+  if (CurStep = ssInstall) and IsOwnFolder(ExpandConstant('{app}')) then
+    DelTree(ExpandConstant('{app}'), False, True, True);
 end;
