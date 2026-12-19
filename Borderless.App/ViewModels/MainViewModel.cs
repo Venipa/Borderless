@@ -6,6 +6,7 @@ using System.IO;
 using Borderless.App.Helpers;
 using Borderless.App.Localization;
 using Borderless.App.Models;
+using Borderless.App.Native;
 using Borderless.App.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -41,6 +42,13 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private RuleEditorViewModel? _editor;
 
+    /// <summary>All rules paused from the tray; never saved, so a restart resumes.</summary>
+    [ObservableProperty]
+    private bool _isPaused;
+
+    /// <summary>A rule was added, changed, switched or deleted.</summary>
+    public event Action? RulesSaved;
+
     /// <summary>The yes/no question the shell shows over everything (discard changes, delete a rule).</summary>
     [ObservableProperty]
     private PendingConfirm? _prompt;
@@ -49,6 +57,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly record struct NavEntry(AppSection Section, Guid? RuleId, bool IsAdd);
 
     private static readonly NavEntry ListEntry = new(AppSection.Rules, null, false);
+    private static readonly NavEntry AddEntry = new(AppSection.Rules, null, true);
     private readonly Stack<NavEntry> _back = new();
     private readonly Stack<NavEntry> _forward = new();
 
@@ -164,6 +173,8 @@ public sealed partial class MainViewModel : ObservableObject
         }
     }
 
+    partial void OnIsPausedChanged(bool value) => _ruleEngine.IsPaused = value;
+
     partial void OnCurrentSectionChanged(AppSection value)
     {
         OnPropertyChanged(nameof(IsRulesSection));
@@ -197,7 +208,7 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>New rule page; <paramref name="prefill"/> goes to the executable when it ends in .exe, else to the title.</summary>
     public void OpenAddEditor(string? prefill = null, bool pickProcess = false)
     {
-        Go(new NavEntry(AppSection.Rules, null, true));
+        Go(AddEntry);
         if (Editor is not { } editor)
         {
             return;
@@ -229,6 +240,149 @@ public sealed partial class MainViewModel : ObservableObject
 
     public void OpenEditEditor(ProcessRule rule) => Go(new NavEntry(AppSection.Rules, rule.Id, false));
 
+    /// <summary>The page of the rule that matches this window, or a new unsaved rule filled in for it.</summary>
+    public void OpenRuleFor(AppWindow window)
+    {
+        Prompt = null;
+        if (RuleEngineService.FindRule(Rules, window.Title, window.ExecutableName) is { } rule)
+        {
+            OpenEditEditor(rule);
+            return;
+        }
+
+        Guard(() =>
+        {
+            if (CurrentEntry != AddEntry)
+            {
+                _back.Push(CurrentEntry);
+                _forward.Clear();
+            }
+
+            Show(AddEntry);
+            Editor!.WindowTitle = window.Title;
+            Editor.ExecutableName = window.ExecutableName;
+        });
+    }
+
+    /// <summary>Flips one option of the rule for this window and saves it; returns the text to show.</summary>
+    public string ToggleFor(AppWindow? window, HotkeyAction action)
+    {
+        if (IsPaused)
+        {
+            return Loc.Get("RulesPaused");
+        }
+
+        if (window is not { } w || RuleEngineService.FindRule(Rules, w.Title, w.ExecutableName) is not { } rule)
+        {
+            return Loc.Get("NoteNoRule");
+        }
+
+        if (!rule.IsEnabled)
+        {
+            return Loc.Get("NoteRuleOff");
+        }
+
+        var on = action switch
+        {
+            HotkeyAction.Borderless => rule.IsBorderless = !rule.IsBorderless,
+            HotkeyAction.CursorLock => rule.LockCursor = !rule.LockCursor,
+            _ => rule.MuteInBackground = !rule.MuteInBackground
+        };
+        OnRuleSwitched(rule);
+        return Loc.Get($"Note{action}{(on ? "On" : "Off")}");
+    }
+
+    public void ToggleRule(Guid ruleId)
+    {
+        if (Rules.FirstOrDefault(r => r.Id == ruleId) is { } rule)
+        {
+            rule.IsEnabled = !rule.IsEnabled;
+            OnRuleSwitched(rule);
+        }
+    }
+
+    private void OnRuleSwitched(ProcessRule rule)
+    {
+        if (Editor?.RuleId == rule.Id)
+        {
+            Editor.ApplySavedSwitches(rule);
+        }
+
+        PersistAsync();
+        _ruleEngine.ApplyNow();
+        UiRefresh.Request();
+    }
+
+    /// <summary>Asks what to do with the rules of a file, then adds them.</summary>
+    public void RequestImport(string json)
+    {
+        if (RuleImport.Parse(json) is not { } imported)
+        {
+            MessageDialog.Error(Loc.Get("ImportInvalid"), AppMetadata.Product);
+            return;
+        }
+
+        if (imported.Count == 0)
+        {
+            MessageDialog.Warning(Loc.Get("ImportEmpty"), AppMetadata.Product);
+            return;
+        }
+
+        var same = imported.Count(i => Rules.Any(r => r.HasSameMatchKey(i)));
+        var added = imported.Count - same;
+        var title = Loc.Plural("ImportTitle", imported.Count);
+        var text = string.Join(' ', new[]
+        {
+            added > 0 ? Loc.Plural("ImportNew", added) : null,
+            same > 0 ? Loc.Plural("ImportSame", same) : null
+        }.OfType<string>());
+        Prompt = same == 0
+            ? new PendingConfirm(title, text, Loc.Get("ImportConfirm"), Loc.Get("Cancel"), () => Import(imported, replace: false))
+            : new PendingConfirm(title, text, Loc.Format("ImportReplace", same), Loc.Get("Cancel"), () => Import(imported, replace: true))
+            {
+                // With nothing new, keeping mine is the same as Cancel.
+                AltLabel = added > 0 ? Loc.Get("ImportKeep") : null,
+                OnAlt = () => Import(imported, replace: false)
+            };
+    }
+
+    private void Import(List<ProcessRule> imported, bool replace)
+    {
+        var replacesOpenRule = replace
+            && Rules.FirstOrDefault(r => r.Id == Editor?.RuleId) is { } open
+            && imported.Exists(open.HasSameMatchKey);
+        if (!replacesOpenRule)
+        {
+            Merge();
+            return;
+        }
+
+        Guard(() =>
+        {
+            Merge();
+            Show(CurrentEntry);
+        });
+
+        void Merge()
+        {
+            var merged = RuleImport.Merge(Rules, imported, replace);
+            for (var i = 0; i < merged.Count; i++)
+            {
+                if (i >= Rules.Count)
+                {
+                    Rules.Add(merged[i]);
+                }
+                else if (Rules[i] != merged[i])
+                {
+                    merged[i].LiveStatus = Rules[i].LiveStatus;
+                    Rules[i] = merged[i];
+                }
+            }
+
+            PersistAsync();
+        }
+    }
+
     public void GoBack() => Step(_back, _forward);
 
     public void GoForward() => Step(_forward, _back);
@@ -251,6 +405,13 @@ public sealed partial class MainViewModel : ObservableObject
         var prompt = Prompt;
         Prompt = null;
         prompt?.OnConfirm();
+    }
+
+    public void AcceptPromptAlt()
+    {
+        var prompt = Prompt;
+        Prompt = null;
+        prompt?.OnAlt?.Invoke();
     }
 
     public void DismissPrompt() => Prompt = null;
@@ -281,7 +442,7 @@ public sealed partial class MainViewModel : ObservableObject
     private NavEntry CurrentEntry =>
         Editor is null ? new NavEntry(CurrentSection, null, false)
         : Rules.Any(r => r.Id == Editor.RuleId) ? new NavEntry(AppSection.Rules, Editor.RuleId, false)
-        : new NavEntry(AppSection.Rules, null, true);
+        : AddEntry;
 
     private void Go(NavEntry target)
     {
@@ -439,6 +600,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         var snapshot = Rules.ToList();
         _lastSave = _lastSave.ContinueWith(_ => _ruleStore.Save(snapshot), TaskScheduler.Default);
+        RulesSaved?.Invoke();
     }
 
     /// <summary>Blocks until queued rule saves are on disk (app exit).</summary>
@@ -481,4 +643,10 @@ public sealed partial class MainViewModel : ObservableObject
 }
 
 /// <summary>A confirmation shown by the shell; <see cref="OnConfirm"/> runs when the user accepts.</summary>
-public sealed record PendingConfirm(string Title, string Text, string ConfirmLabel, string CancelLabel, Action OnConfirm);
+public sealed record PendingConfirm(string Title, string Text, string ConfirmLabel, string CancelLabel, Action OnConfirm)
+{
+    /// <summary>Optional second way to say yes, shown between the two buttons.</summary>
+    public string? AltLabel { get; init; }
+
+    public Action? OnAlt { get; init; }
+}

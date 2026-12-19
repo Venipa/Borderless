@@ -7,6 +7,7 @@ using AwAUI.Themes.Fluent;
 using AwAUI.UI;
 using Borderless.App.Helpers;
 using Borderless.App.Localization;
+using Borderless.App.Models;
 using Borderless.App.Native;
 using Borderless.App.Services;
 using Borderless.App.Services.Migrations;
@@ -52,7 +53,7 @@ public sealed class BorderlessApp : Application
     private DesktopApplicationLifetime? _desktop;
     private Window? _mainWindow;
     private TrayIcon? _tray;
-    private NativeMenuItem? _trayToggleItem;
+    private HotkeyService? _hotkeys;
     private RuleEngineService? _ruleEngine;
     private bool _quitting;
 
@@ -111,9 +112,22 @@ public sealed class BorderlessApp : Application
             {
                 ApplyFade();
             }
+            else if (e.PropertyName is nameof(AppSettingsViewModel.HotkeysEnabled) or nameof(AppSettingsViewModel.RecordingHotkey))
+            {
+                ApplyHotkeys();
+            }
         };
         _ruleEngine = new RuleEngineService(new WindowStyleService(), audio, new InputCaptureService());
         MainViewModel = new MainViewModel(ruleStore, _ruleEngine, ProcessCatalog, settings);
+        MainViewModel.RulesSaved += RefreshTray;
+        MainViewModel.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(ViewModels.MainViewModel.IsPaused))
+            {
+                RefreshTray();
+            }
+        };
+        _ruleEngine.LastWindowChanged += RefreshTray;
         UiRefresh.Watch(MainViewModel);
         UiRefresh.Watch(Loc.Source);
 
@@ -135,6 +149,7 @@ public sealed class BorderlessApp : Application
         };
         _mainWindow.NonClientHitTest = ResizeEdgeAt;
         _mainWindow.ClosingRequested += OnMainWindowClosingRequested;
+        _mainWindow.Deactivated += _ => MainViewModel.Settings.RecordingHotkey = null;
         _mainWindow.Opened += opened =>
         {
             Native.FramePacing.Active = true;
@@ -142,7 +157,7 @@ public sealed class BorderlessApp : Application
             {
                 _mainWindow.Hide();
             Native.FramePacing.Active = false;
-                RefreshTrayToggle();
+                RefreshTray();
             }
 
             _ = MainViewModel.Settings.CheckForUpdatesOnStartupAsync();
@@ -154,7 +169,7 @@ public sealed class BorderlessApp : Application
                 _mainWindow.Title = Loc.Get("AppTitle");
             }
 
-            RefreshTrayToggle();
+            RefreshTray();
         };
         desktop.MainWindow = _mainWindow;
     }
@@ -162,6 +177,7 @@ public sealed class BorderlessApp : Application
     public override void OnExit(int exitCode)
     {
         _tray?.Dispose();
+        _hotkeys?.Dispose();
         if (MainViewModel is not null)
         {
             MainViewModel.Settings.FlushSave();
@@ -186,6 +202,12 @@ public sealed class BorderlessApp : Application
     internal static void OnHostReady(PlatformBackend platform)
     {
         UiDispatch.Attach(platform.Dispatcher);
+        if (_current is { _hotkeys: null } starting && platform.GetService<GlobalHotKeyService>() is { } hotkeys)
+        {
+            starting._hotkeys = new HotkeyService(hotkeys, starting.OnHotkey);
+            starting.ApplyHotkeys();
+        }
+
         if (_current is not { _tray: null } app || platform.GetService<TrayIconProvider>() is not { } trayProvider)
         {
             return;
@@ -217,7 +239,7 @@ public sealed class BorderlessApp : Application
         {
             window.Hide();
             Native.FramePacing.Active = false;
-            _current.RefreshTrayToggle();
+            _current.RefreshTray();
             return;
         }
 
@@ -235,20 +257,46 @@ public sealed class BorderlessApp : Application
 
     private void CreateTray(TrayIconProvider provider)
     {
-        _trayToggleItem = new NativeMenuItem(string.Empty, ToggleWindowVisibility);
-        var menu = new NativeMenu();
-        menu.Items.Add(_trayToggleItem);
-        menu.Items.Add(NativeMenuItem.Separator());
-        menu.Items.Add(new NativeMenuItem(Loc.Get("TrayQuit"), Shutdown));
-
         _tray = provider.Create();
         _tray.Icon = LoadIcon("Borderless.Iconx24.png");
-        _tray.ToolTip = Loc.Get("AppTitle");
         _tray.ClickBehavior = TrayIconClickBehavior.ClickOpensActionRightClickOpensMenu;
-        _tray.Menu = menu;
         _tray.Clicked += ToggleWindowVisibility;
         _tray.IsVisible = true;
-        RefreshTrayToggle();
+        RefreshTray();
+    }
+
+    private void ApplyHotkeys()
+    {
+        var settings = MainViewModel.Settings;
+        settings.RefusedHotkeys = _hotkeys?.Apply(
+            from action in Enum.GetValues<HotkeyAction>()
+            let keys = settings.GetHotkey(action)
+            where settings.HotkeysEnabled && settings.RecordingHotkey is null && keys is not null
+            select (action, keys.Value)) ?? [];
+    }
+
+    private void OnHotkey(HotkeyAction action)
+    {
+        var hwnd = NativeMethods.GetForegroundWindow();
+        var window = RuleEngineService.ReadAppWindow(hwnd);
+        if (action != HotkeyAction.AddRule)
+        {
+            NoteWindow.Show(hwnd, MainViewModel.ToggleFor(window, action), window?.Title ?? NativeMethods.ReadTitle(hwnd));
+        }
+        else if (window is { } w && !RuleEngineService.IsShellWindow(NativeMethods.ReadClassName(hwnd), w.ExecutableName))
+        {
+            AddRuleFor(w);
+        }
+        else
+        {
+            NoteWindow.Show(hwnd, Loc.Get("NoteNoWindow"), null);
+        }
+    }
+
+    private void AddRuleFor(AppWindow window)
+    {
+        MainViewModel.OpenRuleFor(window);
+        RestoreFromHidden();
     }
 
     private void OnMainWindowClosingRequested(WindowClosingEventArgs e)
@@ -262,7 +310,7 @@ public sealed class BorderlessApp : Application
         e.Cancel = true;
         _mainWindow?.Hide();
         Native.FramePacing.Active = false;
-        RefreshTrayToggle();
+        RefreshTray();
     }
 
     private void ToggleWindowVisibility()
@@ -271,7 +319,7 @@ public sealed class BorderlessApp : Application
         {
             _mainWindow.Hide();
             Native.FramePacing.Active = false;
-            RefreshTrayToggle();
+            RefreshTray();
             return;
         }
 
@@ -294,25 +342,43 @@ public sealed class BorderlessApp : Application
             NativeMethods.SetForegroundWindow(MainWindowHandle);
         }
 
-        RefreshTrayToggle();
+        RefreshTray();
         UiRefresh.Request();
     }
 
-    private void RefreshTrayToggle()
+    // The tray reads the menu each time it opens, so a new model is enough.
+    private void RefreshTray()
     {
-        if (_trayToggleItem is null || _tray is null)
+        if (_tray is null || _ruleEngine is null)
         {
             return;
         }
 
-        _trayToggleItem.Text = _mainWindow is { IsVisible: true } ? Loc.Get("TrayHide") : Loc.Get("TrayShow");
-        if (_tray.Menu is { } menu)
+        var rules = new NativeMenu();
+        foreach (var rule in MainViewModel.Rules)
         {
-            menu.Items[^1].Text = Loc.Get("TrayQuit");
-            menu.NotifyChanged();
+            var id = rule.Id;
+            // & marks an access key in Windows menus.
+            rules.Items.Add(new NativeMenuItem(rule.DisplayName.Replace("&", "&&"), () => MainViewModel.ToggleRule(id)) { IsChecked = rule.IsEnabled });
         }
 
+        var menu = new NativeMenu();
+        menu.Items.Add(new NativeMenuItem(Loc.Get("NavRules")) { Submenu = rules, IsEnabled = rules.Items.Count > 0 });
+        menu.Items.Add(new NativeMenuItem(Loc.Get("TrayAddRule"), AddRuleFromLastWindow) { IsEnabled = _ruleEngine.LastWindow != 0 });
+        menu.Items.Add(new NativeMenuItem(Loc.Get(MainViewModel.IsPaused ? "TrayResume" : "TrayPause"), () => MainViewModel.IsPaused = !MainViewModel.IsPaused));
+        menu.Items.Add(NativeMenuItem.Separator());
+        menu.Items.Add(new NativeMenuItem(Loc.Get(_mainWindow is { IsVisible: true } ? "TrayHide" : "TrayShow"), ToggleWindowVisibility));
+        menu.Items.Add(new NativeMenuItem(Loc.Get("TrayQuit"), Shutdown));
+        _tray.Menu = menu;
         _tray.ToolTip = Loc.Get("AppTitle");
+    }
+
+    private void AddRuleFromLastWindow()
+    {
+        if (RuleEngineService.ReadAppWindow(_ruleEngine!.LastWindow) is { } window)
+        {
+            AddRuleFor(window);
+        }
     }
 
     // Decorations.None has no native frame, so the outer edge acts as the resize border (AwAUI ignores it while maximized).

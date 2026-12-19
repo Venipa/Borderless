@@ -761,6 +761,33 @@
     color: var(--aw-accent-text);
 }
 
+/* Hotkey boxes: a button that shows key caps. */
+.key-box {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 8px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+}
+
+.aw-button.key-box.key-box-recording {
+    border-color: var(--aw-accent);
+}
+
+.key-cap {
+    padding: 1px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 3px;
+    background-color: var(--aw-control);
+}
+
+.key-none {
+    color: var(--aw-text-muted);
+}
+
 .vol-slider {
     width: 100%;
 }

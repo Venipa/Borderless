@@ -191,4 +191,48 @@
   <data name="InFrontLabel" xml:space="preserve"><value>Au premier plan</value></data>
   <data name="GameVolumeHint" xml:space="preserve"><value>Au premier plan pendant que tu joues, réduit quand le jeu n’y est pas.</value></data>
   <data name="LiveLevelTooltip" xml:space="preserve"><value>Niveau actuel de {0}</value></data>
+  <data name="HotkeysGroup" xml:space="preserve"><value>Raccourcis clavier</value></data>
+  <data name="HotkeysEnabled" xml:space="preserve"><value>Raccourcis globaux</value></data>
+  <data name="HotkeysEnabledHint" xml:space="preserve"><value>Fonctionnent quand un jeu est au premier plan.</value></data>
+  <data name="HotkeyAddRule" xml:space="preserve"><value>Ajouter une règle pour la fenêtre au premier plan</value></data>
+  <data name="HotkeyBorderless" xml:space="preserve"><value>Sans bordure activé / désactivé</value></data>
+  <data name="HotkeyCursorLock" xml:space="preserve"><value>Verrouillage du curseur activé / désactivé</value></data>
+  <data name="HotkeyGameVolume" xml:space="preserve"><value>Volume du jeu activé / désactivé</value></data>
+  <data name="HotkeyNotSet" xml:space="preserve"><value>Non défini</value></data>
+  <data name="HotkeyRecording" xml:space="preserve"><value>Appuie sur les touches…</value></data>
+  <data name="HotkeyRefused" xml:space="preserve"><value>Un autre programme utilise déjà cette combinaison.</value></data>
+  <data name="HotkeyDuplicate" xml:space="preserve"><value>Déjà utilisé pour « {0} ».</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Ajoute Ctrl, Alt ou Win.</value></data>
+  <data name="NoteBorderlessOn" xml:space="preserve"><value>Sans bordure activé</value></data>
+  <data name="NoteBorderlessOff" xml:space="preserve"><value>Sans bordure désactivé</value></data>
+  <data name="NoteCursorLockOn" xml:space="preserve"><value>Verrouillage du curseur activé</value></data>
+  <data name="NoteCursorLockOff" xml:space="preserve"><value>Verrouillage du curseur désactivé</value></data>
+  <data name="NoteGameVolumeOn" xml:space="preserve"><value>Volume du jeu activé</value></data>
+  <data name="NoteGameVolumeOff" xml:space="preserve"><value>Volume du jeu désactivé</value></data>
+  <data name="NoteNoRule" xml:space="preserve"><value>Aucune règle pour cette fenêtre</value></data>
+  <data name="NoteRuleOff" xml:space="preserve"><value>La règle est désactivée</value></data>
+  <data name="NoteNoWindow" xml:space="preserve"><value>Aucune fenêtre d’app au premier plan</value></data>
+  <data name="TrayAddRule" xml:space="preserve"><value>Ajouter une règle pour la dernière fenêtre…</value></data>
+  <data name="TrayPause" xml:space="preserve"><value>Suspendre toutes les règles</value></data>
+  <data name="TrayResume" xml:space="preserve"><value>Reprendre les règles</value></data>
+  <data name="RulesPaused" xml:space="preserve"><value>Les règles sont suspendues.</value></data>
+  <data name="RulesResume" xml:space="preserve"><value>Reprendre</value></data>
+  <data name="RulesBackupLabel" xml:space="preserve"><value>Sauvegarder ou transférer tes règles</value></data>
+  <data name="RuleCount" xml:space="preserve"><value>{0} règles</value></data>
+  <data name="RuleCountOne" xml:space="preserve"><value>{0} règle</value></data>
+  <data name="ImportButton" xml:space="preserve"><value>Importer…</value></data>
+  <data name="ExportButton" xml:space="preserve"><value>Exporter…</value></data>
+  <data name="ImportTitle" xml:space="preserve"><value>Importer {0} règles ?</value></data>
+  <data name="ImportTitleOne" xml:space="preserve"><value>Importer {0} règle ?</value></data>
+  <data name="ImportNew" xml:space="preserve"><value>{0} sont nouvelles.</value></data>
+  <data name="ImportNewOne" xml:space="preserve"><value>{0} est nouvelle.</value></data>
+  <data name="ImportSame" xml:space="preserve"><value>{0} correspondent à des règles que tu as déjà.</value></data>
+  <data name="ImportSameOne" xml:space="preserve"><value>{0} correspond à une règle que tu as déjà.</value></data>
+  <data name="ImportConfirm" xml:space="preserve"><value>Importer</value></data>
+  <data name="ImportKeep" xml:space="preserve"><value>Garder les miennes</value></data>
+  <data name="ImportReplace" xml:space="preserve"><value>Remplacer {0}</value></data>
+  <data name="ImportInvalid" xml:space="preserve"><value>Ce fichier n’est pas une liste de règles Borderless.</value></data>
+  <data name="ImportEmpty" xml:space="preserve"><value>Ce fichier ne contient aucune règle.</value></data>
+  <data name="ImportFailed" xml:space="preserve"><value>Impossible de lire le fichier : {0}</value></data>
+  <data name="ExportFailed" xml:space="preserve"><value>Impossible d’écrire le fichier : {0}</value></data>
 </root>

@@ -2,6 +2,24 @@
     position: relative;
 }
 
+.paused-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 24px 0 24px;
+    padding: 8px 8px 8px 14px;
+    border: 1px solid var(--aw-border);
+    border-radius: 8px;
+    background-color: var(--aw-surface);
+    flex-shrink: 0;
+}
+
+.paused-text {
+    flex: 1;
+    font-size: 14px;
+}
+
 .rules-body {
     flex: 1;
     min-height: 0;

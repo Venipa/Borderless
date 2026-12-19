@@ -1,0 +1,33 @@
+.hkr {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-height: 30px;
+    margin-bottom: 12px;
+}
+
+.hkr:last-child {
+    margin-bottom: 0;
+}
+
+.hkr-disabled {
+    opacity: 0.5;
+}
+
+.hkr-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hkr-title {
+    font-size: 14px;
+}
+
+.hkr-box {
+    display: flex;
+    flex-shrink: 0;
+}

@@ -91,6 +91,26 @@ internal static class NativeMethods
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     public static extern int GetWindowText(IntPtr hWnd, StringBuilder lpString, int nMaxCount);
 
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    public static extern int GetClassName(IntPtr hWnd, StringBuilder lpClassName, int nMaxCount);
+
+    public static string ReadTitle(IntPtr hwnd)
+    {
+        var buffer = new StringBuilder(512);
+        _ = GetWindowText(hwnd, buffer, buffer.Capacity);
+        return buffer.ToString().Trim();
+    }
+
+    public static string ReadClassName(IntPtr hwnd)
+    {
+        var buffer = new StringBuilder(256);
+        _ = GetClassName(hwnd, buffer, buffer.Capacity);
+        return buffer.ToString();
+    }
+
+    [DllImport("user32.dll")]
+    public static extern short GetKeyState(int virtualKey);
+
     [DllImport("user32.dll")]
     public static extern bool IsWindowVisible(IntPtr hWnd);
 

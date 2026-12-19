@@ -77,6 +77,10 @@
                     <text class="confirm-text">@prompt.Text</text>
                     <div class="confirm-actions">
                         <Button Class="confirm-btn" @onclick="() => Vm.DismissPrompt()">@prompt.CancelLabel</Button>
+                        @if (prompt.AltLabel is { } alt)
+                        {
+                            <Button Class="confirm-btn" @onclick="() => Vm.AcceptPromptAlt()">@alt</Button>
+                        }
                         <Button Class="confirm-btn" IsAccent="true" @onclick="() => Vm.AcceptPrompt()">@prompt.ConfirmLabel</Button>
                     </div>
                 </div>

@@ -67,6 +67,17 @@ public sealed class AppSettings
     public bool FadeVolume { get; set; } = true;
 
     public FadeSpeed FadeSpeed { get; set; } = FadeSpeed.Medium;
+
+    public bool HotkeysEnabled { get; set; }
+
+    // Key combinations; empty = not set.
+    public string HotkeyAddRule { get; set; } = "Ctrl+Alt+N";
+
+    public string HotkeyBorderless { get; set; } = "Ctrl+Alt+B";
+
+    public string HotkeyCursorLock { get; set; } = "Ctrl+Alt+L";
+
+    public string HotkeyGameVolume { get; set; } = "Ctrl+Alt+V";
 }
 
 public enum FadeSpeed

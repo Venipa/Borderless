@@ -48,9 +48,12 @@ Windows desktop app that keeps games and other windows in borderless (and relate
 - **Remove game menus** (window menu bar) while the rule is active
 - **Game volume**: mute the game or lower it while it is not in front, and optionally set its level while in front; mixer changes made in the background are kept, and levels come back after a crash
 - **Fades** between the two levels (Short / Medium / Long), starting the moment focus changes
+- **Global hotkeys** (off by default) to switch borderless, cursor lock or game volume for the game in front, or add a rule for it; a short note over the game confirms the change
 
 ### App
 - Fluent UI ([AwAUI](https://github.com/AwAUI/AwAUI)), system tray, start with Windows, close to tray
+- **Tray menu**: switch single rules, pause all rules, add a rule from the last window
+- **Import / export** rules as a `.json` file
 - **Defaults** page for new-rule presets
 - Optional **GitHub Releases** updater: dialog and/or sidebar hint, download now or install after exit
 - Single native exe (NativeAOT), no .NET runtime needed: portable zip, installer and MSIX

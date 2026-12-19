@@ -29,6 +29,9 @@ public static class Loc
         return string.Format(CultureInfo.CurrentUICulture, Get(key), args);
     }
 
+    /// <summary>Text with a count: the "One" variant of the key for 1. Polish and Ukrainian texts avoid counted nouns.</summary>
+    public static string Plural(string key, int count) => Format(count == 1 ? key + "One" : key, count);
+
     public static void NotifyChanged() => Source.Notify();
 }
 

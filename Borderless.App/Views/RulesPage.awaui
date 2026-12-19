@@ -2,6 +2,14 @@
     <text class="page-title">@Loc.Get("ProcessRulesTitle")</text>
     <text class="page-caption">@Loc.Get("ProcessRulesSubtitle")</text>
 
+    @if (Vm.IsPaused)
+    {
+        <div class="paused-bar">
+            <text class="paused-text">@Loc.Get("RulesPaused")</text>
+            <Button IsAccent="true" @onclick="() => Vm.IsPaused = false">@Loc.Get("RulesResume")</Button>
+        </div>
+    }
+
     @if (Vm.HasRules)
     {
         <TextBox Class="rules-search"

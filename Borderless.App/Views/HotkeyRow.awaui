@@ -1,0 +1,12 @@
+<div class="@(S.HotkeysEnabled ? "hkr" : "hkr hkr-disabled")">
+    <div class="hkr-text">
+        <text class="hkr-title">@Title</text>
+        @if (Problem is { } problem)
+        {
+            <text class="muted">@problem</text>
+        }
+    </div>
+    <div class="hkr-box" @onfocusout="Stop">
+        <Button Class="@(IsRecording ? "key-box key-box-recording" : "key-box")" IsEnabled="@S.HotkeysEnabled" AriaLabel="@($"{Title}: {KeysText}")" @onclick="Start">@Keys()</Button>
+    </div>
+</div>

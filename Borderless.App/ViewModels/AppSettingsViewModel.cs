@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using AwAUI.Platform;
 using Borderless.App.Helpers;
 using Borderless.App.Localization;
 using Borderless.App.Models;
@@ -87,6 +88,19 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     private FadeSpeed _fadeSpeed = FadeSpeed.Medium;
 
     [ObservableProperty]
+    private bool _hotkeysEnabled;
+
+    /// <summary>The action whose key box is recording; no hotkey is registered meanwhile, so all can be recorded.</summary>
+    [ObservableProperty]
+    private HotkeyAction? _recordingHotkey;
+
+    // By HotkeyAction; null = not set.
+    private readonly GlobalHotKeyGesture?[] _hotkeys;
+
+    /// <summary>Actions whose combination Windows refused because another program has it.</summary>
+    public HashSet<HotkeyAction> RefusedHotkeys { get; set; } = [];
+
+    [ObservableProperty]
     private bool _isCheckingForUpdates;
 
     [ObservableProperty]
@@ -152,6 +166,14 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         ShowUpdateDialog = settings.ShowUpdateDialog ?? true;
         FadeVolume = settings.FadeVolume;
         FadeSpeed = settings.FadeSpeed;
+        HotkeysEnabled = settings.HotkeysEnabled;
+        _hotkeys =
+        [
+            HotkeyText.Parse(settings.HotkeyAddRule),
+            HotkeyText.Parse(settings.HotkeyBorderless),
+            HotkeyText.Parse(settings.HotkeyCursorLock),
+            HotkeyText.Parse(settings.HotkeyGameVolume)
+        ];
         _suppressSave = false;
 
         _startup.Apply(StartOnStartup);
@@ -185,6 +207,19 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         RemoveGameMenus = DefaultRemoveGameMenus,
         IsEnabled = DefaultIsEnabled
     };
+
+    public GlobalHotKeyGesture? GetHotkey(HotkeyAction action) => _hotkeys[(int)action];
+
+    /// <summary>The other action that already uses these keys, if any.</summary>
+    public HotkeyAction? FindHotkeyOwner(HotkeyAction action, GlobalHotKeyGesture keys) =>
+        Enum.GetValues<HotkeyAction>().Where(a => a != action && GetHotkey(a) == keys).Select(a => (HotkeyAction?)a).FirstOrDefault();
+
+    /// <summary>Takes effect when recording ends.</summary>
+    public void SetHotkey(HotkeyAction action, GlobalHotKeyGesture? keys)
+    {
+        _hotkeys[(int)action] = keys;
+        ScheduleSave();
+    }
 
     public void Dispose()
     {
@@ -506,6 +541,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     partial void OnShowUpdateDialogChanged(bool value) => ScheduleSave();
     partial void OnFadeVolumeChanged(bool value) => ScheduleSave();
     partial void OnFadeSpeedChanged(FadeSpeed value) => ScheduleSave();
+    partial void OnHotkeysEnabledChanged(bool value) => ScheduleSave();
 
     private void ScheduleSave()
     {
@@ -578,6 +614,11 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         AutoUpdateWithoutConfirmation = AutoUpdateWithoutConfirmation,
         ShowUpdateDialog = ShowUpdateDialog,
         FadeVolume = FadeVolume,
-        FadeSpeed = FadeSpeed
+        FadeSpeed = FadeSpeed,
+        HotkeysEnabled = HotkeysEnabled,
+        HotkeyAddRule = HotkeyText.Format(GetHotkey(HotkeyAction.AddRule)),
+        HotkeyBorderless = HotkeyText.Format(GetHotkey(HotkeyAction.Borderless)),
+        HotkeyCursorLock = HotkeyText.Format(GetHotkey(HotkeyAction.CursorLock)),
+        HotkeyGameVolume = HotkeyText.Format(GetHotkey(HotkeyAction.GameVolume))
     };
 }

@@ -25,6 +25,9 @@ public sealed class RuleEngineService : IDisposable
     private readonly HashSet<int> _muteTrackedPids = [];
     private List<WindowMatch> _lastMatches = [];
     private int _tickRunning;
+    private int _tickAgain;
+    private bool _paused;
+    private nint _lastWindow;
     private bool _disposed;
 
     // Rooted here: Windows calls it until UnhookWinEvent.
@@ -39,6 +42,12 @@ public sealed class RuleEngineService : IDisposable
 
     /// <summary>Fired on the UI thread when the user changed a lowered game's level in the mixer: the rules that lowered it and the new percent.</summary>
     public event Action<IReadOnlyList<Guid>, int>? BackgroundVolumeLearned;
+
+    /// <summary>Fired on the UI thread when <see cref="LastWindow"/> becomes available or goes away.</summary>
+    public event Action? LastWindowChanged;
+
+    /// <summary>The last app window that was in front, not Borderless or the Windows shell; 0 when there is none or it has closed.</summary>
+    public nint LastWindow => _lastWindow;
 
     public RuleEngineService(
         WindowStyleService windowStyleService,
@@ -62,6 +71,60 @@ public sealed class RuleEngineService : IDisposable
             _rules = enabled;
         }
     }
+
+    /// <summary>
+    /// Pausing frees the cursor and puts volumes back; window styles and menus stay as they are. Call on the UI thread.
+    /// </summary>
+    public bool IsPaused
+    {
+        get => _paused;
+        set
+        {
+            _paused = value;
+            if (!value)
+            {
+                ApplyNow();
+                return;
+            }
+
+            _inputCaptureService.SyncActiveWindows(_lastMatches.Select(m => m.Hwnd).ToHashSet(), 0, false, false);
+            ClearMuteTracking();
+            RuleStatusesChanged?.Invoke(new Dictionary<Guid, RuleLiveStatus>());
+        }
+    }
+
+    /// <summary>Applies the rules now instead of on the next tick. Call on the UI thread.</summary>
+    public void ApplyNow()
+    {
+        Volatile.Write(ref _tickAgain, 1);
+        QueueTick();
+    }
+
+    /// <summary>The rule for a window: the one the engine applies, else a disabled one that would match.</summary>
+    internal static ProcessRule? FindRule(IReadOnlyCollection<ProcessRule> rules, string title, string? executableName) =>
+        rules.FirstOrDefault(r => r.IsEnabled && r.Matches(title, executableName))
+        ?? rules.FirstOrDefault(r => r.Matches(title, executableName));
+
+    /// <summary>Title and executable of a window rules can apply to, else null.</summary>
+    internal static AppWindow? ReadAppWindow(nint hwnd)
+    {
+        if (!IsTopLevelAppWindow(hwnd) || NativeMethods.ReadTitle(hwnd) is not { Length: > 0 } title)
+        {
+            return null;
+        }
+
+        NativeMethods.GetWindowThreadProcessId(hwnd, out var pid);
+        return (int)pid == Environment.ProcessId
+            ? null
+            : new AppWindow(title, NativeMethods.TryGetProcessFileName((int)pid) ?? string.Empty);
+    }
+
+    /// <summary>Taskbar, desktop, tray overflow, Alt+Tab, Start, search and the other shell panels.</summary>
+    internal static bool IsShellWindow(string className, string executableName) =>
+        className is "Shell_TrayWnd" or "Shell_SecondaryTrayWnd" or "NotifyIconOverflowWindow" or "TopLevelWindowForOverflowXamlIsland"
+            or "Progman" or "WorkerW" or "XamlExplorerHostIslandWindow" or "MultitaskingViewFrame" or "TaskSwitcherWnd" or "ForegroundStaging"
+        || executableName.ToLowerInvariant() is "startmenuexperiencehost.exe" or "searchhost.exe" or "searchapp.exe"
+            or "shellexperiencehost.exe" or "shellhost.exe" or "textinputhost.exe" or "lockapp.exe";
 
     /// <summary>Process id the rule matched on the last tick, if any.</summary>
     public int? FindProcess(Guid ruleId) =>
@@ -103,12 +166,24 @@ public sealed class RuleEngineService : IDisposable
 
     private void QueueTick()
     {
-        if (Interlocked.Exchange(ref _tickRunning, 1) == 1)
+        // Also here, not only in the hook: a window can get its title after it came to the front, or close.
+        TrackLastWindow(NativeMethods.GetForegroundWindow());
+        if (_paused || Interlocked.Exchange(ref _tickRunning, 1) == 1)
         {
             return;
         }
 
+        Volatile.Write(ref _tickAgain, 0);
         _ = Task.Run(TickWorker);
+    }
+
+    private void EndTick()
+    {
+        Interlocked.Exchange(ref _tickRunning, 0);
+        if (Volatile.Read(ref _tickAgain) == 1)
+        {
+            UiDispatch.Post(QueueTick);
+        }
     }
 
     private void TickWorker()
@@ -128,7 +203,7 @@ public sealed class RuleEngineService : IDisposable
                 {
                     try
                     {
-                        if (_disposed)
+                        if (_disposed || _paused)
                         {
                             return;
                         }
@@ -140,7 +215,7 @@ public sealed class RuleEngineService : IDisposable
                     }
                     finally
                     {
-                        Interlocked.Exchange(ref _tickRunning, 0);
+                        EndTick();
                     }
                 });
                 posted = true;
@@ -155,10 +230,7 @@ public sealed class RuleEngineService : IDisposable
 
             NativeMethods.EnumWindows((hwnd, _) =>
             {
-                // Same filter as Alt+Tab: dialogs owned by the game and tool windows are not the game window.
-                if (!NativeMethods.IsWindowVisible(hwnd)
-                    || NativeMethods.GetWindow(hwnd, NativeMethods.GwOwner) != IntPtr.Zero
-                    || (NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GwlExStyle).ToInt64() & NativeMethods.WsExToolWindow) != 0)
+                if (!IsTopLevelAppWindow(hwnd))
                 {
                     return true;
                 }
@@ -200,7 +272,7 @@ public sealed class RuleEngineService : IDisposable
                 }
                 finally
                 {
-                    Interlocked.Exchange(ref _tickRunning, 0);
+                    EndTick();
                 }
             });
             posted = true;
@@ -209,14 +281,45 @@ public sealed class RuleEngineService : IDisposable
         {
             if (!posted)
             {
-                Interlocked.Exchange(ref _tickRunning, 0);
+                EndTick();
             }
+        }
+    }
+
+    // Same filter as Alt+Tab: dialogs owned by the game and tool windows are not the game window.
+    private static bool IsTopLevelAppWindow(nint hwnd) =>
+        NativeMethods.IsWindowVisible(hwnd)
+        && NativeMethods.GetWindow(hwnd, NativeMethods.GwOwner) == IntPtr.Zero
+        && (NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GwlExStyle).ToInt64() & NativeMethods.WsExToolWindow) == 0;
+
+    private void TrackLastWindow(nint hwnd)
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        var had = _lastWindow != 0;
+        if (hwnd != _lastWindow
+            && ReadAppWindow(hwnd) is { } window
+            && !IsShellWindow(NativeMethods.ReadClassName(hwnd), window.ExecutableName))
+        {
+            _lastWindow = hwnd;
+        }
+        else if (!NativeMethods.IsWindow(_lastWindow))
+        {
+            _lastWindow = 0;
+        }
+
+        if (had != (_lastWindow != 0))
+        {
+            LastWindowChanged?.Invoke();
         }
     }
 
     private void ApplyMatches(List<WindowMatch> matches, HashSet<int> matchedMutePids)
     {
-        if (_disposed)
+        if (_disposed || _paused)
         {
             return;
         }
@@ -285,6 +388,7 @@ public sealed class RuleEngineService : IDisposable
     /// <summary>Focus moved: switch game volume now instead of on the next tick (equal targets are no-ops).</summary>
     private void OnForegroundChanged(nint hwnd)
     {
+        TrackLastWindow(hwnd);
         if (!_disposed && _lastMatches.Count > 0)
         {
             ApplyVolumes(_lastMatches, hwnd, null);
@@ -383,3 +487,6 @@ public sealed class RuleEngineService : IDisposable
 
     private readonly record struct CachedExe(string? Name, long ExpiresAt);
 }
+
+/// <summary>What a rule matches on: a window's title and its process' file name (empty when it can't be read).</summary>
+public readonly record struct AppWindow(string Title, string ExecutableName);

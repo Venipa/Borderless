@@ -191,4 +191,48 @@
   <data name="InFrontLabel" xml:space="preserve"><value>前面</value></data>
   <data name="GameVolumeHint" xml:space="preserve"><value>プレイ中は前面の音量、前面にない間は下げます。</value></data>
   <data name="LiveLevelTooltip" xml:space="preserve"><value>{0} の現在のレベル</value></data>
+  <data name="HotkeysGroup" xml:space="preserve"><value>ホットキー</value></data>
+  <data name="HotkeysEnabled" xml:space="preserve"><value>グローバルホットキー</value></data>
+  <data name="HotkeysEnabledHint" xml:space="preserve"><value>ゲームが前面にある間も使えます。</value></data>
+  <data name="HotkeyAddRule" xml:space="preserve"><value>前面のウィンドウからルール追加</value></data>
+  <data name="HotkeyBorderless" xml:space="preserve"><value>枠なし オン / オフ</value></data>
+  <data name="HotkeyCursorLock" xml:space="preserve"><value>カーソル固定 オン / オフ</value></data>
+  <data name="HotkeyGameVolume" xml:space="preserve"><value>ゲーム音量 オン / オフ</value></data>
+  <data name="HotkeyNotSet" xml:space="preserve"><value>未設定</value></data>
+  <data name="HotkeyRecording" xml:space="preserve"><value>キーを押してください…</value></data>
+  <data name="HotkeyRefused" xml:space="preserve"><value>この組み合わせは別のプログラムが使用中です。</value></data>
+  <data name="HotkeyDuplicate" xml:space="preserve"><value>「{0}」で使用中です。</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Ctrl、Alt、Win のいずれかと組み合わせてください。</value></data>
+  <data name="NoteBorderlessOn" xml:space="preserve"><value>枠なし オン</value></data>
+  <data name="NoteBorderlessOff" xml:space="preserve"><value>枠なし オフ</value></data>
+  <data name="NoteCursorLockOn" xml:space="preserve"><value>カーソル固定 オン</value></data>
+  <data name="NoteCursorLockOff" xml:space="preserve"><value>カーソル固定 オフ</value></data>
+  <data name="NoteGameVolumeOn" xml:space="preserve"><value>ゲーム音量 オン</value></data>
+  <data name="NoteGameVolumeOff" xml:space="preserve"><value>ゲーム音量 オフ</value></data>
+  <data name="NoteNoRule" xml:space="preserve"><value>このウィンドウのルールはありません</value></data>
+  <data name="NoteRuleOff" xml:space="preserve"><value>ルールは無効です</value></data>
+  <data name="NoteNoWindow" xml:space="preserve"><value>前面にアプリのウィンドウがありません</value></data>
+  <data name="TrayAddRule" xml:space="preserve"><value>最後のウィンドウからルール追加…</value></data>
+  <data name="TrayPause" xml:space="preserve"><value>すべてのルールを一時停止</value></data>
+  <data name="TrayResume" xml:space="preserve"><value>ルールを再開</value></data>
+  <data name="RulesPaused" xml:space="preserve"><value>ルールは一時停止中です。</value></data>
+  <data name="RulesResume" xml:space="preserve"><value>再開</value></data>
+  <data name="RulesBackupLabel" xml:space="preserve"><value>ルールのバックアップと移行</value></data>
+  <data name="RuleCount" xml:space="preserve"><value>{0} 件のルール</value></data>
+  <data name="RuleCountOne" xml:space="preserve"><value>{0} 件のルール</value></data>
+  <data name="ImportButton" xml:space="preserve"><value>インポート…</value></data>
+  <data name="ExportButton" xml:space="preserve"><value>エクスポート…</value></data>
+  <data name="ImportTitle" xml:space="preserve"><value>{0} 件のルールをインポートしますか?</value></data>
+  <data name="ImportTitleOne" xml:space="preserve"><value>{0} 件のルールをインポートしますか?</value></data>
+  <data name="ImportNew" xml:space="preserve"><value>新規は {0} 件です。</value></data>
+  <data name="ImportNewOne" xml:space="preserve"><value>新規は {0} 件です。</value></data>
+  <data name="ImportSame" xml:space="preserve"><value>{0} 件は既にあるルールと一致します。</value></data>
+  <data name="ImportSameOne" xml:space="preserve"><value>{0} 件は既にあるルールと一致します。</value></data>
+  <data name="ImportConfirm" xml:space="preserve"><value>インポート</value></data>
+  <data name="ImportKeep" xml:space="preserve"><value>既存を残す</value></data>
+  <data name="ImportReplace" xml:space="preserve"><value>{0} 件を置き換え</value></data>
+  <data name="ImportInvalid" xml:space="preserve"><value>このファイルは Borderless のルール一覧ではありません。</value></data>
+  <data name="ImportEmpty" xml:space="preserve"><value>このファイルにルールはありません。</value></data>
+  <data name="ImportFailed" xml:space="preserve"><value>ファイルを読み込めませんでした: {0}</value></data>
+  <data name="ExportFailed" xml:space="preserve"><value>ファイルに書き込めませんでした: {0}</value></data>
 </root>

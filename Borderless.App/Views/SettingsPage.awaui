@@ -15,6 +15,28 @@
                                  IsChecked="@S.StartInTray" IsCheckedChanged="v => S.StartInTray = v" />
             </div>
 
+            <text class="group-title">@Loc.Get("HotkeysGroup")</text>
+            <div class="group-card">
+                <SwitchOptionRow Title="@Loc.Get("HotkeysEnabled")" Description="@Loc.Get("HotkeysEnabledHint")"
+                                 IsChecked="@S.HotkeysEnabled" IsCheckedChanged="v => S.HotkeysEnabled = v" />
+                <HotkeyRow Hotkey="HotkeyAction.AddRule" />
+                <HotkeyRow Hotkey="HotkeyAction.Borderless" />
+                <HotkeyRow Hotkey="HotkeyAction.CursorLock" />
+                <HotkeyRow Hotkey="HotkeyAction.GameVolume" />
+            </div>
+
+            <text class="group-title">@Loc.Get("NavRules")</text>
+            <div class="group-card">
+                <div class="split-row">
+                    <div class="split-text">
+                        <text class="split-title">@Loc.Get("RulesBackupLabel")</text>
+                        <text class="muted">@(Vm.HasRules ? Loc.Plural("RuleCount", Vm.Rules.Count) : Loc.Get("EmptyTitle"))</text>
+                    </div>
+                    <Button @onclick="() => _ = ImportAsync()">@Loc.Get("ImportButton")</Button>
+                    <Button IsEnabled="@Vm.HasRules" @onclick="() => _ = ExportAsync()">@Loc.Get("ExportButton")</Button>
+                </div>
+            </div>
+
             <text class="group-title">@Loc.Get("SettingsAudioGroup")</text>
             <div class="group-card">
                 <SwitchOptionRow Title="@Loc.Get("SettingsFadeVolume")" Description="@Loc.Get("SettingsFadeVolumeHint")"

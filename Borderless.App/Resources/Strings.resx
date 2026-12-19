@@ -199,4 +199,48 @@
   <data name="InFrontLabel" xml:space="preserve"><value>In front</value></data>
   <data name="GameVolumeHint" xml:space="preserve"><value>In front while you play, lowered while the game is not in front.</value></data>
   <data name="LiveLevelTooltip" xml:space="preserve"><value>Current level of {0}</value></data>
+  <data name="HotkeysGroup" xml:space="preserve"><value>Hotkeys</value></data>
+  <data name="HotkeysEnabled" xml:space="preserve"><value>Global hotkeys</value></data>
+  <data name="HotkeysEnabledHint" xml:space="preserve"><value>Work while a game is in front.</value></data>
+  <data name="HotkeyAddRule" xml:space="preserve"><value>Add rule from the window in front</value></data>
+  <data name="HotkeyBorderless" xml:space="preserve"><value>Borderless on / off</value></data>
+  <data name="HotkeyCursorLock" xml:space="preserve"><value>Cursor lock on / off</value></data>
+  <data name="HotkeyGameVolume" xml:space="preserve"><value>Game volume on / off</value></data>
+  <data name="HotkeyNotSet" xml:space="preserve"><value>Not set</value></data>
+  <data name="HotkeyRecording" xml:space="preserve"><value>Press keys…</value></data>
+  <data name="HotkeyRefused" xml:space="preserve"><value>Another program already uses this combination.</value></data>
+  <data name="HotkeyDuplicate" xml:space="preserve"><value>Already used for &quot;{0}&quot;.</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Add Ctrl, Alt or Win.</value></data>
+  <data name="NoteBorderlessOn" xml:space="preserve"><value>Borderless on</value></data>
+  <data name="NoteBorderlessOff" xml:space="preserve"><value>Borderless off</value></data>
+  <data name="NoteCursorLockOn" xml:space="preserve"><value>Cursor lock on</value></data>
+  <data name="NoteCursorLockOff" xml:space="preserve"><value>Cursor lock off</value></data>
+  <data name="NoteGameVolumeOn" xml:space="preserve"><value>Game volume on</value></data>
+  <data name="NoteGameVolumeOff" xml:space="preserve"><value>Game volume off</value></data>
+  <data name="NoteNoRule" xml:space="preserve"><value>No rule for this window</value></data>
+  <data name="NoteRuleOff" xml:space="preserve"><value>The rule is off</value></data>
+  <data name="NoteNoWindow" xml:space="preserve"><value>No app window in front</value></data>
+  <data name="TrayAddRule" xml:space="preserve"><value>Add rule from last window…</value></data>
+  <data name="TrayPause" xml:space="preserve"><value>Pause all rules</value></data>
+  <data name="TrayResume" xml:space="preserve"><value>Resume rules</value></data>
+  <data name="RulesPaused" xml:space="preserve"><value>Rules are paused.</value></data>
+  <data name="RulesResume" xml:space="preserve"><value>Resume</value></data>
+  <data name="RulesBackupLabel" xml:space="preserve"><value>Back up or move your rules</value></data>
+  <data name="RuleCount" xml:space="preserve"><value>{0} rules</value></data>
+  <data name="RuleCountOne" xml:space="preserve"><value>{0} rule</value></data>
+  <data name="ImportButton" xml:space="preserve"><value>Import…</value></data>
+  <data name="ExportButton" xml:space="preserve"><value>Export…</value></data>
+  <data name="ImportTitle" xml:space="preserve"><value>Import {0} rules?</value></data>
+  <data name="ImportTitleOne" xml:space="preserve"><value>Import {0} rule?</value></data>
+  <data name="ImportNew" xml:space="preserve"><value>{0} are new.</value></data>
+  <data name="ImportNewOne" xml:space="preserve"><value>{0} is new.</value></data>
+  <data name="ImportSame" xml:space="preserve"><value>{0} match rules you already have.</value></data>
+  <data name="ImportSameOne" xml:space="preserve"><value>{0} matches a rule you already have.</value></data>
+  <data name="ImportConfirm" xml:space="preserve"><value>Import</value></data>
+  <data name="ImportKeep" xml:space="preserve"><value>Keep mine</value></data>
+  <data name="ImportReplace" xml:space="preserve"><value>Replace {0}</value></data>
+  <data name="ImportInvalid" xml:space="preserve"><value>This file is not a list of Borderless rules.</value></data>
+  <data name="ImportEmpty" xml:space="preserve"><value>There are no rules in this file.</value></data>
+  <data name="ImportFailed" xml:space="preserve"><value>Could not read the file: {0}</value></data>
+  <data name="ExportFailed" xml:space="preserve"><value>Could not write the file: {0}</value></data>
 </root>

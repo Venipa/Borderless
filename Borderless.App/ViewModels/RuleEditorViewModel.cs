@@ -304,6 +304,38 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         _baseline = CaptureState();
     }
 
+    /// <summary>A hotkey or the tray switched something in the saved rule: show it, and keep the other unsaved edits.</summary>
+    public void ApplySavedSwitches(ProcessRule rule)
+    {
+        if (rule.IsEnabled != _baseline.IsEnabled)
+        {
+            IsEnabled = rule.IsEnabled;
+        }
+
+        if (rule.IsBorderless != _baseline.IsBorderless)
+        {
+            IsBorderless = rule.IsBorderless;
+        }
+
+        if (rule.LockCursor != _baseline.LockCursor)
+        {
+            LockCursor = rule.LockCursor;
+        }
+
+        if (rule.MuteInBackground != _baseline.MuteInBackground)
+        {
+            MuteInBackground = rule.MuteInBackground;
+        }
+
+        _baseline = _baseline with
+        {
+            IsEnabled = rule.IsEnabled,
+            IsBorderless = rule.IsBorderless,
+            LockCursor = rule.LockCursor,
+            MuteInBackground = rule.MuteInBackground
+        };
+    }
+
     public void RefreshFilteredProcesses()
     {
         var filter = ExecutableName?.Trim() ?? string.Empty;
