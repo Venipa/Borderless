@@ -278,4 +278,9 @@
   <data name="DataUnreadable" xml:space="preserve"><value>Borderless 無法讀取以下檔案，已在沒有它們的情況下啟動。再次寫入之前，會保留一個以 .bak 結尾的副本。</value></data>
   <data name="RulesNotSaved" xml:space="preserve"><value>無法儲存規則: {0}</value></data>
   <data name="StartupFailed" xml:space="preserve"><value>Windows 不允許 Borderless 開機啟動，因此該選項已關閉。{0}</value></data>
+  <data name="ScreenTitle" xml:space="preserve"><value>螢幕與解析度</value></data>
+  <data name="ScreenUnchanged" xml:space="preserve"><value>保持原位，不做變更</value></data>
+  <data name="ScreenMonitorMissing" xml:space="preserve"><value>所選螢幕未連接</value></data>
+  <data name="ScreenUntested" xml:space="preserve"><value>尚未測試</value></data>
+  <data name="ResolutionUnchanged" xml:space="preserve"><value>不變更</value></data>
 </root>

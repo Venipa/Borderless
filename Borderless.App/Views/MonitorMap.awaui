@@ -1,5 +1,4 @@
 <div class="mon-map" role="group" aria-label="@Loc.Get("MonitorLabel")">
-    <text class="mon-title">@Loc.Get("MonitorLabel")</text>
     <div class="mon-area" style="@AreaStyle">
         @foreach (var monitor in _monitors)
         {

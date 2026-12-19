@@ -1,72 +1,39 @@
 using Borderless.App.Localization;
 using Borderless.App.Models;
-using Borderless.App.Native;
-using Borderless.App.Services;
 
 namespace Borderless.App.Views;
 
 /// <summary>Resolution and refresh rate of the rule's monitor while the game runs, from what Windows lists for it.</summary>
 public partial class ResolutionOptions
 {
-    private IDisposable? _refresh;
-    private MonitorEntry? _monitor;
-    private DisplayMode _normal = DisplayMode.Unchanged;
-    private List<DisplayMode> _modes = [];
-    private DisplayMode? _mode;
-    private DisplayMode? _refused;
-
     public string MonitorId { get; set; } = "";
 
-    /// <summary>What the rule wants; 0 = don't change.</summary>
-    public DisplayMode Value { get; set; } = DisplayMode.Unchanged;
+    /// <summary>Loaded by the owner before each redraw.</summary>
+    internal RuleScreen Screen { get; set; } = new();
 
     public Action<DisplayMode>? Changed { get; set; }
 
-    private static DisplayModeService Service => BorderlessApp.MainViewModel.DisplayModes;
+    // Screen is the same object on every redraw, so comparing it would skip changes inside it.
+    protected override bool PropsEqual(AwAUI.UI.Component other) => false;
 
-    protected override void OnMount() => _refresh = UiRefresh.Subscribe(Invalidate);
+    private DisplayMode Value => Screen.Wanted;
 
-    protected override void OnUnmount() => _refresh?.Dispose();
+    private string? Hint => Screen.Hint(MonitorId) is { } key ? Loc.Get(key) : null;
 
     internal static string ModeText(DisplayMode mode) => $"{SizeText(mode)}, {RateText(mode.Rate)}";
 
-    private void Load()
-    {
-        var (monitor, normal) = Service.Read(MonitorId);
-        // Listing takes about 20 ms, too long for every redraw.
-        if (monitor?.Id != _monitor?.Id || normal != _normal)
-        {
-            _modes = monitor is null ? [] : Service.Modes(monitor);
-        }
-
-        (_monitor, _normal) = (monitor, normal);
-        _mode = DisplayModeService.Resolve(Value, _normal, _modes);
-    }
-
     // First entry = don't change. A saved size or rate the monitor does not list stays in the list.
     private List<DisplayMode> Sizes =>
-        [.. _modes.Select(m => m with { Rate = 0 }).Prepend(DisplayMode.Unchanged).Append(Value with { Rate = 0 }).Distinct()];
+        [.. Screen.Modes.Select(m => m with { Rate = 0 }).Prepend(DisplayMode.Unchanged).Append(Value with { Rate = 0 }).Distinct()];
 
-    private List<int> Rates => [.. RatesFor(Value).Prepend(0).Append(Value.Rate).Distinct()];
-
-    private IEnumerable<int> RatesFor(DisplayMode size) =>
-        _modes.Where(m => m.SameSize(size.Width > 0 ? size : _normal)).Select(m => m.Rate);
-
-    private bool CanTest => _monitor is not null && _mode is not null && !Service.IsSwitched(_monitor.Id);
-
-    private string? Hint =>
-        _monitor is null ? string.IsNullOrEmpty(MonitorId) ? Loc.Get("ResolutionChooseMonitor") : null
-        : Value == DisplayMode.Unchanged ? null
-        : _mode is null ? Loc.Get(RatesFor(Value).Any(r => Value.Rate == 0 || r == Value.Rate) ? "ResolutionSame" : "ResolutionNotOffered")
-        : Service.IsTested(_monitor.Id, _mode) ? Loc.Get("ResolutionTested")
-        : Loc.Get(_mode == _refused ? "ResolutionRefused" : "ResolutionUntested");
+    private List<int> Rates => [.. Screen.RatesFor(Value).Prepend(0).Append(Value.Rate).Distinct()];
 
     private void OnSizeChanged(int index)
     {
         if (index >= 0 && index < Sizes.Count)
         {
             var size = Sizes[index];
-            Changed?.Invoke(size with { Rate = RatesFor(size).Contains(Value.Rate) ? Value.Rate : 0 });
+            Changed?.Invoke(size with { Rate = Screen.RatesFor(size).Contains(Value.Rate) ? Value.Rate : 0 });
         }
     }
 
@@ -80,8 +47,8 @@ public partial class ResolutionOptions
 
     private void StartTest()
     {
-        _refused = Service.StartTest(MonitorId, Value) ? null : _mode;
-        Invalidate();
+        Screen.StartTest(MonitorId);
+        UiRefresh.Request();
     }
 
     private static string? SizeText(object? item) =>

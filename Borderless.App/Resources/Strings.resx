@@ -286,4 +286,9 @@
   <data name="DataUnreadable" xml:space="preserve"><value>Borderless could not read these files and started without them. Before it writes them again, it keeps a copy ending in .bak.</value></data>
   <data name="RulesNotSaved" xml:space="preserve"><value>Your rules could not be saved: {0}</value></data>
   <data name="StartupFailed" xml:space="preserve"><value>Windows did not allow Borderless to start with Windows, so the option is off now. {0}</value></data>
+  <data name="ScreenTitle" xml:space="preserve"><value>Monitor and resolution</value></data>
+  <data name="ScreenUnchanged" xml:space="preserve"><value>Stays where it is, nothing changed</value></data>
+  <data name="ScreenMonitorMissing" xml:space="preserve"><value>The chosen monitor is not connected</value></data>
+  <data name="ScreenUntested" xml:space="preserve"><value>not tested yet</value></data>
+  <data name="ResolutionUnchanged" xml:space="preserve"><value>Not changed</value></data>
 </root>

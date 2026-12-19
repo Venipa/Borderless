@@ -833,6 +833,78 @@
     }
 }
 
+/* Monitor and resolution: the expander header looks like the switch rows around it, with the arrow on the right. */
+.screen-options {
+    margin-bottom: 12px;
+}
+
+.screen-options > .aw-button[part="header"] {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    border-width: 0;
+    background-color: transparent;
+    color: var(--aw-text);
+    text-align: left;
+}
+
+.screen-options > [part="header"] > [part="indicator"] {
+    width: 10px;
+    margin-right: 4px;
+    color: var(--aw-text-muted);
+    rotate: 0deg;
+    transition: rotate 167ms cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+.screen-options > [part="header"][data-state="open"] > [part="indicator"] {
+    rotate: 180deg;
+}
+
+.screen-options > [part="header"]:hover > [part="indicator"] {
+    color: var(--aw-text);
+}
+
+.screen-options > [part="content"][data-state="open"] {
+    padding: 10px 0 0 0;
+}
+
+.screen-head {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.screen-title {
+    font-size: 14px;
+}
+
+.screen-summary {
+    margin-top: 2px;
+    white-space: normal;
+    text-align: left;
+    font-size: 10px;
+    line-height: 13px;
+    color: rgba(255, 255, 255, 0.545);
+}
+
+.screen-summary.screen-problem {
+    color: #e8b86b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .screen-options > [part="header"] > [part="indicator"] {
+        transition: none;
+    }
+}
+
 /* A switch row below another control in the same card. */
 .row-gap {
     margin-top: 12px;

@@ -1,4 +1,3 @@
-@{ Load(); }
 <div class="res">
     <div class="res-row">
         <div class="res-text">
@@ -11,9 +10,9 @@
         <div class="res-control">
             <div class="res-select">
                 <ComboBox ItemsSource="@Sizes" SelectedIndex="@Sizes.IndexOf(Value with { Rate = 0 })" SelectedIndexChanged="OnSizeChanged"
-                          ItemText="SizeText" IsEnabled="@(_monitor is not null)" AriaLabel="@Loc.Get("ResolutionLabel")" />
+                          ItemText="SizeText" IsEnabled="@(Screen.Monitor is not null)" AriaLabel="@Loc.Get("ResolutionLabel")" />
             </div>
-            <Button IsEnabled="@CanTest" @onclick="StartTest">@Loc.Get("ResolutionTest")</Button>
+            <Button IsEnabled="@Screen.CanTest" @onclick="StartTest">@Loc.Get("ResolutionTest")</Button>
         </div>
     </div>
     <div class="res-row">
@@ -23,7 +22,7 @@
         <div class="res-control">
             <div class="res-select">
                 <ComboBox ItemsSource="@Rates" SelectedIndex="@Rates.IndexOf(Value.Rate)" SelectedIndexChanged="OnRateChanged"
-                          ItemText="RateText" IsEnabled="@(_monitor is not null)" AriaLabel="@Loc.Get("RefreshRateLabel")" />
+                          ItemText="RateText" IsEnabled="@(Screen.Monitor is not null)" AriaLabel="@Loc.Get("RefreshRateLabel")" />
             </div>
         </div>
     </div>

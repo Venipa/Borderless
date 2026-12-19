@@ -1,0 +1,8 @@
+@{ Load(); }
+<Expander Class="screen-options" Header="@Head()">
+    @if (_showsMap)
+    {
+        <MonitorMap Value="@MonitorId" Changed="v => MonitorChanged?.Invoke(v)" />
+    }
+    <ResolutionOptions MonitorId="@MonitorId" Screen="@_screen" Changed="v => ResolutionChanged?.Invoke(v)" />
+</Expander>

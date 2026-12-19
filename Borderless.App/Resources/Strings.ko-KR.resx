@@ -278,4 +278,9 @@
   <data name="DataUnreadable" xml:space="preserve"><value>다음 파일을 읽을 수 없어 파일 없이 시작했습니다. 다시 쓰기 전에 .bak으로 끝나는 사본을 남깁니다.</value></data>
   <data name="RulesNotSaved" xml:space="preserve"><value>규칙을 저장할 수 없습니다: {0}</value></data>
   <data name="StartupFailed" xml:space="preserve"><value>Windows가 Borderless 자동 시작을 허용하지 않아 이 옵션이 꺼졌습니다. {0}</value></data>
+  <data name="ScreenTitle" xml:space="preserve"><value>모니터와 해상도</value></data>
+  <data name="ScreenUnchanged" xml:space="preserve"><value>현재 위치 유지, 변경 없음</value></data>
+  <data name="ScreenMonitorMissing" xml:space="preserve"><value>선택한 모니터가 연결되어 있지 않습니다</value></data>
+  <data name="ScreenUntested" xml:space="preserve"><value>아직 테스트 안 함</value></data>
+  <data name="ResolutionUnchanged" xml:space="preserve"><value>변경 안 함</value></data>
 </root>

@@ -278,4 +278,9 @@
   <data name="DataUnreadable" xml:space="preserve"><value>Borderless non è riuscito a leggere questi file ed è partito senza. Prima di riscriverli ne conserva una copia che termina con .bak.</value></data>
   <data name="RulesNotSaved" xml:space="preserve"><value>Impossibile salvare le regole: {0}</value></data>
   <data name="StartupFailed" xml:space="preserve"><value>Windows non ha consentito l’avvio automatico di Borderless, quindi l’opzione ora è disattivata. {0}</value></data>
+  <data name="ScreenTitle" xml:space="preserve"><value>Monitor e risoluzione</value></data>
+  <data name="ScreenUnchanged" xml:space="preserve"><value>Resta dov’è, nessuna modifica</value></data>
+  <data name="ScreenMonitorMissing" xml:space="preserve"><value>Il monitor scelto non è collegato</value></data>
+  <data name="ScreenUntested" xml:space="preserve"><value>non ancora provata</value></data>
+  <data name="ResolutionUnchanged" xml:space="preserve"><value>Non modificata</value></data>
 </root>

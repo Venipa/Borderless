@@ -90,8 +90,9 @@
                                     <Button @onclick="() => ed.EditDimensionDialogCommand.Execute(null)">@Loc.Get("EditDimensions")</Button>
                                 </div>
                             }
-                            <MonitorMap Value="@ed.MonitorId" Changed="v => ed.MonitorId = v" />
-                            <ResolutionOptions MonitorId="@ed.MonitorId" Value="@ed.Resolution" Changed="v => ed.Resolution = v" />
+                            @* Keyed by rule, so every rule page starts with it closed. *@
+                            <ScreenOptions @key="ed.RuleId" MonitorId="@ed.MonitorId" MonitorChanged="v => ed.MonitorId = v"
+                                           Resolution="@ed.Resolution" ResolutionChanged="v => ed.Resolution = v" />
                             <SwitchOptionRow Title="@Loc.Get("ToggleHideTaskbar")" Description="@Loc.Get("ToggleHideTaskbarHint")"
                                              IsChecked="@ed.HideTaskbar" IsCheckedChanged="v => ed.HideTaskbar = v" />
                         </div>

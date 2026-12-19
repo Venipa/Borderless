@@ -278,4 +278,9 @@
   <data name="DataUnreadable" xml:space="preserve"><value>次のファイルを読み込めなかったため、ファイルなしで起動しました。上書きする前に、末尾が .bak のコピーを残します。</value></data>
   <data name="RulesNotSaved" xml:space="preserve"><value>ルールを保存できませんでした: {0}</value></data>
   <data name="StartupFailed" xml:space="preserve"><value>Windows が Borderless の自動起動を許可しなかったため、この設定はオフになりました。{0}</value></data>
+  <data name="ScreenTitle" xml:space="preserve"><value>モニターと解像度</value></data>
+  <data name="ScreenUnchanged" xml:space="preserve"><value>今の場所のまま、変更なし</value></data>
+  <data name="ScreenMonitorMissing" xml:space="preserve"><value>選んだモニターが接続されていません</value></data>
+  <data name="ScreenUntested" xml:space="preserve"><value>未テスト</value></data>
+  <data name="ResolutionUnchanged" xml:space="preserve"><value>変更なし</value></data>
 </root>
