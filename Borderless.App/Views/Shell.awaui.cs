@@ -48,11 +48,22 @@ public partial class Shell
         }
     }
 
-    /// <summary>Escape leaves a dialog or the rule page; Alt+Left/Right step through page history.</summary>
+    /// <summary>Escape changes a tested resolution back, or leaves a dialog or the rule page; Alt+Left/Right step through page history.</summary>
     private static void OnKey(KeyEvent e)
     {
         if (e.DefaultPrevented)
         {
+            return;
+        }
+
+        if (Vm.DisplayModes.Test is not null)
+        {
+            if (e.Key == "Escape")
+            {
+                e.PreventDefault();
+                Vm.EndTest(keep: false);
+            }
+
             return;
         }
 
@@ -84,6 +95,11 @@ public partial class Shell
     // Mouse back/forward buttons, wherever the pointer is.
     private static void OnPreviewPointer(PointerEvent e)
     {
+        if (Vm.DisplayModes.Test is not null)
+        {
+            return;
+        }
+
         if (e.Button == PointerButtons.X1)
         {
             Vm.GoBack();

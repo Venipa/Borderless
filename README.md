@@ -41,6 +41,7 @@ Windows desktop app that keeps games and other windows in borderless (and relate
 - **Always on top**
 - **Expand / max size** to the current monitor, or to one chosen per rule on a map of your monitors
 - **Custom position and size**
+- **Resolution and refresh rate** of the chosen monitor while the game runs; only modes you tested and kept are used, and your normal one comes back afterwards, also after a crash
 - **Hide the taskbar** on the game's monitor while it is in front
 
 ### Input & audio

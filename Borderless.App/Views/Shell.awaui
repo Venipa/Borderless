@@ -68,7 +68,11 @@
         </div>
     </div>
 
-    @if (Vm.Prompt is { } prompt)
+    @if (Vm.DisplayModes.Test is { } test)
+    {
+        <KeepResolutionDialog Test="@test" />
+    }
+    else if (Vm.Prompt is { } prompt)
     {
         <div class="confirm-overlay">
             <FocusScope Trapped="true" Loop="true">

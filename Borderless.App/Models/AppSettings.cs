@@ -81,6 +81,9 @@ public sealed class AppSettings
 
     public int LowerAppsLevel { get; set; } = 30;
 
+    /// <summary>Modes the user kept after a test. Only these are used by rules.</summary>
+    public List<TestedMode> TestedModes { get; set; } = [];
+
     public bool HotkeysEnabled { get; set; }
 
     // Key combinations; empty = not set.

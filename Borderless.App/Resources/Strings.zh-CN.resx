@@ -256,4 +256,20 @@
   <data name="AddAppNone" xml:space="preserve"><value>没有其他应用正在播放声音。</value></data>
   <data name="RemoveApp" xml:space="preserve"><value>移除 {0}</value></data>
   <data name="LowerTo" xml:space="preserve"><value>降至</value></data>
+  <data name="ResolutionLabel" xml:space="preserve"><value>分辨率</value></data>
+  <data name="RefreshRateLabel" xml:space="preserve"><value>刷新率</value></data>
+  <data name="RefreshRateHz" xml:space="preserve"><value>{0} Hz</value></data>
+  <data name="ResolutionTest" xml:space="preserve"><value>测试</value></data>
+  <data name="ResolutionUntested" xml:space="preserve"><value>尚未测试。测试后才能使用。</value></data>
+  <data name="ResolutionTested" xml:space="preserve"><value>游戏运行时使用。已测试。</value></data>
+  <data name="ResolutionChooseMonitor" xml:space="preserve"><value>请先选择显示器。</value></data>
+  <data name="ResolutionSame" xml:space="preserve"><value>显示器已是此模式。</value></data>
+  <data name="ResolutionNotOffered" xml:space="preserve"><value>此显示器不提供该模式，不会使用。</value></data>
+  <data name="ResolutionRefused" xml:space="preserve"><value>Windows 拒绝了此模式。</value></data>
+  <data name="KeepResolutionTitle" xml:space="preserve"><value>保留此分辨率？</value></data>
+  <data name="KeepResolutionText" xml:space="preserve"><value>{0}，显示器 {1}。</value></data>
+  <data name="KeepResolutionLeft" xml:space="preserve"><value>{0} 秒后恢复。</value></data>
+  <data name="KeepResolutionLeftOne" xml:space="preserve"><value>{0} 秒后恢复。</value></data>
+  <data name="KeepResolutionKeep" xml:space="preserve"><value>保留</value></data>
+  <data name="KeepResolutionBack" xml:space="preserve"><value>恢复</value></data>
 </root>

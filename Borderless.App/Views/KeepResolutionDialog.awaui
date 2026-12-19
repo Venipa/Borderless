@@ -1,0 +1,21 @@
+@using Borderless.App.Services
+<div class="confirm-overlay">
+    <FocusScope Trapped="true" Loop="true" OnMountAutoFocus="FocusChangeBack">
+        <div class="confirm-card" tabindex="-1" role="dialog" aria-label="@Loc.Get("KeepResolutionTitle")">
+            <text class="confirm-title">@Loc.Get("KeepResolutionTitle")</text>
+            <div class="confirm-text keep-text">
+                <text>@Loc.Format("KeepResolutionText", ResolutionOptions.ModeText(Test.Mode), Test.MonitorNumber)</text>
+                <text>@Loc.Plural("KeepResolutionLeft", (int)((MsLeft + 999) / 1000))</text>
+            </div>
+            <div class="keep-bar">
+                <ProgressBar Value="@MsLeft" Maximum="@DisplayModeService.TestMs" />
+            </div>
+            <div class="confirm-actions">
+                <Button Class="confirm-btn" IsAccent="true" @onclick="() => Vm.EndTest(keep: true)">@Loc.Get("KeepResolutionKeep")</Button>
+                <div class="keep-back" @ref="_changeBack">
+                    <Button Class="confirm-btn" @onclick="() => Vm.EndTest(keep: false)">@Loc.Get("KeepResolutionBack")</Button>
+                </div>
+            </div>
+        </div>
+    </FocusScope>
+</div>

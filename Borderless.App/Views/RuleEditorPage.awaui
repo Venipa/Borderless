@@ -107,10 +107,8 @@
                                     <Button @onclick="() => ed.EditDimensionDialogCommand.Execute(null)">@Loc.Get("EditDimensions")</Button>
                                 </div>
                             }
-                            @if (ed.IsExpandToScreen || ed.UseCustomDimension)
-                            {
-                                <MonitorMap Value="@ed.MonitorId" Changed="v => ed.MonitorId = v" />
-                            }
+                            <MonitorMap Value="@ed.MonitorId" Changed="v => ed.MonitorId = v" />
+                            <ResolutionOptions MonitorId="@ed.MonitorId" Value="@ed.Resolution" Changed="v => ed.Resolution = v" />
                             <SwitchOptionRow Title="@Loc.Get("ToggleHideTaskbar")" Description="@Loc.Get("ToggleHideTaskbarHint")"
                                              IsChecked="@ed.HideTaskbar" IsCheckedChanged="v => ed.HideTaskbar = v" />
                         </div>

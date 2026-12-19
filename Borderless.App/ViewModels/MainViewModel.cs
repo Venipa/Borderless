@@ -27,6 +27,8 @@ public sealed partial class MainViewModel : ObservableObject
 
     public AppSettingsViewModel Settings { get; }
 
+    public DisplayModeService DisplayModes => _ruleEngine.DisplayModes;
+
     [ObservableProperty]
     private ProcessRule? _selectedRule;
 
@@ -422,6 +424,15 @@ public sealed partial class MainViewModel : ObservableObject
         var prompt = Prompt;
         Prompt = null;
         prompt?.OnAlt?.Invoke();
+    }
+
+    /// <summary>Ends a resolution test; keeping it lets rules use that mode on that monitor.</summary>
+    public void EndTest(bool keep)
+    {
+        if (DisplayModes.EndTest(keep) is { } tested && !DisplayModes.IsTested(tested.MonitorId, tested.Mode))
+        {
+            Settings.TestedModes = [.. Settings.TestedModes, tested];
+        }
     }
 
     public void DismissPrompt() => Prompt = null;

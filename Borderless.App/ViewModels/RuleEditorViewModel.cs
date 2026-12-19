@@ -86,6 +86,9 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     private string _monitorId = string.Empty;
 
     [ObservableProperty]
+    private DisplayMode _resolution = DisplayMode.Unchanged;
+
+    [ObservableProperty]
     private bool _hideTaskbar;
 
     [ObservableProperty]
@@ -202,6 +205,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         HideCursor = rule.HideCursor;
         RemoveGameMenus = rule.RemoveGameMenus;
         MonitorId = rule.MonitorId ?? string.Empty;
+        Resolution = rule.Resolution;
         HideTaskbar = rule.HideTaskbar;
         LowerOtherApps = rule.LowerOtherApps;
         Priority = rule.Priority;
@@ -283,6 +287,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         HideCursor,
         RemoveGameMenus,
         MonitorId,
+        Resolution,
         HideTaskbar,
         LowerOtherApps,
         Priority,
@@ -309,6 +314,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         bool HideCursor,
         bool RemoveGameMenus,
         string MonitorId,
+        DisplayMode Resolution,
         bool HideTaskbar,
         bool LowerOtherApps,
         GamePriority Priority,
@@ -451,6 +457,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
             HideCursor = HideCursor,
             RemoveGameMenus = RemoveGameMenus,
             MonitorId = MonitorId,
+            Resolution = Resolution,
             HideTaskbar = HideTaskbar,
             LowerOtherApps = LowerOtherApps,
             Priority = Priority,

@@ -1,0 +1,15 @@
+/* The countdown has its own line, so the buttons stay where they are while it runs. */
+.keep-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.keep-bar {
+    display: flex;
+    flex-direction: column;
+    margin: -8px 0 20px 0;
+}
+
+.keep-back {
+    display: flex;
+}

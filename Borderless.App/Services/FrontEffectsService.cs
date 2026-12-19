@@ -1,5 +1,3 @@
-using System.IO;
-using System.Text.Json;
 using Borderless.App.Helpers;
 using Borderless.App.Models;
 using Borderless.App.Native;
@@ -10,16 +8,6 @@ namespace Borderless.App.Services;
 public sealed record PlanSwitch(Guid Before, Guid Set);
 
 public sealed record PrioritySwitch(int ProcessId, DateTime? ProcessStartTimeUtc, uint Before, uint Set);
-
-/// <summary>front-state.json: what is changed right now, on disk before it is changed so a crash leaves nothing behind.</summary>
-public sealed class FrontState
-{
-    public PlanSwitch? Plan { get; set; }
-
-    public PrioritySwitch? Priority { get; set; }
-
-    public List<long> HiddenTaskbars { get; set; } = [];
-}
 
 /// <summary>
 /// Process priority, power plan and hidden taskbar of the game in front. Each is set once per switch and only put back while
@@ -32,8 +20,7 @@ public sealed class FrontEffectsService : IDisposable
 
     private static readonly string[] TaskbarClasses = ["Shell_TrayWnd", "Shell_SecondaryTrayWnd"];
 
-    private readonly string _filePath;
-    private FrontState _state = new();
+    private readonly FrontStateFile _file;
     private Front? _front;
     private nint _taskbarMonitor;
     private int _taskbarVersion;
@@ -41,14 +28,15 @@ public sealed class FrontEffectsService : IDisposable
     // Open while its priority is raised, so a reused process id is never mistaken for the game.
     private nint _process;
 
-    public FrontEffectsService(string folder) => _filePath = Path.Combine(folder, "front-state.json");
+    public FrontEffectsService(FrontStateFile file) => _file = file;
+
+    private FrontState State => _file.State;
 
     /// <summary>Startup, before the engine runs: puts back what a previous run left changed.</summary>
     public void RestoreLeftovers()
     {
-        _state = Load();
         ShowTaskbars(0);
-        if (_state.Priority is { ProcessStartTimeUtc: { } start } priority && LoweredAudioStore.TryGetStartTimeUtc(priority.ProcessId) == start)
+        if (State.Priority is { ProcessStartTimeUtc: { } start } priority && LoweredAudioStore.TryGetStartTimeUtc(priority.ProcessId) == start)
         {
             _process = OpenForPriority(priority.ProcessId);
         }
@@ -112,22 +100,20 @@ public sealed class FrontEffectsService : IDisposable
     private void SwitchPlan(string? plan)
     {
         Guid? wanted = Guid.TryParse(plan, out var id) && PowerPlans.List().Exists(p => p.Id == id) ? id : null;
-        if ((wanted is null && _state.Plan is null) || PowerPlans.Active() is not { } current)
+        if ((wanted is null && State.Plan is null) || PowerPlans.Active() is not { } current)
         {
             return;
         }
 
-        var last = _state.Plan;
+        var last = State.Plan;
         var (activate, next) = NextPlan(last, current, wanted);
         if (next is not null)
         {
-            _state.Plan = next;
-            Save();
+            _file.Update(s => s.Plan = next);
         }
 
         var done = activate is not { } target || PowerPlans.Activate(target);
-        _state.Plan = done ? next : last;
-        Save();
+        _file.Update(s => s.Plan = done ? next : last);
     }
 
     private void SetPriority(int processId, uint priority)
@@ -137,15 +123,13 @@ public sealed class FrontEffectsService : IDisposable
         var before = _process == 0 ? 0 : NativeMethods.GetPriorityClass(_process);
         if (before != 0 && before != priority)
         {
-            _state.Priority = new PrioritySwitch(processId, LoweredAudioStore.TryGetStartTimeUtc(processId), before, priority);
-            Save();
+            _file.Update(s => s.Priority = new PrioritySwitch(processId, LoweredAudioStore.TryGetStartTimeUtc(processId), before, priority));
             if (NativeMethods.SetPriorityClass(_process, priority))
             {
                 return;
             }
 
-            _state.Priority = null;
-            Save();
+            _file.Update(s => s.Priority = null);
         }
 
         CloseProcess();
@@ -153,7 +137,7 @@ public sealed class FrontEffectsService : IDisposable
 
     private void RestorePriority()
     {
-        if (_state.Priority is not { } last)
+        if (State.Priority is not { } last)
         {
             return;
         }
@@ -164,8 +148,7 @@ public sealed class FrontEffectsService : IDisposable
         }
 
         CloseProcess();
-        _state.Priority = null;
-        Save();
+        _file.Update(s => s.Priority = null);
     }
 
     private static nint OpenForPriority(int processId) =>
@@ -209,15 +192,15 @@ public sealed class FrontEffectsService : IDisposable
             return;
         }
 
-        _state.HiddenTaskbars.AddRange(bars.Select(b => (long)b));
-        Save();
+        _file.Update(s => s.HiddenTaskbars = [.. s.HiddenTaskbars, .. bars.Select(b => (long)b)]);
         bars.ForEach(b => NativeMethods.ShowWindow(b, NativeMethods.SwHide));
     }
 
     /// <summary>Shows the taskbars Borderless hid, except on one monitor.</summary>
     private void ShowTaskbars(nint exceptMonitor)
     {
-        if (_state.HiddenTaskbars.RemoveAll(bar =>
+        var left = State.HiddenTaskbars.ToList();
+        if (left.RemoveAll(bar =>
             {
                 var hwnd = (nint)bar;
                 // Explorer restarted: the handle is gone or belongs to another window.
@@ -239,7 +222,7 @@ public sealed class FrontEffectsService : IDisposable
                 return true;
             }) > 0)
         {
-            Save();
+            _file.Update(s => s.HiddenTaskbars = left);
         }
     }
 
@@ -253,39 +236,6 @@ public sealed class FrontEffectsService : IDisposable
             {
                 yield return bar;
             }
-        }
-    }
-
-    private FrontState Load()
-    {
-        try
-        {
-            return File.Exists(_filePath)
-                ? JsonSerializer.Deserialize(File.ReadAllText(_filePath), AppJson.Default.FrontState) ?? new FrontState()
-                : new FrontState();
-        }
-        catch
-        {
-            return new FrontState();
-        }
-    }
-
-    private void Save()
-    {
-        try
-        {
-            if (_state is { Plan: null, Priority: null, HiddenTaskbars.Count: 0 })
-            {
-                File.Delete(_filePath);
-            }
-            else
-            {
-                AtomicFile.WriteAllText(_filePath, JsonSerializer.Serialize(_state, AppJson.Default.FrontState));
-            }
-        }
-        catch
-        {
-            // Losing this file only loses crash recovery.
         }
     }
 

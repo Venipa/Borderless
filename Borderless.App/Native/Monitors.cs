@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Borderless.App.Native;
 
-/// <summary>A connected monitor. <paramref name="Id"/> is its device interface path, which stays the same when Windows renumbers displays.</summary>
-internal sealed record MonitorEntry(string Id, int Number, bool IsMain, NativeMethods.Rect Bounds, NativeMethods.Rect WorkArea)
+/// <summary>A connected monitor. <paramref name="Id"/> is its device interface path, which stays the same when Windows renumbers displays; <paramref name="Device"/> (\\.\DISPLAY1) does not.</summary>
+internal sealed record MonitorEntry(string Id, int Number, bool IsMain, NativeMethods.Rect Bounds, NativeMethods.Rect WorkArea, string Device = "")
 {
     public int Width => Bounds.Right - Bounds.Left;
 
@@ -23,7 +23,7 @@ internal static class Monitors
                 && NativeMethods.EnumDisplayDevices(info.DeviceName, 0, ref device, NativeMethods.EddGetDeviceInterfaceName))
             {
                 _ = int.TryParse(info.DeviceName.AsSpan(info.DeviceName.LastIndexOf('Y') + 1), out var display);
-                found.Add((display, new MonitorEntry(device.DeviceId, 0, (info.Flags & NativeMethods.MonitorInfoPrimary) != 0, info.Monitor, info.Work)));
+                found.Add((display, new MonitorEntry(device.DeviceId, 0, (info.Flags & NativeMethods.MonitorInfoPrimary) != 0, info.Monitor, info.Work, info.DeviceName)));
             }
 
             return true;

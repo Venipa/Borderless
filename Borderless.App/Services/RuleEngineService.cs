@@ -55,17 +55,21 @@ public sealed class RuleEngineService : IDisposable
         WindowStyleService windowStyleService,
         AudioMuteService audioMuteService,
         InputCaptureService inputCaptureService,
-        FrontEffectsService frontEffects)
+        FrontEffectsService frontEffects,
+        DisplayModeService displayModes)
     {
         _windowStyleService = windowStyleService;
         _audioMuteService = audioMuteService;
         _inputCaptureService = inputCaptureService;
         _frontEffects = frontEffects;
+        DisplayModes = displayModes;
         _audioMuteService.BackgroundVolumeLearned += OnBackgroundVolumeLearned;
         // Tick on the UI thread.
         _timer = new System.Threading.Timer(_ => UiDispatch.Post(QueueTick));
         _onForeground = (_, _, hwnd, _, _, _, _) => OnForegroundChanged(hwnd);
     }
+
+    public DisplayModeService DisplayModes { get; }
 
     /// <summary>Executable names and level (percent) for rules with "Lower other apps". Set on the UI thread.</summary>
     public (IReadOnlyList<string> Names, int Percent) OtherApps { get; set; } = ([], 30);
@@ -82,7 +86,7 @@ public sealed class RuleEngineService : IDisposable
     }
 
     /// <summary>
-    /// Pausing frees the cursor and puts volumes back; window styles and menus stay as they are. Call on the UI thread.
+    /// Pausing frees the cursor and puts volumes and resolutions back; window styles and menus stay as they are. Call on the UI thread.
     /// </summary>
     public bool IsPaused
     {
@@ -171,6 +175,7 @@ public sealed class RuleEngineService : IDisposable
 
         _inputCaptureService.Dispose();
         _frontEffects.Dispose();
+        DisplayModes.Dispose();
         _audioMuteService.Dispose();
     }
 
@@ -352,6 +357,14 @@ public sealed class RuleEngineService : IDisposable
             }
         }
 
+        IReadOnlyList<ProcessRule> rules;
+        lock (_rulesGate)
+        {
+            rules = _rules;
+        }
+
+        // Before the windows are placed, so Max size fills the new resolution with one move.
+        DisplayModes.Sync(rules, matches.Select(m => m.Rule.Id).ToHashSet(), Environment.TickCount64);
         _windowStyleService.SyncActiveWindows(activeHwnds);
         _inputCaptureService.SyncActiveWindows(
             activeHwnds,
@@ -474,6 +487,7 @@ public sealed class RuleEngineService : IDisposable
         _muteTrackedPids.Clear();
         _audioMuteService.LowerOtherApps(null);
         _frontEffects.Release();
+        DisplayModes.Release();
     }
 
     private string GetWindowTitle(nint hwnd)

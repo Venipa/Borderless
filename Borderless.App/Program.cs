@@ -109,7 +109,10 @@ public sealed class BorderlessApp : Application
             audio.RestoreApps();
         }
 
-        var frontEffects = new FrontEffectsService(settingsStore.Folder);
+        var frontState = new FrontStateFile(settingsStore.Folder);
+        var displayModes = new DisplayModeService(new Displays(), frontState) { Tested = settings.TestedModes };
+        displayModes.RestoreLeftovers();
+        var frontEffects = new FrontEffectsService(frontState);
         frontEffects.RestoreLeftovers();
         void ApplyFade() => audio.Fade = settings.FadeVolume ? AudioMuteService.FadeDurations(settings.FadeSpeed) : null;
         ApplyFade();
@@ -123,12 +126,16 @@ public sealed class BorderlessApp : Application
             {
                 ApplyOtherApps();
             }
+            else if (e.PropertyName is nameof(AppSettingsViewModel.TestedModes))
+            {
+                displayModes.Tested = settings.TestedModes;
+            }
             else if (e.PropertyName is nameof(AppSettingsViewModel.HotkeysEnabled) or nameof(AppSettingsViewModel.RecordingHotkey))
             {
                 ApplyHotkeys();
             }
         };
-        _ruleEngine = new RuleEngineService(new WindowStyleService(), audio, new InputCaptureService(), frontEffects);
+        _ruleEngine = new RuleEngineService(new WindowStyleService(), audio, new InputCaptureService(), frontEffects, displayModes);
         void ApplyOtherApps() => _ruleEngine!.OtherApps = (settings.LowerApps, settings.LowerAppsLevel);
         ApplyOtherApps();
         MainViewModel = new MainViewModel(ruleStore, _ruleEngine, ProcessCatalog, settings);
@@ -189,7 +196,7 @@ public sealed class BorderlessApp : Application
 
     public override void OnExit(int exitCode)
     {
-        // First, so nothing below can keep the taskbar, power plan or volumes from being put back.
+        // First, so nothing below can keep the resolution, taskbar, power plan or volumes from being put back.
         _ruleEngine?.Dispose();
         _tray?.Dispose();
         _hotkeys?.Dispose();
@@ -255,9 +262,7 @@ public sealed class BorderlessApp : Application
     {
         if (MainViewModel.Settings.CloseToTray && _current?._mainWindow is { } window)
         {
-            window.Hide();
-            Native.FramePacing.Active = false;
-            _current.RefreshTray();
+            _current.HideToTray(window);
             return;
         }
 
@@ -326,7 +331,14 @@ public sealed class BorderlessApp : Application
         }
 
         e.Cancel = true;
-        _mainWindow?.Hide();
+        HideToTray(_mainWindow!);
+    }
+
+    private void HideToTray(Window window)
+    {
+        // Nobody can answer "Keep this resolution?" in a hidden window.
+        MainViewModel.EndTest(keep: false);
+        window.Hide();
         Native.FramePacing.Active = false;
         RefreshTray();
     }
@@ -335,9 +347,7 @@ public sealed class BorderlessApp : Application
     {
         if (_mainWindow is { IsVisible: true })
         {
-            _mainWindow.Hide();
-            Native.FramePacing.Active = false;
-            RefreshTray();
+            HideToTray(_mainWindow);
             return;
         }
 

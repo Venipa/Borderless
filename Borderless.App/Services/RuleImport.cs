@@ -54,6 +54,12 @@ internal static class RuleImport
             rule.BackgroundVolume = rule.BackgroundVolume <= 0 ? 0 : Math.Clamp(rule.BackgroundVolume, 5, 100);
             rule.ForegroundVolume = rule.ForegroundVolume is { } front ? Math.Clamp(front, 5, 100) : null;
             rule.MonitorId = ((string?)rule.MonitorId)?.Trim() is { Length: <= MaxMonitorIdLength } monitor ? monitor : string.Empty;
+            if (rule.ResolutionWidth is < 320 or > 16384 || rule.ResolutionHeight is < 200 or > 16384)
+            {
+                rule.ResolutionWidth = rule.ResolutionHeight = 0;
+            }
+
+            rule.RefreshRate = rule.RefreshRate is > 1 and <= 1000 ? rule.RefreshRate : 0;
             rule.Priority = Enum.IsDefined(rule.Priority) ? rule.Priority : GamePriority.Unchanged;
             rule.PowerPlan = Guid.TryParse(rule.PowerPlan, out var plan) ? plan.ToString() : string.Empty;
             rule.CustomWidth = Math.Max(0, rule.CustomWidth);

@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
+using Borderless.App.Helpers;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Borderless.App.Models;
@@ -50,8 +51,25 @@ public sealed partial class ProcessRule : ObservableObject
     /// <summary>Custom height. 0 = use monitor height at apply time.</summary>
     public int CustomHeight { get; set; }
 
-    /// <summary>Monitor for Max size and Custom dimension, as its device interface path; empty = the one the window is on.</summary>
+    /// <summary>Monitor for Max size, Custom dimension and the resolution, as its device interface path; empty = the one the window is on.</summary>
     public string MonitorId { get; set; } = string.Empty;
+
+    /// <summary>Resolution and refresh rate of the monitor while the game runs; 0 = don't change.</summary>
+    [JsonConverter(typeof(LenientIntConverter))]
+    public int ResolutionWidth { get; set; }
+
+    [JsonConverter(typeof(LenientIntConverter))]
+    public int ResolutionHeight { get; set; }
+
+    [JsonConverter(typeof(LenientIntConverter))]
+    public int RefreshRate { get; set; }
+
+    [JsonIgnore]
+    public DisplayMode Resolution
+    {
+        get => new(ResolutionWidth, ResolutionHeight, RefreshRate);
+        set => (ResolutionWidth, ResolutionHeight, RefreshRate) = (value.Width, value.Height, value.Rate);
+    }
 
     /// <summary>Hide the taskbar on the game's monitor while the game is in front.</summary>
     public bool HideTaskbar { get; set; }

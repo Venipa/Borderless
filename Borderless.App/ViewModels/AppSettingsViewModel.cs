@@ -106,6 +106,10 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private int _lowerAppsLevel = 30;
 
+    /// <summary>Modes the user kept after a test.</summary>
+    [ObservableProperty]
+    private IReadOnlyList<TestedMode> _testedModes = [];
+
     [ObservableProperty]
     private bool _hotkeysEnabled;
 
@@ -194,6 +198,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         FadeSpeed = settings.FadeSpeed;
         LowerApps = settings.LowerApps ?? [];
         LowerAppsLevel = Math.Clamp(settings.LowerAppsLevel, 5, 100);
+        TestedModes = settings.TestedModes?.Where(t => t is { MonitorId: not null, Mode: not null }).ToList() ?? [];
         HotkeysEnabled = settings.HotkeysEnabled;
         SettingsTab = AppSettings.ParseTab(settings.SettingsTab);
         _hotkeys =
@@ -585,6 +590,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     partial void OnFadeSpeedChanged(FadeSpeed value) => ScheduleSave();
     partial void OnLowerAppsChanged(IReadOnlyList<string> value) => ScheduleSave();
     partial void OnLowerAppsLevelChanged(int value) => ScheduleSave();
+    partial void OnTestedModesChanged(IReadOnlyList<TestedMode> value) => ScheduleSave();
     partial void OnHotkeysEnabledChanged(bool value) => ScheduleSave();
     partial void OnSettingsTabChanged(SettingsTab value) => ScheduleSave();
 
@@ -662,6 +668,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         FadeSpeed = FadeSpeed,
         LowerApps = [.. LowerApps],
         LowerAppsLevel = LowerAppsLevel,
+        TestedModes = [.. TestedModes],
         HotkeysEnabled = HotkeysEnabled,
         HotkeyAddRule = HotkeyText.Format(GetHotkey(HotkeyAction.AddRule)),
         HotkeyBorderless = HotkeyText.Format(GetHotkey(HotkeyAction.Borderless)),

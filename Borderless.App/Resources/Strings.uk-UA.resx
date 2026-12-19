@@ -256,4 +256,20 @@
   <data name="AddAppNone" xml:space="preserve"><value>Інші програми не відтворюють звук.</value></data>
   <data name="RemoveApp" xml:space="preserve"><value>Вилучити {0}</value></data>
   <data name="LowerTo" xml:space="preserve"><value>Стишити до</value></data>
+  <data name="ResolutionLabel" xml:space="preserve"><value>Роздільна здатність</value></data>
+  <data name="RefreshRateLabel" xml:space="preserve"><value>Частота оновлення</value></data>
+  <data name="RefreshRateHz" xml:space="preserve"><value>{0} Гц</value></data>
+  <data name="ResolutionTest" xml:space="preserve"><value>Перевірити</value></data>
+  <data name="ResolutionUntested" xml:space="preserve"><value>Ще не перевірено. Перевірте, щоб використовувати.</value></data>
+  <data name="ResolutionTested" xml:space="preserve"><value>Поки гра запущена. Перевірено.</value></data>
+  <data name="ResolutionChooseMonitor" xml:space="preserve"><value>Спочатку виберіть монітор.</value></data>
+  <data name="ResolutionSame" xml:space="preserve"><value>Монітор уже має цей режим.</value></data>
+  <data name="ResolutionNotOffered" xml:space="preserve"><value>Цей монітор такого не пропонує. Не використовується.</value></data>
+  <data name="ResolutionRefused" xml:space="preserve"><value>Windows відхилила цей режим.</value></data>
+  <data name="KeepResolutionTitle" xml:space="preserve"><value>Залишити цю роздільну здатність?</value></data>
+  <data name="KeepResolutionText" xml:space="preserve"><value>{0} на моніторі {1}.</value></data>
+  <data name="KeepResolutionLeft" xml:space="preserve"><value>Повернення через {0} с.</value></data>
+  <data name="KeepResolutionLeftOne" xml:space="preserve"><value>Повернення через {0} с.</value></data>
+  <data name="KeepResolutionKeep" xml:space="preserve"><value>Залишити</value></data>
+  <data name="KeepResolutionBack" xml:space="preserve"><value>Повернути</value></data>
 </root>

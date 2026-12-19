@@ -1,0 +1,50 @@
+.res {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+/* In a narrow column the controls go below the text. */
+.res-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px 12px;
+}
+
+.res-text {
+    flex: 1 1 110px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.res-label {
+    font-size: 14px;
+}
+
+.res-hint {
+    margin-top: 2px;
+    font-size: 10px;
+    line-height: 13px;
+    color: rgba(255, 255, 255, 0.545);
+}
+
+.res-control {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: 100%;
+}
+
+.res-select {
+    width: 140px;
+    flex-shrink: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}

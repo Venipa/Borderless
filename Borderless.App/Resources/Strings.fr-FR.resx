@@ -256,4 +256,20 @@
   <data name="AddAppNone" xml:space="preserve"><value>Aucune autre application n'émet de son.</value></data>
   <data name="RemoveApp" xml:space="preserve"><value>Retirer {0}</value></data>
   <data name="LowerTo" xml:space="preserve"><value>Baisser à</value></data>
+  <data name="ResolutionLabel" xml:space="preserve"><value>Résolution</value></data>
+  <data name="RefreshRateLabel" xml:space="preserve"><value>Fréquence d'actualisation</value></data>
+  <data name="RefreshRateHz" xml:space="preserve"><value>{0} Hz</value></data>
+  <data name="ResolutionTest" xml:space="preserve"><value>Tester</value></data>
+  <data name="ResolutionUntested" xml:space="preserve"><value>Pas encore testée. Teste-la pour l'utiliser.</value></data>
+  <data name="ResolutionTested" xml:space="preserve"><value>Tant que le jeu est ouvert. Testée.</value></data>
+  <data name="ResolutionChooseMonitor" xml:space="preserve"><value>Choisis d'abord un écran.</value></data>
+  <data name="ResolutionSame" xml:space="preserve"><value>L'écran a déjà ce mode.</value></data>
+  <data name="ResolutionNotOffered" xml:space="preserve"><value>Cet écran ne le propose pas. Ce n'est pas utilisé.</value></data>
+  <data name="ResolutionRefused" xml:space="preserve"><value>Windows a refusé ce mode.</value></data>
+  <data name="KeepResolutionTitle" xml:space="preserve"><value>Conserver cette résolution ?</value></data>
+  <data name="KeepResolutionText" xml:space="preserve"><value>{0} sur l'écran {1}.</value></data>
+  <data name="KeepResolutionLeft" xml:space="preserve"><value>Rétablissement dans {0} secondes.</value></data>
+  <data name="KeepResolutionLeftOne" xml:space="preserve"><value>Rétablissement dans {0} seconde.</value></data>
+  <data name="KeepResolutionKeep" xml:space="preserve"><value>Conserver</value></data>
+  <data name="KeepResolutionBack" xml:space="preserve"><value>Rétablir</value></data>
 </root>

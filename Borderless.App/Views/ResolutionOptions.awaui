@@ -1,0 +1,30 @@
+@{ Load(); }
+<div class="res">
+    <div class="res-row">
+        <div class="res-text">
+            <text class="res-label">@Loc.Get("ResolutionLabel")</text>
+            @if (Hint is { } hint)
+            {
+                <text class="res-hint">@hint</text>
+            }
+        </div>
+        <div class="res-control">
+            <div class="res-select">
+                <ComboBox ItemsSource="@Sizes" SelectedIndex="@Sizes.IndexOf(Value with { Rate = 0 })" SelectedIndexChanged="OnSizeChanged"
+                          ItemText="SizeText" IsEnabled="@(_monitor is not null)" AriaLabel="@Loc.Get("ResolutionLabel")" />
+            </div>
+            <Button IsEnabled="@CanTest" @onclick="StartTest">@Loc.Get("ResolutionTest")</Button>
+        </div>
+    </div>
+    <div class="res-row">
+        <div class="res-text">
+            <text class="res-label">@Loc.Get("RefreshRateLabel")</text>
+        </div>
+        <div class="res-control">
+            <div class="res-select">
+                <ComboBox ItemsSource="@Rates" SelectedIndex="@Rates.IndexOf(Value.Rate)" SelectedIndexChanged="OnRateChanged"
+                          ItemText="RateText" IsEnabled="@(_monitor is not null)" AriaLabel="@Loc.Get("RefreshRateLabel")" />
+            </div>
+        </div>
+    </div>
+</div>

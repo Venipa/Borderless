@@ -256,4 +256,20 @@
   <data name="AddAppNone" xml:space="preserve"><value>音を再生している他のアプリはありません。</value></data>
   <data name="RemoveApp" xml:space="preserve"><value>{0} を削除</value></data>
   <data name="LowerTo" xml:space="preserve"><value>下げる音量</value></data>
+  <data name="ResolutionLabel" xml:space="preserve"><value>解像度</value></data>
+  <data name="RefreshRateLabel" xml:space="preserve"><value>リフレッシュ レート</value></data>
+  <data name="RefreshRateHz" xml:space="preserve"><value>{0} Hz</value></data>
+  <data name="ResolutionTest" xml:space="preserve"><value>テスト</value></data>
+  <data name="ResolutionUntested" xml:space="preserve"><value>まだテストしていません。使うにはテストしてください。</value></data>
+  <data name="ResolutionTested" xml:space="preserve"><value>ゲームの実行中に使います。テスト済み。</value></data>
+  <data name="ResolutionChooseMonitor" xml:space="preserve"><value>先にモニターを選んでください。</value></data>
+  <data name="ResolutionSame" xml:space="preserve"><value>モニターは既にこのモードです。</value></data>
+  <data name="ResolutionNotOffered" xml:space="preserve"><value>このモニターでは利用できないため、使われません。</value></data>
+  <data name="ResolutionRefused" xml:space="preserve"><value>Windows がこのモードを拒否しました。</value></data>
+  <data name="KeepResolutionTitle" xml:space="preserve"><value>この解像度を維持しますか?</value></data>
+  <data name="KeepResolutionText" xml:space="preserve"><value>モニター {1} で {0}。</value></data>
+  <data name="KeepResolutionLeft" xml:space="preserve"><value>{0} 秒後に元に戻ります。</value></data>
+  <data name="KeepResolutionLeftOne" xml:space="preserve"><value>{0} 秒後に元に戻ります。</value></data>
+  <data name="KeepResolutionKeep" xml:space="preserve"><value>維持する</value></data>
+  <data name="KeepResolutionBack" xml:space="preserve"><value>元に戻す</value></data>
 </root>

@@ -909,3 +909,58 @@
 .tag-regex .tag-text {
     color: var(--aw-accent);
 }
+
+/* Dialogs over the whole window (Shell, KeepResolutionDialog). */
+.confirm-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    /* Above the rule page's own stacked layers (the executable search sits at z-index 20). */
+    z-index: 1000;
+    animation: confirm-fade 150ms ease-out;
+}
+
+.confirm-card {
+    width: 380px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    /* Opaque: the window background is Mica, so --aw-bg shows through. */
+    background-color: var(--bl-flyout);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--aw-border);
+    border-radius: 12px;
+}
+
+.confirm-title {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    letter-spacing: 0.55px;
+}
+
+.confirm-text {
+    margin: 6px 0 20px 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--aw-text-muted);
+}
+
+.confirm-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.confirm-btn {
+    min-width: 96px;
+}
+
+@keyframes confirm-fade { from { opacity: 0; } to { opacity: 1; } }
