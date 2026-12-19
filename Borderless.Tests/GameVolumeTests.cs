@@ -1,5 +1,6 @@
 using Borderless.App.Models;
 using Borderless.App.Services;
+using Borderless.App.ViewModels;
 using Target = Borderless.App.Services.AudioMuteService.AudioTarget;
 
 namespace Borderless.Tests;
@@ -50,6 +51,25 @@ public class GameVolumeTests
     [InlineData(0.877f, 88)]
     public void LearnedPercent_RoundsAndClamps(float level, int expected) =>
         Assert.Equal(expected, AudioMuteService.LearnedPercent(level));
+
+    [Fact]
+    public void LiveLevel_IsOnlyReadInCustomMode_AndOneAtATime()
+    {
+        var reads = 0;
+        var never = new TaskCompletionSource<int?>();
+        var editor = new RuleEditorViewModel(new ProcessCatalogService(), new ProcessRule { ExecutableName = "a" }, (_, _) =>
+        {
+            reads++;
+            return never.Task;
+        });
+        editor.ExecutableName = "ab";
+        editor.MuteInBackground = true; // mute
+        Assert.Equal(0, reads);
+
+        editor.BackgroundVolume = 20;
+        editor.ExecutableName = "abc";
+        Assert.Equal(1, reads);
+    }
 
     [Fact]
     public void LoweredAudioStore_RoundTripsEntries()

@@ -20,6 +20,8 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly ProcessCatalogService _processCatalog;
     // Saves run in order (a newer snapshot never gets overwritten by an older one) and can be awaited on exit.
     private Task _lastSave = Task.CompletedTask;
+    // Not on disk yet because the last save failed.
+    private List<ProcessRule>? _unsavedRules;
 
     public ObservableCollection<ProcessRule> Rules { get; } = [];
 
@@ -28,9 +30,6 @@ public sealed partial class MainViewModel : ObservableObject
     public AppSettingsViewModel Settings { get; }
 
     public DisplayModeService DisplayModes => _ruleEngine.DisplayModes;
-
-    [ObservableProperty]
-    private ProcessRule? _selectedRule;
 
     [ObservableProperty]
     private bool _hasRules;
@@ -69,8 +68,6 @@ public sealed partial class MainViewModel : ObservableObject
     private AppSection _currentSection = AppSection.Rules;
 
     public bool IsRulesSection => CurrentSection == AppSection.Rules;
-    public bool IsDefaultsSection => CurrentSection == AppSection.Defaults;
-    public bool IsSettingsSection => CurrentSection == AppSection.Settings;
     public bool ShowAddButton => IsRulesSection && !IsEditorOpen;
     public bool ShowRulesEmpty => !HasRules;
     public bool ShowSearchEmpty => HasRules && !HasVisibleRules;
@@ -122,10 +119,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         // The game can start, or be matched for the first time, after the editor opened.
-        if (Editor is { ForegroundVolume: null } editor)
-        {
-            editor.RefreshLiveLevel();
-        }
+        Editor?.RefreshLiveLevel();
     }
 
     private void OnBackgroundVolumeLearned(IReadOnlyList<Guid> ruleIds, int percent)
@@ -144,13 +138,13 @@ public sealed partial class MainViewModel : ObservableObject
         UiRefresh.Request();
     }
 
-    /// <summary>In-front level of the rule's running game (5-100), or null when it is not running.</summary>
-    private int? ReadLiveLevel(Guid ruleId, string executableName)
+    /// <summary>In-front level of the rule's running game (5-100), or null when it is not running. Call on the UI thread.</summary>
+    private Task<int?> ReadLiveLevelAsync(Guid ruleId, string executableName)
     {
-        var processId = _ruleEngine.FindProcess(ruleId) ?? FindProcessByName(executableName);
-        return processId is { } pid && _ruleEngine.ReadFrontLevel(pid) is { } level
+        var matched = _ruleEngine.FindProcess(ruleId);
+        return Task.Run(() => (matched ?? FindProcessByName(executableName)) is { } pid && _ruleEngine.ReadFrontLevel(pid) is { } level
             ? Math.Clamp((int)Math.Round(level * 100f), 5, 100)
-            : null;
+            : (int?)null);
     }
 
     /// <summary>Running apps for the "Apps to lower" list, read in the background.</summary>
@@ -188,8 +182,6 @@ public sealed partial class MainViewModel : ObservableObject
     partial void OnCurrentSectionChanged(AppSection value)
     {
         OnPropertyChanged(nameof(IsRulesSection));
-        OnPropertyChanged(nameof(IsDefaultsSection));
-        OnPropertyChanged(nameof(IsSettingsSection));
         OnPropertyChanged(nameof(ShowAddButton));
     }
 
@@ -514,9 +506,9 @@ public sealed partial class MainViewModel : ObservableObject
     {
         CurrentSection = entry.Section;
         Editor = entry.IsAdd
-            ? new RuleEditorViewModel(_processCatalog, Settings.CreateRuleDefaults(), ReadLiveLevel)
+            ? new RuleEditorViewModel(_processCatalog, Settings.CreateRuleDefaults(), ReadLiveLevelAsync)
             : entry.RuleId is { } id && Rules.FirstOrDefault(r => r.Id == id) is { } rule
-                ? new RuleEditorViewModel(_processCatalog, rule, ReadLiveLevel)
+                ? new RuleEditorViewModel(_processCatalog, rule, ReadLiveLevelAsync)
                 : null;
         if (Editor is not null)
         {
@@ -593,11 +585,6 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         Rules.Remove(rule);
-        if (SelectedRule?.Id == rule.Id)
-        {
-            SelectedRule = null;
-        }
-
         PersistAsync();
     }
 
@@ -618,20 +605,35 @@ public sealed partial class MainViewModel : ObservableObject
         PushRulesToEngine();
 
         var snapshot = Rules.ToList();
-        _lastSave = _lastSave.ContinueWith(_ => _ruleStore.Save(snapshot), TaskScheduler.Default);
+        _lastSave = _lastSave.ContinueWith(_ => SaveRules(snapshot), TaskScheduler.Default);
         RulesSaved?.Invoke();
     }
 
-    /// <summary>Blocks until queued rule saves are on disk (app exit).</summary>
-    public void FlushSave()
+    private void SaveRules(List<ProcessRule> rules)
     {
         try
         {
-            _lastSave.Wait(TimeSpan.FromSeconds(5));
+            _ruleStore.Save(rules);
+            _unsavedRules = null;
         }
-        catch (AggregateException)
+        catch (Exception ex)
         {
-            // A failed save must not block exit; the previous rules.json is still intact.
+            // One message until a save works again, not one per change.
+            var first = _unsavedRules is null;
+            _unsavedRules = rules;
+            if (first)
+            {
+                UiDispatch.Post(() => MessageDialog.Error(Loc.Format("RulesNotSaved", ex.Message), AppMetadata.Product));
+            }
+        }
+    }
+
+    /// <summary>Blocks until queued rule saves are on disk, and tries a failed one again (app exit).</summary>
+    public void FlushSave()
+    {
+        if (_lastSave.Wait(TimeSpan.FromSeconds(5)) && _unsavedRules is { } rules)
+        {
+            SaveRules(rules);
         }
     }
 

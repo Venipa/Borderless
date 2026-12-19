@@ -13,7 +13,8 @@ namespace Borderless.App.ViewModels;
 public sealed partial class RuleEditorViewModel : ObservableObject
 {
     private readonly ProcessCatalogService _processCatalog;
-    private readonly Func<Guid, string, int?>? _readLiveLevel;
+    private readonly Func<Guid, string, Task<int?>>? _readLiveLevel;
+    private bool _readingLiveLevel;
     private RuleEditState _baseline;
     private CancellationTokenSource? _refreshCts;
     private int _refreshVersion;
@@ -134,9 +135,6 @@ public sealed partial class RuleEditorViewModel : ObservableObject
 
     public string DialogTitle { get; }
 
-    public string EnabledToggleLabel =>
-        IsEnabled ? Loc.Get("ToggleRuleEnabled") : Loc.Get("RuleStatusDisabled");
-
     public string WindowTitlePlaceholder =>
         UseTitleRegex ? Loc.Get("WindowTitlePlaceholderRegex") : Loc.Get("WindowTitlePlaceholder");
 
@@ -157,7 +155,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     private (int Width, int Height) ScreenSize() =>
         Monitors.Find(Monitors.List(), MonitorId) is { } monitor ? (monitor.Width, monitor.Height) : WindowStyleService.GetPrimaryMonitorSize();
 
-    public RuleEditorViewModel(ProcessCatalogService processCatalog, RuleDefaults defaults, Func<Guid, string, int?>? readLiveLevel = null)
+    public RuleEditorViewModel(ProcessCatalogService processCatalog, RuleDefaults defaults, Func<Guid, string, Task<int?>>? readLiveLevel = null)
     {
         _processCatalog = processCatalog;
         _readLiveLevel = readLiveLevel;
@@ -177,16 +175,12 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         Priority = defaults.Priority;
         PowerPlan = defaults.PowerPlan;
         IsEnabled = defaults.IsEnabled;
-        CustomX = defaults.CustomX;
-        CustomY = defaults.CustomY;
-        CustomWidth = defaults.CustomWidth;
-        CustomHeight = defaults.CustomHeight;
-        ApplyExclusiveSizeMode(defaults.UseCustomDimension, defaults.IsExpandToScreen);
+        IsExpandToScreen = defaults.IsExpandToScreen;
         _baseline = CaptureState();
         RefreshLiveLevel();
     }
 
-    public RuleEditorViewModel(ProcessCatalogService processCatalog, ProcessRule rule, Func<Guid, string, int?>? readLiveLevel = null)
+    public RuleEditorViewModel(ProcessCatalogService processCatalog, ProcessRule rule, Func<Guid, string, Task<int?>>? readLiveLevel = null)
     {
         _processCatalog = processCatalog;
         _readLiveLevel = readLiveLevel;
@@ -330,11 +324,42 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     public string LiveLevelTooltip =>
         Loc.Format("LiveLevelTooltip", string.IsNullOrWhiteSpace(ExecutableName) ? WindowTitle : ExecutableName.Trim());
 
-    /// <summary>Reads the running game's level while no in-front level is stored.</summary>
     partial void OnForegroundVolumeChanged(int? value) => RefreshLiveLevel();
 
-    public void RefreshLiveLevel() =>
-        LiveForegroundVolume = ForegroundVolume is null ? _readLiveLevel?.Invoke(RuleId, ExecutableName) : null;
+    partial void OnMuteInBackgroundChanged(bool value) => RefreshLiveLevel();
+
+    partial void OnBackgroundVolumeChanged(int value) => RefreshLiveLevel();
+
+    private bool ShowsLiveLevel => MuteInBackground && BackgroundVolume > 0 && ForegroundVolume is null;
+
+    /// <summary>Reads the running game's level in the background while it is shown: Custom volume, and no in-front level stored.</summary>
+    public void RefreshLiveLevel()
+    {
+        if (!ShowsLiveLevel)
+        {
+            LiveForegroundVolume = null;
+            return;
+        }
+
+        if (_readLiveLevel is null || _readingLiveLevel)
+        {
+            return;
+        }
+
+        _readingLiveLevel = true;
+        var name = ExecutableName;
+        _readLiveLevel(RuleId, name).ContinueWith(read => UiDispatch.Post(() =>
+        {
+            _readingLiveLevel = false;
+            if (name != ExecutableName)
+            {
+                RefreshLiveLevel();
+                return;
+            }
+
+            LiveForegroundVolume = ShowsLiveLevel && read.IsCompletedSuccessfully ? read.Result : null;
+        }), TaskScheduler.Default);
+    }
 
     /// <summary>The engine learned a new background level from the mixer: shown only when there are no unsaved edits.</summary>
     public void ApplyLearnedBackgroundVolume(int percent)
@@ -464,9 +489,6 @@ public sealed partial class RuleEditorViewModel : ObservableObject
             return false;
         }
     }
-
-    partial void OnIsEnabledChanged(bool value) =>
-        OnPropertyChanged(nameof(EnabledToggleLabel));
 
     partial void OnUseTitleRegexChanged(bool value) =>
         OnPropertyChanged(nameof(WindowTitlePlaceholder));

@@ -157,11 +157,17 @@ public sealed unsafe class AudioMuteService : IDisposable
         var done = new ManualResetEventSlim();
         Post(() =>
         {
-            Walk(processId, volume =>
+            try
             {
-                result.Value ??= TryGetLevel(volume);
-            });
-            done.Set();
+                Walk(processId, volume =>
+                {
+                    result.Value ??= TryGetLevel(volume);
+                });
+            }
+            finally
+            {
+                done.Set();
+            }
         });
         done.Wait(250);
         return result.Value;
