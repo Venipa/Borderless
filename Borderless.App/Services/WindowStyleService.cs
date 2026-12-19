@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Borderless.App.Helpers;
 using Borderless.App.Models;
 using Borderless.App.Native;
@@ -111,7 +112,7 @@ public sealed class WindowStyleService
 
     public static (int Width, int Height) GetPrimaryMonitorSize()
     {
-        if (!TryGetMonitorRect(IntPtr.Zero, out var rect))
+        if (!TryGetMonitorRect(IntPtr.Zero, out var rect, out _))
         {
             return (1920, 1080);
         }
@@ -251,7 +252,7 @@ public sealed class WindowStyleService
 
     private static void ApplyBounds(nint hwnd, ProcessRule rule)
     {
-        if (!TryGetMonitorRect(hwnd, out var monitor))
+        if (!TryGetMonitorRect(hwnd, out var monitor, out var workArea))
         {
             return;
         }
@@ -311,7 +312,15 @@ public sealed class WindowStyleService
 
         var style = ReadStyle(hwnd, NativeMethods.GwlStyle);
         var exStyle = ReadStyle(hwnd, NativeMethods.GwlExStyle);
-        if (!NativeMethods.AdjustWindowRectEx(ref clientRect, style, false, exStyle))
+        if (!rule.UseCustomDimension && NativeMethods.GetWindowRect(hwnd, out var outer))
+        {
+            // Max size with a frame: the title bar has to stay on screen, so fill the area above the taskbar.
+            var visible = NativeMethods.DwmGetWindowAttribute(hwnd, NativeMethods.DwmwaExtendedFrameBounds, out var frame, Marshal.SizeOf<NativeMethods.Rect>()) == 0
+                ? frame
+                : outer;
+            clientRect = FramedRect(workArea, outer, visible);
+        }
+        else if (!NativeMethods.AdjustWindowRectEx(ref clientRect, style, false, exStyle))
         {
             NativeMethods.SetWindowPos(
                 hwnd,
@@ -344,7 +353,16 @@ public sealed class WindowStyleService
             NativeMethods.SwpNoZOrder | NativeMethods.SwpNoActivate | NativeMethods.SwpFrameChanged);
     }
 
-    private static bool TryGetMonitorRect(nint hwnd, out NativeMethods.Rect monitorRect)
+    /// <summary>Window rectangle whose visible frame fills the work area; Windows adds invisible resize borders outside it.</summary>
+    internal static NativeMethods.Rect FramedRect(NativeMethods.Rect workArea, NativeMethods.Rect outer, NativeMethods.Rect visible) => new()
+    {
+        Left = workArea.Left - (visible.Left - outer.Left),
+        Top = workArea.Top - (visible.Top - outer.Top),
+        Right = workArea.Right + (outer.Right - visible.Right),
+        Bottom = workArea.Bottom + (outer.Bottom - visible.Bottom)
+    };
+
+    private static bool TryGetMonitorRect(nint hwnd, out NativeMethods.Rect monitorRect, out NativeMethods.Rect workArea)
     {
         var monitor = hwnd == IntPtr.Zero
             ? NativeMethods.MonitorFromPoint(new NativeMethods.Point { X = 0, Y = 0 }, NativeMethods.MonitorDefaultToNearest)
@@ -357,11 +375,12 @@ public sealed class WindowStyleService
 
         if (!NativeMethods.GetMonitorInfo(monitor, ref info))
         {
-            monitorRect = default;
+            monitorRect = workArea = default;
             return false;
         }
 
         monitorRect = info.Monitor;
+        workArea = info.Work;
         return true;
     }
 

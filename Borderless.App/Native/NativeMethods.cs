@@ -237,6 +237,11 @@ internal static class NativeMethods
     [DllImport("user32.dll")]
     public static extern bool DrawMenuBar(IntPtr hWnd);
 
+    public const int DwmwaExtendedFrameBounds = 9;
+
+    [DllImport("dwmapi.dll")]
+    public static extern int DwmGetWindowAttribute(IntPtr hwnd, int attribute, out Rect value, int size);
+
     [StructLayout(LayoutKind.Sequential)]
     public struct Rect
     {
