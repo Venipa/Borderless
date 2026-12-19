@@ -45,7 +45,7 @@
   <data name="EmptyTitle" xml:space="preserve"><value>暂无规则</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>点 + 添加第一条规则。</value></data>
   <data name="SearchRulesPlaceholder" xml:space="preserve"><value>搜索规则</value></data>
-  <data name="SearchEmptyTitle" xml:space="preserve"><value>无匹配</value></data>
+  <data name="SearchEmptyTitle" xml:space="preserve"><value>没有与“{0}”匹配的规则</value></data>
   <data name="SearchEmptySubtitle" xml:space="preserve"><value>换个标题或 exe 试试。</value></data>
   <data name="AddRuleTooltip" xml:space="preserve"><value>添加规则</value></data>
   <data name="AddRuleTitle" xml:space="preserve"><value>添加规则</value></data>

@@ -45,7 +45,7 @@
   <data name="EmptyTitle" xml:space="preserve"><value>ルールなし</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>+ で最初のルールを追加。</value></data>
   <data name="SearchRulesPlaceholder" xml:space="preserve"><value>ルール検索</value></data>
-  <data name="SearchEmptyTitle" xml:space="preserve"><value>一致なし</value></data>
+  <data name="SearchEmptyTitle" xml:space="preserve"><value>「{0}」に一致するルールはありません</value></data>
   <data name="SearchEmptySubtitle" xml:space="preserve"><value>別のタイトルか exe を試す。</value></data>
   <data name="AddRuleTooltip" xml:space="preserve"><value>ルール追加</value></data>
   <data name="AddRuleTitle" xml:space="preserve"><value>ルール追加</value></data>

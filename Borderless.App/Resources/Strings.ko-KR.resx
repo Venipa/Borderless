@@ -45,7 +45,7 @@
   <data name="EmptyTitle" xml:space="preserve"><value>규칙 없음</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>+ 로 첫 규칙을 추가하세요.</value></data>
   <data name="SearchRulesPlaceholder" xml:space="preserve"><value>규칙 검색</value></data>
-  <data name="SearchEmptyTitle" xml:space="preserve"><value>일치 없음</value></data>
+  <data name="SearchEmptyTitle" xml:space="preserve"><value>"{0}"과(와) 일치하는 규칙이 없습니다</value></data>
   <data name="SearchEmptySubtitle" xml:space="preserve"><value>다른 제목이나 exe를 시도하세요.</value></data>
   <data name="AddRuleTooltip" xml:space="preserve"><value>규칙 추가</value></data>
   <data name="AddRuleTitle" xml:space="preserve"><value>규칙 추가</value></data>

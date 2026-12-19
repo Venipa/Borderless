@@ -45,7 +45,7 @@
   <data name="EmptyTitle" xml:space="preserve"><value>Ще немає правил</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>Натисніть +, щоб додати перше.</value></data>
   <data name="SearchRulesPlaceholder" xml:space="preserve"><value>Пошук правил</value></data>
-  <data name="SearchEmptyTitle" xml:space="preserve"><value>Нічого не знайдено</value></data>
+  <data name="SearchEmptyTitle" xml:space="preserve"><value>Немає правил, що відповідають «{0}»</value></data>
   <data name="SearchEmptySubtitle" xml:space="preserve"><value>Спробуйте інший заголовок або exe.</value></data>
   <data name="AddRuleTooltip" xml:space="preserve"><value>Додати правило</value></data>
   <data name="AddRuleTitle" xml:space="preserve"><value>Додати правило</value></data>

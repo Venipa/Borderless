@@ -45,7 +45,7 @@
   <data name="EmptyTitle" xml:space="preserve"><value>Aucune règle</value></data>
   <data name="EmptySubtitle" xml:space="preserve"><value>Appuie sur + pour ajouter une règle.</value></data>
   <data name="SearchRulesPlaceholder" xml:space="preserve"><value>Rechercher</value></data>
-  <data name="SearchEmptyTitle" xml:space="preserve"><value>Aucun résultat</value></data>
+  <data name="SearchEmptyTitle" xml:space="preserve"><value>Aucune règle ne correspond à « {0} »</value></data>
   <data name="SearchEmptySubtitle" xml:space="preserve"><value>Essaie un autre titre ou exe.</value></data>
   <data name="AddRuleTooltip" xml:space="preserve"><value>Ajouter une règle</value></data>
   <data name="AddRuleTitle" xml:space="preserve"><value>Ajouter une règle</value></data>
