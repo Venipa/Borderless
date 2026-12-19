@@ -243,4 +243,27 @@
   <data name="ImportEmpty" xml:space="preserve"><value>There are no rules in this file.</value></data>
   <data name="ImportFailed" xml:space="preserve"><value>Could not read the file: {0}</value></data>
   <data name="ExportFailed" xml:space="preserve"><value>Could not write the file: {0}</value></data>
+  <data name="GroupPerformance" xml:space="preserve"><value>Performance</value></data>
+  <data name="PriorityLabel" xml:space="preserve"><value>Process priority</value></data>
+  <data name="DontChange" xml:space="preserve"><value>Don't change</value></data>
+  <data name="PriorityAboveNormal" xml:space="preserve"><value>Above normal</value></data>
+  <data name="PriorityHigh" xml:space="preserve"><value>High</value></data>
+  <data name="PowerPlanLabel" xml:space="preserve"><value>Power plan</value></data>
+  <data name="PowerPlanMissing" xml:space="preserve"><value>Not on this PC</value></data>
+  <data name="PerformanceHint" xml:space="preserve"><value>While in front. Your previous plan comes back afterwards.</value></data>
+  <data name="ToggleHideTaskbar" xml:space="preserve"><value>Hide taskbar</value></data>
+  <data name="ToggleHideTaskbarHint" xml:space="preserve"><value>On this game's monitor while it is in front.</value></data>
+  <data name="MonitorLabel" xml:space="preserve"><value>Monitor</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>main</value></data>
+  <data name="MonitorAny" xml:space="preserve"><value>Stays on the monitor it is on.</value></data>
+  <data name="MonitorMissing" xml:space="preserve"><value>The chosen monitor is not connected. The window stays where it is.</value></data>
+  <data name="ToggleLowerOtherApps" xml:space="preserve"><value>Lower other apps</value></data>
+  <data name="LowerOtherAppsHint" xml:space="preserve"><value>{0} to {1}% while in front</value></data>
+  <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>Add apps in Settings first.</value></data>
+  <data name="AppsToLower" xml:space="preserve"><value>Apps to lower</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>Pick from apps that are playing sound.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Add app</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>No other apps are playing sound.</value></data>
+  <data name="RemoveApp" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="LowerTo" xml:space="preserve"><value>Lower to</value></data>
 </root>

@@ -235,4 +235,27 @@
   <data name="ImportEmpty" xml:space="preserve"><value>此文件中没有规则。</value></data>
   <data name="ImportFailed" xml:space="preserve"><value>无法读取文件: {0}</value></data>
   <data name="ExportFailed" xml:space="preserve"><value>无法写入文件: {0}</value></data>
+  <data name="GroupPerformance" xml:space="preserve"><value>性能</value></data>
+  <data name="PriorityLabel" xml:space="preserve"><value>进程优先级</value></data>
+  <data name="DontChange" xml:space="preserve"><value>不更改</value></data>
+  <data name="PriorityAboveNormal" xml:space="preserve"><value>高于正常</value></data>
+  <data name="PriorityHigh" xml:space="preserve"><value>高</value></data>
+  <data name="PowerPlanLabel" xml:space="preserve"><value>电源计划</value></data>
+  <data name="PowerPlanMissing" xml:space="preserve"><value>此电脑上没有</value></data>
+  <data name="PerformanceHint" xml:space="preserve"><value>仅在前台时生效，之后恢复原来的计划。</value></data>
+  <data name="ToggleHideTaskbar" xml:space="preserve"><value>隐藏任务栏</value></data>
+  <data name="ToggleHideTaskbarHint" xml:space="preserve"><value>游戏在前台时，在其所在显示器上隐藏。</value></data>
+  <data name="MonitorLabel" xml:space="preserve"><value>显示器</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>主显示器</value></data>
+  <data name="MonitorAny" xml:space="preserve"><value>保留在当前显示器上。</value></data>
+  <data name="MonitorMissing" xml:space="preserve"><value>所选显示器未连接。窗口保持在原位。</value></data>
+  <data name="ToggleLowerOtherApps" xml:space="preserve"><value>降低其他应用音量</value></data>
+  <data name="LowerOtherAppsHint" xml:space="preserve"><value>在前台时将 {0} 降至 {1}%</value></data>
+  <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>请先在设置中添加应用。</value></data>
+  <data name="AppsToLower" xml:space="preserve"><value>要降低音量的应用</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>从正在播放声音的应用中选择。</value></data>
+  <data name="AddApp" xml:space="preserve"><value>添加应用</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>没有其他应用正在播放声音。</value></data>
+  <data name="RemoveApp" xml:space="preserve"><value>移除 {0}</value></data>
+  <data name="LowerTo" xml:space="preserve"><value>降至</value></data>
 </root>

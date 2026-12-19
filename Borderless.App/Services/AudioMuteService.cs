@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Borderless.App.Helpers;
 using Borderless.App.Models;
+using Borderless.App.Native;
 using Microsoft.Win32.SafeHandles;
 
 namespace Borderless.App.Services;
@@ -10,6 +11,7 @@ namespace Borderless.App.Services;
 /// <summary>
 /// Lowers or mutes a process's Core Audio sessions while it is in the background, then restores them, with an optional fade.
 /// Each level is set once per switch; mixer changes after that are left alone (and learned while lowered).
+/// The same for the apps of "Lower other apps", by executable name, while a game that asks for it is in front.
 /// All COM work runs on one MTA thread that also steps the fades. Windows reports new sessions, mixer changes and
 /// default device switches through hand-written COM sinks (NativeAOT has no built-in COM interop), so nothing is polled.
 /// </summary>
@@ -29,6 +31,7 @@ public sealed unsafe class AudioMuteService : IDisposable
     private readonly Dictionary<int, ProcessAudio> _processes = new();
     // Last target asked for per process, so the engine's repeats of it are dropped before they reach the audio thread.
     private readonly Dictionary<int, AudioTarget> _requested = new();
+    private LowerApps? _requestedApps;
     private readonly LoweredAudioStore? _store;
     private readonly object _gate = new();
     private readonly Queue<Action> _work = new();
@@ -40,6 +43,7 @@ public sealed unsafe class AudioMuteService : IDisposable
 
     // Audio thread only.
     private IntPtr _enumerator, _device, _manager, _sessionSink, _deviceSink;
+    private LowerApps? _apps;
 
     public AudioMuteService(LoweredAudioStore? store = null)
     {
@@ -86,6 +90,50 @@ public sealed unsafe class AudioMuteService : IDisposable
         }
 
         Post(() => ClearNow(processId));
+    }
+
+    /// <summary>Lowers the sessions of these apps, also ones that open later; null = fade them back.</summary>
+    internal void LowerOtherApps(LowerApps? apps)
+    {
+        lock (_gate)
+        {
+            if (LowerApps.Same(_requestedApps, apps))
+            {
+                return;
+            }
+
+            _requestedApps = apps;
+        }
+
+        Post(() => ApplyApps(apps));
+    }
+
+    /// <summary>Startup: puts back apps a previous run left lowered, now or when they open a session again.</summary>
+    public void RestoreApps() => Post(() => ApplyApps(_apps));
+
+    /// <summary>Executable names of the apps that have an audio session now.</summary>
+    public Task<IReadOnlyList<string>> ReadAppsAsync()
+    {
+        var result = new TaskCompletionSource<IReadOnlyList<string>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        Post(() =>
+        {
+            var apps = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                EnumerateSessions(control =>
+                {
+                    if (ProcessIdOf(control) is { } pid && NativeMethods.TryGetProcessFileName(pid) is { } app)
+                    {
+                        apps.Add(app);
+                    }
+                });
+            }
+            finally
+            {
+                result.SetResult([.. apps]);
+            }
+        });
+        return result.Task;
     }
 
     /// <summary>The level the game plays at in front: the one read before lowering while lowered, else its mixer level now.</summary>
@@ -186,6 +234,10 @@ public sealed unsafe class AudioMuteService : IDisposable
         : ShouldLearn(target, true, set, current) ? MixerChange.Learn
         : MixerChange.Adopt;
 
+    /// <summary>The level an app had before it was lowered; a session that starts at the level it was lowered to was closed meanwhile.</summary>
+    internal static float LevelBefore(LoweredAudioEntry? lowered, float current) =>
+        lowered is not null && Math.Abs(current - lowered.SetLevel) <= LearnThreshold ? lowered.Level : current;
+
     internal enum MixerChange
     {
         Ignore,
@@ -273,6 +325,14 @@ public sealed unsafe class AudioMuteService : IDisposable
         lock (_gate)
         {
             var known = _processes.TryGetValue(processId, out var state);
+            if (state?.App is { } app)
+            {
+                // Its own rule takes over, and reads the level it had.
+                PutBackApp(state);
+                state.App = null;
+                _store?.RemoveApp(app);
+            }
+
             if (known && state!.Target == target)
             {
                 return;
@@ -318,7 +378,6 @@ public sealed unsafe class AudioMuteService : IDisposable
         };
         var mute = target.Background == 0;
         var ms = instant ? 0 : FadeMs(_fade, toBackground: target.Background is not null);
-        var now = Stopwatch.GetTimestamp();
         foreach (var s in sessions)
         {
             var to = goal ?? s.Level;
@@ -336,18 +395,129 @@ public sealed unsafe class AudioMuteService : IDisposable
                 }
             }
 
-            s.From = s.Level;
-            s.To = to;
-            s.MuteAtEnd = mute;
-            s.Start = now;
-            s.Ms = ms;
-            s.InFade = ms > 0 && !s.Muted && (mute || Math.Abs(s.From - s.To) > 0.0001f);
-            if (!s.InFade)
+            Begin(s, to, mute, ms);
+        }
+    }
+
+    private void Begin(Session s, float to, bool mute, int ms)
+    {
+        s.From = s.Level;
+        s.To = to;
+        s.MuteAtEnd = mute;
+        s.Start = Stopwatch.GetTimestamp();
+        s.Ms = ms;
+        s.InFade = ms > 0 && !s.Muted && (mute || Math.Abs(s.From - s.To) > 0.0001f);
+        if (!s.InFade)
+        {
+            Finish(s.Owner, s);
+        }
+    }
+
+    private int? LowerTo(string app) => _apps?.Names.Contains(app) == true ? _apps.Percent : null;
+
+    private void ApplyApps(LowerApps? apps)
+    {
+        lock (_gate)
+        {
+            _apps = apps;
+            foreach (var state in _processes.Values.Where(p => p.App is not null))
             {
-                Finish(state, s);
+                foreach (var s in state.Sessions.Values)
+                {
+                    FadeApp(s, state.App!, instant: false);
+                }
             }
+
+            if (apps is not null || _store?.HasApps == true)
+            {
+                EnumerateSessions(control => TakeApp(control, instant: false));
+            }
+
+            ForgetRestoredApps();
+        }
+    }
+
+    /// <summary>Keeps a session of an app that is lowered now, or of one that closed while it was lowered.</summary>
+    private void TakeApp(IntPtr control, bool instant)
+    {
+        if (ProcessIdOf(control) is not { } pid)
+        {
+            return;
         }
 
+        if (!_processes.TryGetValue(pid, out var state))
+        {
+            if (NativeMethods.TryGetProcessFileName(pid) is not { } name || (LowerTo(name) is null && _store?.FindApp(name) is null))
+            {
+                return;
+            }
+
+            state = new ProcessAudio(pid) { App = name };
+        }
+
+        // Without App it is handled by its own rule.
+        if (state.App is { } app && Attach(state, control) is { } session)
+        {
+            _processes[pid] = state;
+            FadeApp(session, app, instant);
+        }
+    }
+
+    /// <summary>Toward the lowered level, or back; a muted app stays muted.</summary>
+    private void FadeApp(Session s, string app, bool instant)
+    {
+        var current = s.InFade ? s.To : s.Level;
+        var percent = LowerTo(app);
+        float to;
+        if (percent is { } p)
+        {
+            if (s.KeepLevel)
+            {
+                return;
+            }
+
+            s.Original ??= LevelBefore(_store?.FindApp(app), current);
+            to = LoweredLevel(s.Original.Value, p);
+            if (to < s.Original)
+            {
+                _store?.SetApp(app, s.Original.Value, to);
+            }
+        }
+        else
+        {
+            to = s.KeepLevel ? current : s.Original ?? LevelBefore(_store?.FindApp(app), current);
+            s.Original = null;
+            s.KeepLevel = false;
+        }
+
+        Begin(s, to, mute: false, instant ? 0 : FadeMs(_fade, toBackground: percent is not null));
+    }
+
+    /// <summary>An app without a session now stays in the file until it opens one.</summary>
+    private void ForgetRestoredApps()
+    {
+        foreach (var state in _processes.Values)
+        {
+            if (state.App is { } app && state.Sessions.Count > 0 && LowerTo(app) is null)
+            {
+                _store?.RemoveApp(app);
+            }
+        }
+    }
+
+    private static void PutBackApp(ProcessAudio state)
+    {
+        foreach (var s in state.Sessions.Values)
+        {
+            var level = s.Original ?? (s.InFade ? s.To : s.Level);
+            s.InFade = false;
+            s.Original = null;
+            s.KeepLevel = false;
+            if (level != s.Level && SetLevel(s.Volume, level))
+            {
+                s.Level = level;
+            }
+        }
     }
 
     private void Finish(ProcessAudio state, Session s)
@@ -464,9 +634,17 @@ public sealed unsafe class AudioMuteService : IDisposable
             foreach (var state in _processes.Values)
             {
                 var sessions = state.Sessions.Values.ToList();
+                gone.AddRange(sessions);
+                if (state.App is { } app)
+                {
+                    PutBackApp(state);
+                    sessions.ForEach(s => s.Attached = false);
+                    _store?.RemoveApp(app);
+                    continue;
+                }
+
                 state.Sessions.Clear();
                 RestoreSessions(state, sessions);
-                gone.AddRange(sessions);
             }
 
             _processes.Clear();
@@ -491,8 +669,16 @@ public sealed unsafe class AudioMuteService : IDisposable
         List<Session> gone = [];
         lock (_gate)
         {
-            foreach (var state in _processes.Values)
+            foreach (var state in _processes.Values.ToList())
             {
+                if (state.App is { } app)
+                {
+                    // Windows keeps levels per device: don't leave the old one lowered.
+                    PutBackApp(state);
+                    _store?.RemoveApp(app);
+                    _processes.Remove(state.ProcessId);
+                }
+
                 foreach (var s in state.Sessions.Values)
                 {
                     s.Attached = false;
@@ -513,6 +699,8 @@ public sealed unsafe class AudioMuteService : IDisposable
                 UpdateStore(state);
             }
         }
+
+        ApplyApps(_apps);
     }
 
     private void OnSessionCreated(IntPtr control)
@@ -521,11 +709,19 @@ public sealed unsafe class AudioMuteService : IDisposable
         {
             lock (_gate)
             {
-                if (ProcessIdOf(control) is { } pid && _processes.TryGetValue(pid, out var state) && Attach(state, control) is { } session)
+                // The current level at once; a fade is for the switch, not for a sound that starts later.
+                if (ProcessIdOf(control) is { } pid && _processes.TryGetValue(pid, out var state) && state.App is null)
                 {
-                    // The current level at once; a fade is for the switch, not for a sound that starts later.
-                    Start(state, [session], instant: true);
-                    UpdateStore(state);
+                    if (Attach(state, control) is { } session)
+                    {
+                        Start(state, [session], instant: true);
+                        UpdateStore(state);
+                    }
+                }
+                else
+                {
+                    TakeApp(control, instant: true);
+                    ForgetRestoredApps();
                 }
             }
         }
@@ -546,6 +742,10 @@ public sealed unsafe class AudioMuteService : IDisposable
 
             session.Attached = false;
             session.Owner.Sessions.Remove(session.Id);
+            if (session.Owner is { App: not null, Sessions.Count: 0 } app)
+            {
+                _processes.Remove(app.ProcessId);
+            }
         }
 
         Detach([session]);
@@ -565,6 +765,19 @@ public sealed unsafe class AudioMuteService : IDisposable
             if (change == MixerChange.Ignore)
             {
                 return;
+            }
+
+            if (state.App is { } app)
+            {
+                if (Math.Abs(level - s.Level) <= LearnThreshold)
+                {
+                    s.Muted = muted;
+                    return;
+                }
+
+                // The user's level now: nothing is put back over it.
+                s.KeepLevel = LowerTo(app) is not null;
+                s.Original = null;
             }
 
             var wasFading = s.InFade;
@@ -880,6 +1093,9 @@ public sealed unsafe class AudioMuteService : IDisposable
     {
         public readonly int ProcessId = processId;
 
+        // Executable name while it is handled as one of the other apps; null = by its own rule.
+        public string? App;
+
         // default = in front, level left alone.
         public AudioTarget Target;
 
@@ -905,6 +1121,10 @@ public sealed unsafe class AudioMuteService : IDisposable
         // Level the session has (set by Borderless or adopted from the mixer).
         public float Level;
         public bool Muted;
+
+        // Other apps only: the level before lowering, and whether the user changed it since.
+        public float? Original;
+        public bool KeepLevel;
 
         public bool InFade;
         public bool MuteAtEnd;
@@ -1166,6 +1386,25 @@ public sealed unsafe class AudioMuteService : IDisposable
 
     [DllImport("kernel32.dll")]
     private static extern int SetWaitableTimer(IntPtr timer, long* dueTime, int period, IntPtr completion, IntPtr arg, int resume);
+}
+
+/// <summary>Apps to lower while a game is in front, by executable name.</summary>
+internal sealed record LowerApps(HashSet<string> Names, int Percent)
+{
+    /// <summary>The listed apps without the game itself and without apps whose own rule sets their volume; null when none is left.</summary>
+    public static LowerApps? For(IEnumerable<string> listed, int percent, string? game, IEnumerable<string?> ownVolume)
+    {
+        var names = new HashSet<string>(listed, StringComparer.OrdinalIgnoreCase);
+        foreach (var app in ownVolume.Append(game).OfType<string>())
+        {
+            names.Remove(app);
+        }
+
+        return names.Count > 0 ? new LowerApps(names, percent) : null;
+    }
+
+    public static bool Same(LowerApps? a, LowerApps? b) =>
+        a is null || b is null ? ReferenceEquals(a, b) : a.Percent == b.Percent && a.Names.SetEquals(b.Names);
 }
 
 /// <summary>Fade durations in ms per direction.</summary>

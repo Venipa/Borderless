@@ -39,14 +39,17 @@ Windows desktop app that keeps games and other windows in borderless (and relate
 ### Window & video
 - Force **borderless** chrome (re-asserted if the app restores borders)
 - **Always on top**
-- **Expand / max size** to the current monitor
+- **Expand / max size** to the current monitor, or to one chosen per rule on a map of your monitors
 - **Custom position and size**
+- **Hide the taskbar** on the game's monitor while it is in front
 
 ### Input & audio
 - **Lock cursor** to the focused window (Alt+Tab releases)
 - **Hide cursor** while focused (Alt+Tab restores)
 - **Remove game menus** (window menu bar) while the rule is active
 - **Game volume**: mute the game or lower it while it is not in front, and optionally set its level while in front; mixer changes made in the background are kept, and levels come back after a crash
+- **Lower other apps** you pick (music, browser) while a game is in front
+- **Process priority and power plan** while a game is in front; a value another program sets meanwhile is left alone
 - **Fades** between the two levels (Short / Medium / Long), starting the moment focus changes
 - **Global hotkeys** (off by default) to switch borderless, cursor lock or game volume for the game in front, or add a rule for it; a short note over the game confirms the change
 

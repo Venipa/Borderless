@@ -235,4 +235,27 @@
   <data name="ImportEmpty" xml:space="preserve"><value>In questo file non ci sono regole.</value></data>
   <data name="ImportFailed" xml:space="preserve"><value>Impossibile leggere il file: {0}</value></data>
   <data name="ExportFailed" xml:space="preserve"><value>Impossibile scrivere il file: {0}</value></data>
+  <data name="GroupPerformance" xml:space="preserve"><value>Prestazioni</value></data>
+  <data name="PriorityLabel" xml:space="preserve"><value>Priorità del processo</value></data>
+  <data name="DontChange" xml:space="preserve"><value>Non modificare</value></data>
+  <data name="PriorityAboveNormal" xml:space="preserve"><value>Superiore al normale</value></data>
+  <data name="PriorityHigh" xml:space="preserve"><value>Alta</value></data>
+  <data name="PowerPlanLabel" xml:space="preserve"><value>Combinazione risparmio energia</value></data>
+  <data name="PowerPlanMissing" xml:space="preserve"><value>Non presente su questo PC</value></data>
+  <data name="PerformanceHint" xml:space="preserve"><value>Mentre è in primo piano. Poi torna la combinazione precedente.</value></data>
+  <data name="ToggleHideTaskbar" xml:space="preserve"><value>Nascondi barra delle applicazioni</value></data>
+  <data name="ToggleHideTaskbarHint" xml:space="preserve"><value>Sul monitor di questo gioco mentre è in primo piano.</value></data>
+  <data name="MonitorLabel" xml:space="preserve"><value>Monitor</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>principale</value></data>
+  <data name="MonitorAny" xml:space="preserve"><value>Resta sul monitor in cui si trova.</value></data>
+  <data name="MonitorMissing" xml:space="preserve"><value>Il monitor scelto non è collegato. La finestra resta dov'è.</value></data>
+  <data name="ToggleLowerOtherApps" xml:space="preserve"><value>Abbassa le altre app</value></data>
+  <data name="LowerOtherAppsHint" xml:space="preserve"><value>{0} al {1}% in primo piano</value></data>
+  <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>Aggiungi prima le app nelle impostazioni.</value></data>
+  <data name="AppsToLower" xml:space="preserve"><value>App da abbassare</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>Scegli tra le app che stanno riproducendo audio.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Aggiungi app</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>Nessun'altra app sta riproducendo audio.</value></data>
+  <data name="RemoveApp" xml:space="preserve"><value>Rimuovi {0}</value></data>
+  <data name="LowerTo" xml:space="preserve"><value>Abbassa a</value></data>
 </root>

@@ -9,6 +9,9 @@ internal static class RuleImport
 {
     public const int MaxBytes = 1024 * 1024;
 
+    // Windows' own limit for a device path in DISPLAY_DEVICE.
+    private const int MaxMonitorIdLength = 128;
+
     /// <summary>The usable rules of a file in the rules.json format, or null when it is not a list of rules.</summary>
     public static List<ProcessRule>? Parse(string json)
     {
@@ -50,6 +53,9 @@ internal static class RuleImport
 
             rule.BackgroundVolume = rule.BackgroundVolume <= 0 ? 0 : Math.Clamp(rule.BackgroundVolume, 5, 100);
             rule.ForegroundVolume = rule.ForegroundVolume is { } front ? Math.Clamp(front, 5, 100) : null;
+            rule.MonitorId = ((string?)rule.MonitorId)?.Trim() is { Length: <= MaxMonitorIdLength } monitor ? monitor : string.Empty;
+            rule.Priority = Enum.IsDefined(rule.Priority) ? rule.Priority : GamePriority.Unchanged;
+            rule.PowerPlan = Guid.TryParse(rule.PowerPlan, out var plan) ? plan.ToString() : string.Empty;
             rule.CustomWidth = Math.Max(0, rule.CustomWidth);
             rule.CustomHeight = Math.Max(0, rule.CustomHeight);
             rule.IsExpandToScreen &= !rule.UseCustomDimension;

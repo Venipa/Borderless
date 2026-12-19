@@ -12,6 +12,8 @@ public partial class VolumeRow
 
     public int Value { get; set; }
 
+    public bool IsEnabled { get; set; } = true;
+
     /// <summary>When set, a dot after the label marks the value as read live from the game; this is its tooltip.</summary>
     public string? LiveTip { get; set; }
 
@@ -30,7 +32,7 @@ public partial class VolumeRow
     // The value bubble shows while the slider is held; the release can land anywhere in the window.
     private void StartDrag(PointerEvent e)
     {
-        if (e.Button != PointerButtons.Left || Root?.Input is not { } input)
+        if (!IsEnabled || e.Button != PointerButtons.Left || Root?.Input is not { } input)
         {
             return;
         }

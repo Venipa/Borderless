@@ -50,6 +50,21 @@ public sealed partial class ProcessRule : ObservableObject
     /// <summary>Custom height. 0 = use monitor height at apply time.</summary>
     public int CustomHeight { get; set; }
 
+    /// <summary>Monitor for Max size and Custom dimension, as its device interface path; empty = the one the window is on.</summary>
+    public string MonitorId { get; set; } = string.Empty;
+
+    /// <summary>Hide the taskbar on the game's monitor while the game is in front.</summary>
+    public bool HideTaskbar { get; set; }
+
+    /// <summary>Lower the apps listed in Settings while the game is in front.</summary>
+    public bool LowerOtherApps { get; set; }
+
+    /// <summary>Process priority while in front.</summary>
+    public GamePriority Priority { get; set; }
+
+    /// <summary>GUID of the Windows power plan while in front; empty = don't change. A string, so a bad one can't make the whole file unreadable.</summary>
+    public string PowerPlan { get; set; } = string.Empty;
+
     /// <summary>Lower this game's volume while it is in the background (to <see cref="BackgroundVolume"/>).</summary>
     public bool MuteInBackground { get; set; }
 

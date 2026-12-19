@@ -235,4 +235,27 @@
   <data name="ImportEmpty" xml:space="preserve"><value>У цьому файлі немає правил.</value></data>
   <data name="ImportFailed" xml:space="preserve"><value>Не вдалося прочитати файл: {0}</value></data>
   <data name="ExportFailed" xml:space="preserve"><value>Не вдалося записати файл: {0}</value></data>
+  <data name="GroupPerformance" xml:space="preserve"><value>Продуктивність</value></data>
+  <data name="PriorityLabel" xml:space="preserve"><value>Пріоритет процесу</value></data>
+  <data name="DontChange" xml:space="preserve"><value>Не змінювати</value></data>
+  <data name="PriorityAboveNormal" xml:space="preserve"><value>Вище звичайного</value></data>
+  <data name="PriorityHigh" xml:space="preserve"><value>Високий</value></data>
+  <data name="PowerPlanLabel" xml:space="preserve"><value>План живлення</value></data>
+  <data name="PowerPlanMissing" xml:space="preserve"><value>Немає на цьому ПК</value></data>
+  <data name="PerformanceHint" xml:space="preserve"><value>Поки гра на передньому плані. Потім повертається попередній план.</value></data>
+  <data name="ToggleHideTaskbar" xml:space="preserve"><value>Приховати панель завдань</value></data>
+  <data name="ToggleHideTaskbarHint" xml:space="preserve"><value>На моніторі цієї гри, поки вона на передньому плані.</value></data>
+  <data name="MonitorLabel" xml:space="preserve"><value>Монітор</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>основний</value></data>
+  <data name="MonitorAny" xml:space="preserve"><value>Залишається на поточному моніторі.</value></data>
+  <data name="MonitorMissing" xml:space="preserve"><value>Вибраний монітор не підключено. Вікно залишається на місці.</value></data>
+  <data name="ToggleLowerOtherApps" xml:space="preserve"><value>Стишувати інші програми</value></data>
+  <data name="LowerOtherAppsHint" xml:space="preserve"><value>{0} до {1}% на передньому плані</value></data>
+  <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>Спочатку додайте програми в налаштуваннях.</value></data>
+  <data name="AppsToLower" xml:space="preserve"><value>Програми для стишення</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>Виберіть із програм, що відтворюють звук.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Додати програму</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>Інші програми не відтворюють звук.</value></data>
+  <data name="RemoveApp" xml:space="preserve"><value>Вилучити {0}</value></data>
+  <data name="LowerTo" xml:space="preserve"><value>Стишити до</value></data>
 </root>

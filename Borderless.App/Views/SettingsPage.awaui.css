@@ -32,6 +32,35 @@
     flex-direction: column;
 }
 
+.chips {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.chip {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 2px 2px 2px 10px;
+    border: 1px solid var(--aw-border);
+    border-radius: 6px;
+    background-color: var(--aw-control);
+}
+
+.chip-text {
+    min-width: 0;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .about-author {
     margin: 4px 0 10px 0;
 }

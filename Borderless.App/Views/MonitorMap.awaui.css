@@ -1,0 +1,41 @@
+.mon-map {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.mon-title {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.mon-area {
+    position: relative;
+    width: 100%;
+}
+
+.mon-place {
+    position: absolute;
+    display: flex;
+    padding: 2px;
+}
+
+.mon-number {
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 600;
+}
+
+.mon-size {
+    font-size: 10px;
+    line-height: 13px;
+    color: var(--aw-text-muted);
+    text-align: center;
+}
+
+.mon-note {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--aw-text-muted);
+}

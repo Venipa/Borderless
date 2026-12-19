@@ -213,7 +213,7 @@
     flex-direction: row;
     align-items: center;
     gap: 8px;
-    margin-top: 10px;
+    margin-bottom: 12px;
 }
 
 .dim-summary {

@@ -54,6 +54,18 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     private bool _defaultRemoveGameMenus;
 
     [ObservableProperty]
+    private bool _defaultHideTaskbar;
+
+    [ObservableProperty]
+    private bool _defaultLowerOtherApps;
+
+    [ObservableProperty]
+    private GamePriority _defaultPriority;
+
+    [ObservableProperty]
+    private string _defaultPowerPlan = string.Empty;
+
+    [ObservableProperty]
     private bool _defaultIsEnabled = true;
 
     [ObservableProperty]
@@ -86,6 +98,13 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
 
     [ObservableProperty]
     private FadeSpeed _fadeSpeed = FadeSpeed.Medium;
+
+    /// <summary>Executable names that rules with "Lower other apps" lower.</summary>
+    [ObservableProperty]
+    private IReadOnlyList<string> _lowerApps = [];
+
+    [ObservableProperty]
+    private int _lowerAppsLevel = 30;
 
     [ObservableProperty]
     private bool _hotkeysEnabled;
@@ -153,6 +172,10 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         DefaultLockCursor = settings.Defaults.LockCursor;
         DefaultHideCursor = settings.Defaults.HideCursor;
         DefaultRemoveGameMenus = settings.Defaults.RemoveGameMenus;
+        DefaultHideTaskbar = settings.Defaults.HideTaskbar;
+        DefaultLowerOtherApps = settings.Defaults.LowerOtherApps;
+        DefaultPriority = settings.Defaults.Priority;
+        DefaultPowerPlan = settings.Defaults.PowerPlan ?? string.Empty;
         DefaultIsEnabled = settings.Defaults.IsEnabled;
         DefaultMatchCondition = settings.Defaults.MatchCondition;
         StartOnStartup = settings.StartOnStartup;
@@ -166,6 +189,8 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         ShowUpdateDialog = settings.ShowUpdateDialog ?? true;
         FadeVolume = settings.FadeVolume;
         FadeSpeed = settings.FadeSpeed;
+        LowerApps = settings.LowerApps ?? [];
+        LowerAppsLevel = Math.Clamp(settings.LowerAppsLevel, 5, 100);
         HotkeysEnabled = settings.HotkeysEnabled;
         _hotkeys =
         [
@@ -205,8 +230,17 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         LockCursor = DefaultLockCursor,
         HideCursor = DefaultHideCursor,
         RemoveGameMenus = DefaultRemoveGameMenus,
+        HideTaskbar = DefaultHideTaskbar,
+        LowerOtherApps = DefaultLowerOtherApps,
+        Priority = DefaultPriority,
+        PowerPlan = DefaultPowerPlan,
         IsEnabled = DefaultIsEnabled
     };
+
+    /// <summary>What "Lower other apps" does now, shown under that switch.</summary>
+    public string LowerOtherAppsText => LowerApps.Count == 0
+        ? Loc.Get("LowerOtherAppsEmpty")
+        : Loc.Format("LowerOtherAppsHint", string.Join(", ", LowerApps), LowerAppsLevel);
 
     public GlobalHotKeyGesture? GetHotkey(HotkeyAction action) => _hotkeys[(int)action];
 
@@ -479,6 +513,10 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     partial void OnDefaultLockCursorChanged(bool value) => ScheduleSave();
     partial void OnDefaultHideCursorChanged(bool value) => ScheduleSave();
     partial void OnDefaultRemoveGameMenusChanged(bool value) => ScheduleSave();
+    partial void OnDefaultHideTaskbarChanged(bool value) => ScheduleSave();
+    partial void OnDefaultLowerOtherAppsChanged(bool value) => ScheduleSave();
+    partial void OnDefaultPriorityChanged(GamePriority value) => ScheduleSave();
+    partial void OnDefaultPowerPlanChanged(string value) => ScheduleSave();
     partial void OnDefaultIsEnabledChanged(bool value) => ScheduleSave();
 
     partial void OnDefaultMatchConditionChanged(MatchCondition value)
@@ -541,6 +579,8 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     partial void OnShowUpdateDialogChanged(bool value) => ScheduleSave();
     partial void OnFadeVolumeChanged(bool value) => ScheduleSave();
     partial void OnFadeSpeedChanged(FadeSpeed value) => ScheduleSave();
+    partial void OnLowerAppsChanged(IReadOnlyList<string> value) => ScheduleSave();
+    partial void OnLowerAppsLevelChanged(int value) => ScheduleSave();
     partial void OnHotkeysEnabledChanged(bool value) => ScheduleSave();
 
     private void ScheduleSave()
@@ -615,6 +655,8 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         ShowUpdateDialog = ShowUpdateDialog,
         FadeVolume = FadeVolume,
         FadeSpeed = FadeSpeed,
+        LowerApps = [.. LowerApps],
+        LowerAppsLevel = LowerAppsLevel,
         HotkeysEnabled = HotkeysEnabled,
         HotkeyAddRule = HotkeyText.Format(GetHotkey(HotkeyAction.AddRule)),
         HotkeyBorderless = HotkeyText.Format(GetHotkey(HotkeyAction.Borderless)),

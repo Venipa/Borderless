@@ -104,6 +104,13 @@ public sealed class BorderlessApp : Application
         var loweredAudio = new LoweredAudioStore(settingsStore.Folder);
         var audio = new AudioMuteService(loweredAudio);
         loweredAudio.RestoreLeftovers(audio.RestoreLevel);
+        if (loweredAudio.HasApps)
+        {
+            audio.RestoreApps();
+        }
+
+        var frontEffects = new FrontEffectsService(settingsStore.Folder);
+        frontEffects.RestoreLeftovers();
         void ApplyFade() => audio.Fade = settings.FadeVolume ? AudioMuteService.FadeDurations(settings.FadeSpeed) : null;
         ApplyFade();
         settings.PropertyChanged += (_, e) =>
@@ -112,12 +119,18 @@ public sealed class BorderlessApp : Application
             {
                 ApplyFade();
             }
+            else if (e.PropertyName is nameof(AppSettingsViewModel.LowerApps) or nameof(AppSettingsViewModel.LowerAppsLevel))
+            {
+                ApplyOtherApps();
+            }
             else if (e.PropertyName is nameof(AppSettingsViewModel.HotkeysEnabled) or nameof(AppSettingsViewModel.RecordingHotkey))
             {
                 ApplyHotkeys();
             }
         };
-        _ruleEngine = new RuleEngineService(new WindowStyleService(), audio, new InputCaptureService());
+        _ruleEngine = new RuleEngineService(new WindowStyleService(), audio, new InputCaptureService(), frontEffects);
+        void ApplyOtherApps() => _ruleEngine!.OtherApps = (settings.LowerApps, settings.LowerAppsLevel);
+        ApplyOtherApps();
         MainViewModel = new MainViewModel(ruleStore, _ruleEngine, ProcessCatalog, settings);
         MainViewModel.RulesSaved += RefreshTray;
         MainViewModel.PropertyChanged += (_, e) =>
@@ -176,6 +189,8 @@ public sealed class BorderlessApp : Application
 
     public override void OnExit(int exitCode)
     {
+        // First, so nothing below can keep the taskbar, power plan or volumes from being put back.
+        _ruleEngine?.Dispose();
         _tray?.Dispose();
         _hotkeys?.Dispose();
         if (MainViewModel is not null)
@@ -194,7 +209,6 @@ public sealed class BorderlessApp : Application
             MainViewModel.Settings.Dispose();
         }
 
-        _ruleEngine?.Dispose();
         base.OnExit(exitCode);
     }
 
@@ -206,6 +220,10 @@ public sealed class BorderlessApp : Application
         {
             starting._hotkeys = new HotkeyService(hotkeys, starting.OnHotkey);
             starting.ApplyHotkeys();
+            if (platform.Screens is { } screens)
+            {
+                screens.Changed += UiRefresh.Request;
+            }
         }
 
         if (_current is not { _tray: null } app || platform.GetService<TrayIconProvider>() is not { } trayProvider)

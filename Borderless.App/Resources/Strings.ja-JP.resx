@@ -235,4 +235,27 @@
   <data name="ImportEmpty" xml:space="preserve"><value>このファイルにルールはありません。</value></data>
   <data name="ImportFailed" xml:space="preserve"><value>ファイルを読み込めませんでした: {0}</value></data>
   <data name="ExportFailed" xml:space="preserve"><value>ファイルに書き込めませんでした: {0}</value></data>
+  <data name="GroupPerformance" xml:space="preserve"><value>パフォーマンス</value></data>
+  <data name="PriorityLabel" xml:space="preserve"><value>プロセスの優先度</value></data>
+  <data name="DontChange" xml:space="preserve"><value>変更しない</value></data>
+  <data name="PriorityAboveNormal" xml:space="preserve"><value>通常以上</value></data>
+  <data name="PriorityHigh" xml:space="preserve"><value>高</value></data>
+  <data name="PowerPlanLabel" xml:space="preserve"><value>電源プラン</value></data>
+  <data name="PowerPlanMissing" xml:space="preserve"><value>この PC にありません</value></data>
+  <data name="PerformanceHint" xml:space="preserve"><value>前面にある間だけ有効です。その後は元のプランに戻ります。</value></data>
+  <data name="ToggleHideTaskbar" xml:space="preserve"><value>タスクバーを隠す</value></data>
+  <data name="ToggleHideTaskbarHint" xml:space="preserve"><value>ゲームが前面にある間、そのモニターで隠します。</value></data>
+  <data name="MonitorLabel" xml:space="preserve"><value>モニター</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>メイン</value></data>
+  <data name="MonitorAny" xml:space="preserve"><value>現在のモニターのままにします。</value></data>
+  <data name="MonitorMissing" xml:space="preserve"><value>選択したモニターは接続されていません。ウィンドウは今の位置のままです。</value></data>
+  <data name="ToggleLowerOtherApps" xml:space="preserve"><value>他のアプリの音量を下げる</value></data>
+  <data name="LowerOtherAppsHint" xml:space="preserve"><value>前面にある間、{0} を {1}% に</value></data>
+  <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>先に設定でアプリを追加してください。</value></data>
+  <data name="AppsToLower" xml:space="preserve"><value>音量を下げるアプリ</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>音を再生しているアプリから選びます。</value></data>
+  <data name="AddApp" xml:space="preserve"><value>アプリを追加</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>音を再生している他のアプリはありません。</value></data>
+  <data name="RemoveApp" xml:space="preserve"><value>{0} を削除</value></data>
+  <data name="LowerTo" xml:space="preserve"><value>下げる音量</value></data>
 </root>

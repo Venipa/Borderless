@@ -235,4 +235,27 @@
   <data name="ImportEmpty" xml:space="preserve"><value>此檔案中沒有規則。</value></data>
   <data name="ImportFailed" xml:space="preserve"><value>無法讀取檔案: {0}</value></data>
   <data name="ExportFailed" xml:space="preserve"><value>無法寫入檔案: {0}</value></data>
+  <data name="GroupPerformance" xml:space="preserve"><value>效能</value></data>
+  <data name="PriorityLabel" xml:space="preserve"><value>處理程序優先順序</value></data>
+  <data name="DontChange" xml:space="preserve"><value>不變更</value></data>
+  <data name="PriorityAboveNormal" xml:space="preserve"><value>高於正常</value></data>
+  <data name="PriorityHigh" xml:space="preserve"><value>高</value></data>
+  <data name="PowerPlanLabel" xml:space="preserve"><value>電源計劃</value></data>
+  <data name="PowerPlanMissing" xml:space="preserve"><value>此電腦上沒有</value></data>
+  <data name="PerformanceHint" xml:space="preserve"><value>僅在前景時生效，之後會恢復原本的計劃。</value></data>
+  <data name="ToggleHideTaskbar" xml:space="preserve"><value>隱藏工作列</value></data>
+  <data name="ToggleHideTaskbarHint" xml:space="preserve"><value>遊戲在前景時，在其所在螢幕上隱藏。</value></data>
+  <data name="MonitorLabel" xml:space="preserve"><value>螢幕</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>主螢幕</value></data>
+  <data name="MonitorAny" xml:space="preserve"><value>保留在目前的螢幕上。</value></data>
+  <data name="MonitorMissing" xml:space="preserve"><value>所選螢幕未連接。視窗會留在原位。</value></data>
+  <data name="ToggleLowerOtherApps" xml:space="preserve"><value>降低其他應用程式音量</value></data>
+  <data name="LowerOtherAppsHint" xml:space="preserve"><value>在前景時將 {0} 降至 {1}%</value></data>
+  <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>請先在設定中新增應用程式。</value></data>
+  <data name="AppsToLower" xml:space="preserve"><value>要降低音量的應用程式</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>從正在播放聲音的應用程式中選擇。</value></data>
+  <data name="AddApp" xml:space="preserve"><value>新增應用程式</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>沒有其他應用程式正在播放聲音。</value></data>
+  <data name="RemoveApp" xml:space="preserve"><value>移除 {0}</value></data>
+  <data name="LowerTo" xml:space="preserve"><value>降至</value></data>
 </root>

@@ -6,6 +6,10 @@
     margin-top: 12px;
 }
 
+.vol-disabled {
+    opacity: 0.5;
+}
+
 /* Fixed width so the In front and In background sliders line up. */
 .vol-label {
     width: 96px;

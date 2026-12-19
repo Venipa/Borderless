@@ -1,0 +1,31 @@
+.perf {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.perf-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.perf-label {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+}
+
+.perf-control {
+    width: 170px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.perf-hint {
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--aw-text-muted);
+}

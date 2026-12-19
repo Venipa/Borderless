@@ -15,15 +15,23 @@ public sealed class LoweredAudioEntry
     public float Level { get; set; }
 
     public bool Muted { get; set; }
+
+    /// <summary>Set for an app lowered by "Lower other apps": its executable name; the process does not matter then.</summary>
+    public string? App { get; set; }
+
+    /// <summary>The level <see cref="App"/> was lowered to; it only gets its level back while it still has this one.</summary>
+    public float SetLevel { get; set; }
 }
 
 /// <summary>
-/// lowered-audio.json next to settings.json: one entry per process while it is lowered.
+/// lowered-audio.json next to settings.json: one entry per process while it is lowered, and one per lowered app until a
+/// session of it got its level back (Windows remembers levels per app, so one that closed while lowered starts quiet).
 /// </summary>
 public sealed class LoweredAudioStore
 {
     private readonly string _filePath;
     private readonly Dictionary<int, LoweredAudioEntry> _entries = new();
+    private readonly Dictionary<string, LoweredAudioEntry> _apps = new(StringComparer.OrdinalIgnoreCase);
 
     public LoweredAudioStore(string folder)
     {
@@ -56,25 +64,45 @@ public sealed class LoweredAudioStore
         }
     }
 
-    /// <summary>Startup, before the engine runs: puts back what a previous run left lowered, then deletes the file.</summary>
+    public bool HasApps => _apps.Count > 0;
+
+    public LoweredAudioEntry? FindApp(string app) => _apps.GetValueOrDefault(app);
+
+    public void SetApp(string app, float level, float setLevel)
+    {
+        if (FindApp(app) is { } entry && entry.Level == level && entry.SetLevel == setLevel)
+        {
+            return;
+        }
+
+        _apps[app] = new LoweredAudioEntry { App = app, Level = level, SetLevel = setLevel };
+        Write();
+    }
+
+    public void RemoveApp(string app)
+    {
+        if (_apps.Remove(app))
+        {
+            Write();
+        }
+    }
+
+    /// <summary>Startup, before the engine runs: puts back games a previous run left lowered, and keeps the apps for the audio service.</summary>
     public void RestoreLeftovers(Action<int, float> restore)
     {
         foreach (var entry in Load())
         {
-            if (ShouldRestore(entry, TryGetStartTimeUtc(entry.ProcessId)))
+            if (entry.App is { } app)
+            {
+                _apps[app] = entry;
+            }
+            else if (ShouldRestore(entry, TryGetStartTimeUtc(entry.ProcessId)))
             {
                 restore(entry.ProcessId, entry.Level);
             }
         }
 
-        try
-        {
-            File.Delete(_filePath);
-        }
-        catch
-        {
-            // Next lowering rewrites it anyway.
-        }
+        Write();
     }
 
     internal IReadOnlyList<LoweredAudioEntry> Load()
@@ -112,13 +140,13 @@ public sealed class LoweredAudioStore
     {
         try
         {
-            if (_entries.Count == 0)
+            if (_entries.Count + _apps.Count == 0)
             {
                 File.Delete(_filePath);
             }
             else
             {
-                AtomicFile.WriteAllText(_filePath, JsonSerializer.Serialize(_entries.Values.ToList(), AppJson.Default.ListLoweredAudioEntry));
+                AtomicFile.WriteAllText(_filePath, JsonSerializer.Serialize(_entries.Values.Concat(_apps.Values).ToList(), AppJson.Default.ListLoweredAudioEntry));
             }
         }
         catch

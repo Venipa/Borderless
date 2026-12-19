@@ -107,6 +107,12 @@
                                     <Button @onclick="() => ed.EditDimensionDialogCommand.Execute(null)">@Loc.Get("EditDimensions")</Button>
                                 </div>
                             }
+                            @if (ed.IsExpandToScreen || ed.UseCustomDimension)
+                            {
+                                <MonitorMap Value="@ed.MonitorId" Changed="v => ed.MonitorId = v" />
+                            }
+                            <SwitchOptionRow Title="@Loc.Get("ToggleHideTaskbar")" Description="@Loc.Get("ToggleHideTaskbarHint")"
+                                             IsChecked="@ed.HideTaskbar" IsCheckedChanged="v => ed.HideTaskbar = v" />
                         </div>
 
                         <text class="group-title audio-title">@Loc.Get("GroupAudio")</text>
@@ -114,6 +120,10 @@
                             <BackgroundAudio IsOn="@ed.MuteInBackground" Volume="@ed.BackgroundVolume" Changed="(on, level) => SetAudio(ed, on, level)"
                                              FrontVolume="@ed.ForegroundVolume" FrontLive="@ed.LiveForegroundVolume" FrontLiveTip="@ed.LiveLevelTooltip"
                                              FrontChanged="v => ed.ForegroundVolume = v" />
+                            <div class="row-gap">
+                                <SwitchOptionRow Title="@Loc.Get("ToggleLowerOtherApps")" Description="@Vm.Settings.LowerOtherAppsText"
+                                                 IsChecked="@ed.LowerOtherApps" IsCheckedChanged="v => ed.LowerOtherApps = v" />
+                            </div>
                         </div>
                     </div>
                     <div class="col">
@@ -125,6 +135,11 @@
                                              IsChecked="@ed.HideCursor" IsCheckedChanged="v => ed.HideCursor = v" />
                             <SwitchOptionRow Title="@Loc.Get("ToggleRemoveGameMenus")" Description="@Loc.Get("ToggleRemoveGameMenusHint")"
                                              IsChecked="@ed.RemoveGameMenus" IsCheckedChanged="v => ed.RemoveGameMenus = v" />
+                        </div>
+
+                        <text class="group-title audio-title">@Loc.Get("GroupPerformance")</text>
+                        <div class="group-card flush">
+                            <PerformanceOptions Priority="@ed.Priority" PriorityChanged="v => ed.Priority = v" Plan="@ed.PowerPlan" PlanChanged="v => ed.PowerPlan = v" />
                         </div>
                     </div>
                 </div>

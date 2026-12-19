@@ -235,4 +235,27 @@
   <data name="ImportEmpty" xml:space="preserve"><value>Não há regras neste ficheiro.</value></data>
   <data name="ImportFailed" xml:space="preserve"><value>Não foi possível ler o ficheiro: {0}</value></data>
   <data name="ExportFailed" xml:space="preserve"><value>Não foi possível escrever o ficheiro: {0}</value></data>
+  <data name="GroupPerformance" xml:space="preserve"><value>Desempenho</value></data>
+  <data name="PriorityLabel" xml:space="preserve"><value>Prioridade do processo</value></data>
+  <data name="DontChange" xml:space="preserve"><value>Não alterar</value></data>
+  <data name="PriorityAboveNormal" xml:space="preserve"><value>Acima do normal</value></data>
+  <data name="PriorityHigh" xml:space="preserve"><value>Alta</value></data>
+  <data name="PowerPlanLabel" xml:space="preserve"><value>Plano de energia</value></data>
+  <data name="PowerPlanMissing" xml:space="preserve"><value>Não existe neste PC</value></data>
+  <data name="PerformanceHint" xml:space="preserve"><value>Enquanto está em primeiro plano. Depois volta o plano anterior.</value></data>
+  <data name="ToggleHideTaskbar" xml:space="preserve"><value>Ocultar barra de tarefas</value></data>
+  <data name="ToggleHideTaskbarHint" xml:space="preserve"><value>No monitor deste jogo enquanto está em primeiro plano.</value></data>
+  <data name="MonitorLabel" xml:space="preserve"><value>Monitor</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>principal</value></data>
+  <data name="MonitorAny" xml:space="preserve"><value>Fica no monitor onde está.</value></data>
+  <data name="MonitorMissing" xml:space="preserve"><value>O monitor escolhido não está ligado. A janela fica onde está.</value></data>
+  <data name="ToggleLowerOtherApps" xml:space="preserve"><value>Baixar outras aplicações</value></data>
+  <data name="LowerOtherAppsHint" xml:space="preserve"><value>{0} para {1}% em primeiro plano</value></data>
+  <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>Adicione primeiro aplicações nas definições.</value></data>
+  <data name="AppsToLower" xml:space="preserve"><value>Aplicações a baixar</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>Escolha entre as aplicações que estão a reproduzir som.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Adicionar aplicação</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>Nenhuma outra aplicação está a reproduzir som.</value></data>
+  <data name="RemoveApp" xml:space="preserve"><value>Remover {0}</value></data>
+  <data name="LowerTo" xml:space="preserve"><value>Baixar para</value></data>
 </root>

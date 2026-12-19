@@ -235,4 +235,27 @@
   <data name="ImportEmpty" xml:space="preserve"><value>W tym pliku nie ma reguł.</value></data>
   <data name="ImportFailed" xml:space="preserve"><value>Nie można odczytać pliku: {0}</value></data>
   <data name="ExportFailed" xml:space="preserve"><value>Nie można zapisać pliku: {0}</value></data>
+  <data name="GroupPerformance" xml:space="preserve"><value>Wydajność</value></data>
+  <data name="PriorityLabel" xml:space="preserve"><value>Priorytet procesu</value></data>
+  <data name="DontChange" xml:space="preserve"><value>Nie zmieniaj</value></data>
+  <data name="PriorityAboveNormal" xml:space="preserve"><value>Powyżej normalnego</value></data>
+  <data name="PriorityHigh" xml:space="preserve"><value>Wysoki</value></data>
+  <data name="PowerPlanLabel" xml:space="preserve"><value>Plan zasilania</value></data>
+  <data name="PowerPlanMissing" xml:space="preserve"><value>Brak na tym komputerze</value></data>
+  <data name="PerformanceHint" xml:space="preserve"><value>Gdy gra jest na pierwszym planie. Potem wraca poprzedni plan.</value></data>
+  <data name="ToggleHideTaskbar" xml:space="preserve"><value>Ukryj pasek zadań</value></data>
+  <data name="ToggleHideTaskbarHint" xml:space="preserve"><value>Na monitorze tej gry, gdy jest na pierwszym planie.</value></data>
+  <data name="MonitorLabel" xml:space="preserve"><value>Monitor</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>główny</value></data>
+  <data name="MonitorAny" xml:space="preserve"><value>Pozostaje na obecnym monitorze.</value></data>
+  <data name="MonitorMissing" xml:space="preserve"><value>Wybrany monitor nie jest podłączony. Okno zostaje na swoim miejscu.</value></data>
+  <data name="ToggleLowerOtherApps" xml:space="preserve"><value>Ścisz inne aplikacje</value></data>
+  <data name="LowerOtherAppsHint" xml:space="preserve"><value>{0} do {1}% na pierwszym planie</value></data>
+  <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>Najpierw dodaj aplikacje w ustawieniach.</value></data>
+  <data name="AppsToLower" xml:space="preserve"><value>Aplikacje do ściszenia</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>Wybierz spośród aplikacji odtwarzających dźwięk.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Dodaj aplikację</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>Żadna inna aplikacja nie odtwarza dźwięku.</value></data>
+  <data name="RemoveApp" xml:space="preserve"><value>Usuń {0}</value></data>
+  <data name="LowerTo" xml:space="preserve"><value>Ścisz do</value></data>
 </root>

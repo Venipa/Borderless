@@ -33,6 +33,14 @@ public sealed class RuleDefaults
 
     public bool RemoveGameMenus { get; set; }
 
+    public bool HideTaskbar { get; set; }
+
+    public bool LowerOtherApps { get; set; }
+
+    public GamePriority Priority { get; set; }
+
+    public string PowerPlan { get; set; } = string.Empty;
+
     public bool IsEnabled { get; set; } = true;
 }
 
@@ -67,6 +75,11 @@ public sealed class AppSettings
     public bool FadeVolume { get; set; } = true;
 
     public FadeSpeed FadeSpeed { get; set; } = FadeSpeed.Medium;
+
+    /// <summary>Executable names that rules with "Lower other apps" lower.</summary>
+    public List<string> LowerApps { get; set; } = [];
+
+    public int LowerAppsLevel { get; set; } = 30;
 
     public bool HotkeysEnabled { get; set; }
 

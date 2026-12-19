@@ -252,33 +252,26 @@ public sealed class WindowStyleService
 
     private static void ApplyBounds(nint hwnd, ProcessRule rule)
     {
+        var chosen = string.IsNullOrEmpty(rule.MonitorId) ? null : Monitors.Find(Monitors.List(), rule.MonitorId);
+        if (chosen is null && rule.UseCustomDimension && !string.IsNullOrEmpty(rule.MonitorId))
+        {
+            // X and Y count from a monitor that is not connected.
+            return;
+        }
+
         if (!TryGetMonitorRect(hwnd, out var monitor, out var workArea))
         {
             return;
         }
 
-        var monitorWidth = monitor.Right - monitor.Left;
-        var monitorHeight = monitor.Bottom - monitor.Top;
-
-        int targetX;
-        int targetY;
-        int targetWidth;
-        int targetHeight;
-
-        if (rule.UseCustomDimension)
+        if (chosen is not null)
         {
-            targetX = rule.CustomX;
-            targetY = rule.CustomY;
-            targetWidth = rule.CustomWidth > 0 ? rule.CustomWidth : monitorWidth;
-            targetHeight = rule.CustomHeight > 0 ? rule.CustomHeight : monitorHeight;
+            (monitor, workArea) = (chosen.Bounds, chosen.WorkArea);
         }
-        else
-        {
-            targetX = monitor.Left;
-            targetY = monitor.Top;
-            targetWidth = monitorWidth;
-            targetHeight = monitorHeight;
-        }
+
+        var target = TargetRect(rule, monitor, fromMonitor: chosen is not null);
+        var (targetX, targetY) = (target.Left, target.Top);
+        var (targetWidth, targetHeight) = (target.Right - target.Left, target.Bottom - target.Top);
 
         if (rule.IsBorderless)
         {
@@ -351,6 +344,25 @@ public sealed class WindowStyleService
             clientRect.Right - clientRect.Left,
             clientRect.Bottom - clientRect.Top,
             NativeMethods.SwpNoZOrder | NativeMethods.SwpNoActivate | NativeMethods.SwpFrameChanged);
+    }
+
+    /// <summary>The area a rule wants; custom X and Y count from the monitor's corner only when the rule chose a monitor.</summary>
+    internal static NativeMethods.Rect TargetRect(ProcessRule rule, NativeMethods.Rect monitor, bool fromMonitor)
+    {
+        if (!rule.UseCustomDimension)
+        {
+            return monitor;
+        }
+
+        var x = rule.CustomX + (fromMonitor ? monitor.Left : 0);
+        var y = rule.CustomY + (fromMonitor ? monitor.Top : 0);
+        return new NativeMethods.Rect
+        {
+            Left = x,
+            Top = y,
+            Right = x + (rule.CustomWidth > 0 ? rule.CustomWidth : monitor.Right - monitor.Left),
+            Bottom = y + (rule.CustomHeight > 0 ? rule.CustomHeight : monitor.Bottom - monitor.Top)
+        };
     }
 
     /// <summary>Window rectangle whose visible frame fills the work area; Windows adds invisible resize borders outside it.</summary>

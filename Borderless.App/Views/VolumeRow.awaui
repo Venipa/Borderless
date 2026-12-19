@@ -1,4 +1,4 @@
-<div class="vol-row">
+<div class="@(IsEnabled ? "vol-row" : "vol-row vol-disabled")">
     <div class="vol-label">
         <text class="vol-label-text">@Label</text>
         @if (LiveTip is { } tip)
@@ -17,7 +17,7 @@
             <div class="vol-tick" style="left: 75%"></div>
             <div class="vol-tick" style="left: 100%"></div>
         </div>
-        <Slider Class="vol-slider" Minimum="0" Maximum="100" SmallChange="5" Value="@Value"
+        <Slider Class="vol-slider" Minimum="0" Maximum="100" SmallChange="5" Value="@Value" IsEnabled="@IsEnabled"
                 ValueChanged="v => Set(VolumeText.Snap(v))" AriaLabel="@Label" />
         @if (_dragging)
         {
@@ -26,7 +26,7 @@
     </div>
     <Svg Document="@Icons.Speaker2" Class="ico-sm vol-icon" />
     <div class="vol-num">
-        <NumericUpDown Class="vol-input" Value="@Value" Minimum="5" Maximum="100" Increment="5" ShowButtonSpinner="false" ClipValueToMinMax="true"
+        <NumericUpDown Class="vol-input" Value="@Value" Minimum="5" Maximum="100" Increment="5" ShowButtonSpinner="false" ClipValueToMinMax="true" IsEnabled="@IsEnabled"
                        ValueChanged="v => Set((int)Math.Round(v ?? Value))" AriaLabel="@Label" />
         <text class="vol-unit">%</text>
     </div>

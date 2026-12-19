@@ -16,6 +16,7 @@ public sealed class RuleEngineService : IDisposable
     private readonly WindowStyleService _windowStyleService;
     private readonly AudioMuteService _audioMuteService;
     private readonly InputCaptureService _inputCaptureService;
+    private readonly FrontEffectsService _frontEffects;
     private readonly System.Threading.Timer _timer;
     private readonly int _ownProcessId = Environment.ProcessId;
     private readonly object _rulesGate = new();
@@ -28,6 +29,7 @@ public sealed class RuleEngineService : IDisposable
     private int _tickAgain;
     private bool _paused;
     private nint _lastWindow;
+    private nint _frontWindow;
     private bool _disposed;
 
     // Rooted here: Windows calls it until UnhookWinEvent.
@@ -52,16 +54,23 @@ public sealed class RuleEngineService : IDisposable
     public RuleEngineService(
         WindowStyleService windowStyleService,
         AudioMuteService audioMuteService,
-        InputCaptureService inputCaptureService)
+        InputCaptureService inputCaptureService,
+        FrontEffectsService frontEffects)
     {
         _windowStyleService = windowStyleService;
         _audioMuteService = audioMuteService;
         _inputCaptureService = inputCaptureService;
+        _frontEffects = frontEffects;
         _audioMuteService.BackgroundVolumeLearned += OnBackgroundVolumeLearned;
         // Tick on the UI thread.
         _timer = new System.Threading.Timer(_ => UiDispatch.Post(QueueTick));
         _onForeground = (_, _, hwnd, _, _, _, _) => OnForegroundChanged(hwnd);
     }
+
+    /// <summary>Executable names and level (percent) for rules with "Lower other apps". Set on the UI thread.</summary>
+    public (IReadOnlyList<string> Names, int Percent) OtherApps { get; set; } = ([], 30);
+
+    public Task<IReadOnlyList<string>> ReadAudioAppsAsync() => _audioMuteService.ReadAppsAsync();
 
     public void UpdateRules(IEnumerable<ProcessRule> rules)
     {
@@ -161,6 +170,7 @@ public sealed class RuleEngineService : IDisposable
         }
 
         _inputCaptureService.Dispose();
+        _frontEffects.Dispose();
         _audioMuteService.Dispose();
     }
 
@@ -254,7 +264,7 @@ public sealed class RuleEngineService : IDisposable
                     return true;
                 }
 
-                matches.Add(new WindowMatch(hwnd, (int)pid, rule, hwnd == foreground));
+                matches.Add(new WindowMatch(hwnd, (int)pid, executableName, rule, hwnd == foreground));
                 if (rule.MuteInBackground)
                 {
                     matchedMutePids.Add((int)pid);
@@ -369,7 +379,8 @@ public sealed class RuleEngineService : IDisposable
         }
 
         // The foreground now, not the one read when this tick started, so it never undoes a newer hook switch.
-        ApplyVolumes(matches, NativeMethods.GetForegroundWindow(), statuses);
+        var front = NativeMethods.GetForegroundWindow();
+        ApplyVolumes(matches, front, statuses);
 
         foreach (var stalePid in _muteTrackedPids.Except(matchedMutePids).ToList())
         {
@@ -382,17 +393,30 @@ public sealed class RuleEngineService : IDisposable
             _muteTrackedPids.Add(pid);
         }
 
+        ApplyFront(matches, front);
         RuleStatusesChanged?.Invoke(statuses);
     }
 
-    /// <summary>Focus moved: switch game volume now instead of on the next tick (equal targets are no-ops).</summary>
+    /// <summary>Focus moved: switch everything that follows the game in front now instead of on the next tick (equal targets are no-ops).</summary>
     private void OnForegroundChanged(nint hwnd)
     {
         TrackLastWindow(hwnd);
         if (!_disposed && _lastMatches.Count > 0)
         {
             ApplyVolumes(_lastMatches, hwnd, null);
+            ApplyFront(_lastMatches, hwnd);
         }
+    }
+
+    private void ApplyFront(List<WindowMatch> matches, nint foreground)
+    {
+        // No window is in front for a moment during a switch, and while a UAC prompt is up: not a switch away.
+        _frontWindow = foreground == 0 ? _frontWindow : foreground;
+        var front = matches.FirstOrDefault(m => m.Hwnd == _frontWindow);
+        _audioMuteService.LowerOtherApps(front.Rule is { LowerOtherApps: true }
+            ? LowerApps.For(OtherApps.Names, OtherApps.Percent, front.ExecutableName, matches.Where(m => m.Rule.MuteInBackground).Select(m => m.ExecutableName))
+            : null);
+        _frontEffects.Apply(front.Rule, front.ProcessId, front.Hwnd);
     }
 
     // Volume is per process: one focused window keeps the whole process at its normal level,
@@ -448,6 +472,8 @@ public sealed class RuleEngineService : IDisposable
         }
 
         _muteTrackedPids.Clear();
+        _audioMuteService.LowerOtherApps(null);
+        _frontEffects.Release();
     }
 
     private string GetWindowTitle(nint hwnd)
@@ -483,7 +509,7 @@ public sealed class RuleEngineService : IDisposable
         }
     }
 
-    private readonly record struct WindowMatch(nint Hwnd, int ProcessId, ProcessRule Rule, bool IsForeground);
+    private readonly record struct WindowMatch(nint Hwnd, int ProcessId, string? ExecutableName, ProcessRule Rule, bool IsForeground);
 
     private readonly record struct CachedExe(string? Name, long ExpiresAt);
 }

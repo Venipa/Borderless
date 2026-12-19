@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using Borderless.App.Helpers;
 using Borderless.App.Localization;
 using Borderless.App.Models;
+using Borderless.App.Native;
 using Borderless.App.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -80,6 +81,22 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     [ObservableProperty]
     private bool _removeGameMenus;
 
+    /// <summary>Device interface path of the chosen monitor; empty = the one the window is on.</summary>
+    [ObservableProperty]
+    private string _monitorId = string.Empty;
+
+    [ObservableProperty]
+    private bool _hideTaskbar;
+
+    [ObservableProperty]
+    private bool _lowerOtherApps;
+
+    [ObservableProperty]
+    private GamePriority _priority;
+
+    [ObservableProperty]
+    private string _powerPlan = string.Empty;
+
     [ObservableProperty]
     private bool _isEnabled = true;
 
@@ -128,12 +145,15 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     {
         get
         {
-            var (screenW, screenH) = WindowStyleService.GetPrimaryMonitorSize();
+            var (screenW, screenH) = ScreenSize();
             var width = CustomWidth > 0 ? CustomWidth : screenW;
             var height = CustomHeight > 0 ? CustomHeight : screenH;
             return string.Format(Loc.Get("CustomDimensionSummaryFormat"), CustomX, CustomY, width, height);
         }
     }
+
+    private (int Width, int Height) ScreenSize() =>
+        Monitors.Find(Monitors.List(), MonitorId) is { } monitor ? (monitor.Width, monitor.Height) : WindowStyleService.GetPrimaryMonitorSize();
 
     public RuleEditorViewModel(ProcessCatalogService processCatalog, RuleDefaults defaults, Func<Guid, string, int?>? readLiveLevel = null)
     {
@@ -150,6 +170,10 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         LockCursor = defaults.LockCursor;
         HideCursor = defaults.HideCursor;
         RemoveGameMenus = defaults.RemoveGameMenus;
+        HideTaskbar = defaults.HideTaskbar;
+        LowerOtherApps = defaults.LowerOtherApps;
+        Priority = defaults.Priority;
+        PowerPlan = defaults.PowerPlan;
         IsEnabled = defaults.IsEnabled;
         CustomX = defaults.CustomX;
         CustomY = defaults.CustomY;
@@ -177,6 +201,11 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         LockCursor = rule.LockCursor;
         HideCursor = rule.HideCursor;
         RemoveGameMenus = rule.RemoveGameMenus;
+        MonitorId = rule.MonitorId ?? string.Empty;
+        HideTaskbar = rule.HideTaskbar;
+        LowerOtherApps = rule.LowerOtherApps;
+        Priority = rule.Priority;
+        PowerPlan = rule.PowerPlan ?? string.Empty;
         IsEnabled = rule.IsEnabled;
         CustomX = rule.CustomX;
         CustomY = rule.CustomY;
@@ -253,6 +282,11 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         LockCursor,
         HideCursor,
         RemoveGameMenus,
+        MonitorId,
+        HideTaskbar,
+        LowerOtherApps,
+        Priority,
+        PowerPlan,
         IsEnabled);
 
     private readonly record struct RuleEditState(
@@ -274,6 +308,11 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         bool LockCursor,
         bool HideCursor,
         bool RemoveGameMenus,
+        string MonitorId,
+        bool HideTaskbar,
+        bool LowerOtherApps,
+        GamePriority Priority,
+        string PowerPlan,
         bool IsEnabled);
 
     partial void OnExecutableNameChanged(string value)
@@ -411,6 +450,11 @@ public sealed partial class RuleEditorViewModel : ObservableObject
             LockCursor = LockCursor,
             HideCursor = HideCursor,
             RemoveGameMenus = RemoveGameMenus,
+            MonitorId = MonitorId,
+            HideTaskbar = HideTaskbar,
+            LowerOtherApps = LowerOtherApps,
+            Priority = Priority,
+            PowerPlan = PowerPlan,
             IsEnabled = IsEnabled
         };
         return true;
@@ -479,6 +523,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         }
     }
 
+    partial void OnMonitorIdChanged(string value) => OnPropertyChanged(nameof(CustomDimensionSummary));
     partial void OnCustomXChanged(int value) => OnPropertyChanged(nameof(CustomDimensionSummary));
     partial void OnCustomYChanged(int value) => OnPropertyChanged(nameof(CustomDimensionSummary));
     partial void OnCustomWidthChanged(int value) => OnPropertyChanged(nameof(CustomDimensionSummary));
@@ -487,7 +532,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     [RelayCommand]
     private void OpenDimensionDialog()
     {
-        var (screenW, screenH) = WindowStyleService.GetPrimaryMonitorSize();
+        var (screenW, screenH) = ScreenSize();
         DraftX = CustomX;
         DraftY = CustomY;
         DraftWidth = CustomWidth > 0 ? CustomWidth : screenW;

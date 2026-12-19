@@ -1,0 +1,19 @@
+<div class="mon-map" role="group" aria-label="@Loc.Get("MonitorLabel")">
+    <text class="mon-title">@Loc.Get("MonitorLabel")</text>
+    <div class="mon-area" style="@AreaStyle">
+        @foreach (var monitor in _monitors)
+        {
+            <div class="mon-place" style="@PlaceStyle(monitor)" @key="monitor.Id">
+                <ToggleButton Class="mon-btn" IsChecked="@IsChosen(monitor)" AriaLabel="@Describe(monitor)"
+                              IsCheckedChanged="on => Changed?.Invoke(on ? monitor.Id : string.Empty)">
+                    <text class="mon-number">@monitor.Number.ToString()</text>
+                    <text class="mon-size">@Size(monitor)</text>
+                </ToggleButton>
+            </div>
+        }
+    </div>
+    @if (!_monitors.Exists(IsChosen))
+    {
+        <text class="mon-note">@Loc.Get(string.IsNullOrEmpty(Value) ? "MonitorAny" : "MonitorMissing")</text>
+    }
+</div>

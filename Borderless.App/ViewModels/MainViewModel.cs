@@ -151,6 +151,16 @@ public sealed partial class MainViewModel : ObservableObject
             : null;
     }
 
+    /// <summary>Apps with an audio session now that "Lower other apps" can still take.</summary>
+    public async Task<IReadOnlyList<string>> ReadAppsToLowerAsync()
+    {
+        var own = Path.GetFileName(Environment.ProcessPath);
+        return (await _ruleEngine.ReadAudioAppsAsync().ConfigureAwait(false))
+            .Where(app => !string.Equals(app, own, StringComparison.OrdinalIgnoreCase)
+                && !Settings.LowerApps.Contains(app, StringComparer.OrdinalIgnoreCase))
+            .ToList();
+    }
+
     private static int? FindProcessByName(string executableName)
     {
         var name = Path.GetFileNameWithoutExtension(executableName.Trim());

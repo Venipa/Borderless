@@ -235,4 +235,27 @@
   <data name="ImportEmpty" xml:space="preserve"><value>Diese Datei enthält keine Regeln.</value></data>
   <data name="ImportFailed" xml:space="preserve"><value>Datei konnte nicht gelesen werden: {0}</value></data>
   <data name="ExportFailed" xml:space="preserve"><value>Datei konnte nicht geschrieben werden: {0}</value></data>
+  <data name="GroupPerformance" xml:space="preserve"><value>Leistung</value></data>
+  <data name="PriorityLabel" xml:space="preserve"><value>Prozesspriorität</value></data>
+  <data name="DontChange" xml:space="preserve"><value>Nicht ändern</value></data>
+  <data name="PriorityAboveNormal" xml:space="preserve"><value>Höher als normal</value></data>
+  <data name="PriorityHigh" xml:space="preserve"><value>Hoch</value></data>
+  <data name="PowerPlanLabel" xml:space="preserve"><value>Energiesparplan</value></data>
+  <data name="PowerPlanMissing" xml:space="preserve"><value>Nicht auf diesem PC</value></data>
+  <data name="PerformanceHint" xml:space="preserve"><value>Solange das Spiel im Vordergrund ist. Danach gilt wieder dein vorheriger Plan.</value></data>
+  <data name="ToggleHideTaskbar" xml:space="preserve"><value>Taskleiste ausblenden</value></data>
+  <data name="ToggleHideTaskbarHint" xml:space="preserve"><value>Auf dem Monitor des Spiels, solange es im Vordergrund ist.</value></data>
+  <data name="MonitorLabel" xml:space="preserve"><value>Monitor</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>Haupt</value></data>
+  <data name="MonitorAny" xml:space="preserve"><value>Bleibt auf dem aktuellen Monitor.</value></data>
+  <data name="MonitorMissing" xml:space="preserve"><value>Der gewählte Monitor ist nicht angeschlossen. Das Fenster bleibt, wo es ist.</value></data>
+  <data name="ToggleLowerOtherApps" xml:space="preserve"><value>Andere Apps leiser stellen</value></data>
+  <data name="LowerOtherAppsHint" xml:space="preserve"><value>{0} auf {1}% im Vordergrund</value></data>
+  <data name="LowerOtherAppsEmpty" xml:space="preserve"><value>Füge zuerst Apps in den Einstellungen hinzu.</value></data>
+  <data name="AppsToLower" xml:space="preserve"><value>Leiser zu stellende Apps</value></data>
+  <data name="AppsToLowerHint" xml:space="preserve"><value>Wähle aus Apps, die gerade Ton abspielen.</value></data>
+  <data name="AddApp" xml:space="preserve"><value>App hinzufügen</value></data>
+  <data name="AddAppNone" xml:space="preserve"><value>Keine anderen Apps spielen Ton ab.</value></data>
+  <data name="RemoveApp" xml:space="preserve"><value>{0} entfernen</value></data>
+  <data name="LowerTo" xml:space="preserve"><value>Absenken auf</value></data>
 </root>

@@ -13,4 +13,5 @@ namespace Borderless.App.Helpers;
 [JsonSerializable(typeof(AppSettings))]
 [JsonSerializable(typeof(AppMigrationState))]
 [JsonSerializable(typeof(List<LoweredAudioEntry>))]
+[JsonSerializable(typeof(FrontState))]
 internal sealed partial class AppJson : JsonSerializerContext;

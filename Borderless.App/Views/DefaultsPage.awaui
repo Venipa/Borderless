@@ -25,6 +25,8 @@
                                  IsChecked="@S.DefaultIsAlwaysOnTop" IsCheckedChanged="v => S.DefaultIsAlwaysOnTop = v" />
                 <SwitchOptionRow Title="@Loc.Get("ToggleExpandToScreen")"
                                  IsChecked="@S.DefaultIsExpandToScreen" IsCheckedChanged="v => S.DefaultIsExpandToScreen = v" />
+                <SwitchOptionRow Title="@Loc.Get("ToggleHideTaskbar")" Description="@Loc.Get("ToggleHideTaskbarHint")"
+                                 IsChecked="@S.DefaultHideTaskbar" IsCheckedChanged="v => S.DefaultHideTaskbar = v" />
             </div>
 
             <text class="group-title">@Loc.Get("GroupInput")</text>
@@ -37,10 +39,19 @@
                                  IsChecked="@S.DefaultRemoveGameMenus" IsCheckedChanged="v => S.DefaultRemoveGameMenus = v" />
             </div>
 
+            <text class="group-title">@Loc.Get("GroupPerformance")</text>
+            <div class="group-card">
+                <PerformanceOptions Priority="@S.DefaultPriority" PriorityChanged="v => S.DefaultPriority = v" Plan="@S.DefaultPowerPlan" PlanChanged="v => S.DefaultPowerPlan = v" />
+            </div>
+
             <text class="group-title">@Loc.Get("GroupAudio")</text>
             <div class="group-card">
                 <BackgroundAudio IsOn="@S.DefaultMuteInBackground" Volume="@S.DefaultBackgroundVolume" Changed="(on, level) => SetAudio(on, level)"
                                  FrontVolume="@S.DefaultForegroundVolume" FrontChanged="v => S.DefaultForegroundVolume = v" />
+                <div class="row-gap">
+                    <SwitchOptionRow Title="@Loc.Get("ToggleLowerOtherApps")" Description="@S.LowerOtherAppsText"
+                                     IsChecked="@S.DefaultLowerOtherApps" IsCheckedChanged="v => S.DefaultLowerOtherApps = v" />
+                </div>
             </div>
 
             <text class="group-title">@Loc.Get("GroupGeneral")</text>

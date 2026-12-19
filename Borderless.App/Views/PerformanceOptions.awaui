@@ -1,0 +1,17 @@
+<div class="perf">
+    <div class="perf-row">
+        <text class="perf-label">@Loc.Get("PriorityLabel")</text>
+        <div class="perf-control">
+            <ComboBox ItemsSource="@Priorities" SelectedIndex="@((int)Priority)" SelectedIndexChanged="i => PriorityChanged?.Invoke((GamePriority)i)"
+                      ItemText="PriorityText" AriaLabel="@Loc.Get("PriorityLabel")" />
+        </div>
+    </div>
+    <div class="perf-row">
+        <text class="perf-label">@Loc.Get("PowerPlanLabel")</text>
+        <div class="perf-control">
+            <ComboBox ItemsSource="@PlanIds" SelectedIndex="@PlanIds.IndexOf(PlanId)" SelectedIndexChanged="OnPlanChanged"
+                      ItemText="PlanText" AriaLabel="@Loc.Get("PowerPlanLabel")" />
+        </div>
+    </div>
+    <text class="perf-hint">@Loc.Get("PerformanceHint")</text>
+</div>
