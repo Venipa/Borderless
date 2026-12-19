@@ -26,6 +26,7 @@
     line-height: 13px;
     color: var(--aw-text-muted);
     text-align: center;
+    white-space: normal;
 }
 
 .mon-note {

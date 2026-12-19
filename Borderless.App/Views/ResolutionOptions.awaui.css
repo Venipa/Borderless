@@ -35,6 +35,7 @@
 .res-control {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 8px;
     max-width: 100%;
@@ -42,8 +43,7 @@
 
 .res-select {
     width: 140px;
-    flex-shrink: 1;
-    min-width: 0;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
 }
