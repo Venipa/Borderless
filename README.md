@@ -1,9 +1,14 @@
 # <img src="Borderless.App/Resources/Iconx48.png" width="32" height="32" alt="" /> Borderless
 
-[![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
-[![C#](https://img.shields.io/badge/C%23-13-239120?logo=csharp&logoColor=white)](https://learn.microsoft.com/dotnet/csharp/)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![.NET SDK](https://img.shields.io/badge/SDK-11-512BD4?logo=dotnet&logoColor=white)](global.json)
+[![C#](https://img.shields.io/badge/C%23-14-239120?logo=csharp&logoColor=white)](https://learn.microsoft.com/dotnet/csharp/)
+[![NativeAOT](https://img.shields.io/badge/NativeAOT-single_exe-512BD4)](https://learn.microsoft.com/dotnet/core/deploying/native-aot/)
+[![AwAUI](https://img.shields.io/badge/UI-AwAUI-ceb3df)](https://github.com/AwAUI/AwAUI)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)](https://github.com/Venipa/Borderless/releases)
 [![Latest release](https://img.shields.io/github/v/release/Venipa/Borderless?label=latest&logo=github)](https://github.com/Venipa/Borderless/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Venipa/Borderless/total?logo=github)](https://github.com/Venipa/Borderless/releases)
+[![Docs](https://img.shields.io/badge/docs-borderless.venipa.net-c92a69)](https://borderless.venipa.net/)
 [![License](https://img.shields.io/github/license/Venipa/Borderless)](LICENSE)
 
 <a href="https://alternativeto.net/software/borderless/about/?utm_source=badge&utm_medium=referral" target="_blank">
@@ -41,7 +46,8 @@ Windows desktop app that keeps games and other windows in borderless (and relate
 - **Lock cursor** to the focused window (Alt+Tab releases)
 - **Hide cursor** while focused (Alt+Tab restores)
 - **Remove game menus** (window menu bar) while the rule is active
-- **Background audio**: mute the game or lower it to a set volume (5–100%) while it is not in front; your mixer level comes back when it is
+- **Game volume**: mute the game or lower it while it is not in front, and optionally set its level while in front; mixer changes made in the background are kept, and levels come back after a crash
+- **Fades** between the two levels (Short / Medium / Long), starting the moment focus changes
 
 ### App
 - Fluent UI ([AwAUI](https://github.com/AwAUI/AwAUI)), system tray, start with Windows, close to tray
@@ -127,11 +133,26 @@ Release tags: `vMAJOR.MINOR.PATCH.BUILD` (e.g. `v1.0.0.3`). CI builds them in Gi
 
 ## Stack
 
-- C# / .NET 10, NativeAOT
+- C# 14 / .NET 10 (built with the .NET 11 SDK, see `global.json`), NativeAOT
 - [AwAUI](https://github.com/AwAUI/AwAUI) (self-drawn UI, Fluent theme, Mica, tray)
 - [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons)
 - CommunityToolkit.Mvvm
 - Inno Setup + MSIX packaging
+
+### From WPF to AwAUI
+
+Measured 2026-12-18, Release win-x64, same rules, 3 runs each.
+
+| | Old: WPF + WPF-UI (.NET 9) | New: AwAUI (.NET 10, NativeAOT) |
+| --- | --- | --- |
+| Shipped as | framework-dependent 40 files / 32.4 MB + .NET runtime, or self-contained 428 files / 166.6 MB | one exe, 19.9 MB, no runtime |
+| Start to window | 528–665 ms | 93–177 ms |
+| Working set | 161–165 MB | 79–97 MB |
+| Private memory | 101–110 MB | 86–94 MB |
+| Threads | 21 | 68–69 |
+| Handles | 682 | 623–660 |
+| Startup task | TaskScheduler package (COM wrappers) | `schtasks.exe` + task XML |
+| Audio | managed COM interop | raw Core Audio vtable calls, event-driven |
 
 ## License
 
