@@ -187,6 +187,10 @@ public sealed class BorderlessApp : Application
         {
             // The frame exists now; AwAUI set its dark flag from Windows, not from the Theme setting.
             AccentTheme.ApplyVariant();
+            // A WS_POPUP window without these is ignored by a taskbar click while active, so it never minimizes from there.
+            var hwnd = MainWindowHandle;
+            var style = NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GwlStyle);
+            NativeMethods.SetWindowLongPtr(hwnd, NativeMethods.GwlStyle, style | NativeMethods.WsMinimizeBox | NativeMethods.WsSysMenu);
             Native.FramePacing.Active = true;
             if (startHidden)
             {
