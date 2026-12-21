@@ -1,4 +1,4 @@
-/* Shared look for all views. Follows the Windows light or dark setting: every color is a token with a value for both. */
+/* Shared look for all views. Dark by default, light under data-theme="light": every color is a token with a value for both. */
 :root:root[data-aw-fluent] {
     /* Windows 11 type: Segoe UI Variable, falling back to Segoe UI on Windows 10. */
     --aw-font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
@@ -46,47 +46,46 @@
     --bl-error: #ff6b6b;
 }
 
-@media (prefers-color-scheme: light) {
-    :root:root[data-aw-fluent] {
-        /* Grey sidebar, light page, white cards. Text is darker than WinUI's: most descriptions are only 10px. */
-        --aw-text: #000000;
-        --aw-text-muted: rgba(0, 0, 0, 0.74);
-        --aw-surface: rgba(255, 255, 255, 0.7);
-        --aw-border: rgba(0, 0, 0, 0.14);
-        --aw-control: rgba(255, 255, 255, 0.7);
-        --aw-control-hover: rgba(249, 249, 249, 0.5);
-        --aw-control-pressed: rgba(249, 249, 249, 0.3);
-        --aw-control-edge: rgba(0, 0, 0, 0.162);
-        --aw-input-edge: rgba(0, 0, 0, 0.446);
-        --aw-disabled-surface: rgba(249, 249, 249, 0.3);
-        --aw-disabled-border: rgba(0, 0, 0, 0.058);
-        --aw-disabled-text: rgba(0, 0, 0, 0.361);
-        --aw-subtle-hover: rgba(0, 0, 0, 0.037);
-        --aw-subtle-pressed: rgba(0, 0, 0, 0.024);
-        --aw-layer: #f7f7f7;
-        --aw-layer-edge: rgba(0, 0, 0, 0.12);
-        --bl-flyout: #f9f9f9;
-        --bl-flyout-edge: rgba(0, 0, 0, 0.12);
-        --bl-window: #e6e6e6;
-        --bl-card: #ffffff;
-        --bl-list: #ffffff;
-        --bl-text-faint: rgba(0, 0, 0, 0.72);
-        --bl-placeholder: rgba(0, 0, 0, 0.68);
-        --bl-icon: rgba(0, 0, 0, 0.85);
-        --bl-focus: rgba(0, 0, 0, 0.894);
-        --bl-scrollbar: rgba(0, 0, 0, 0.446);
-        --bl-button-edge: rgba(0, 0, 0, 0.12);       /* ControlStrokeColorDefault is too faint on a white page */
-        --bl-input-line: rgba(0, 0, 0, 0.162);
-        --bl-input-active: #ffffff;
-        --bl-key-edge: rgba(0, 0, 0, 0.162);
-        --bl-row-line: rgba(0, 0, 0, 0.1);
-        --bl-tick: rgba(0, 0, 0, 0.36);
-        --bl-faint: rgba(0, 0, 0, 0.03);
-        --bl-inset: rgba(0, 0, 0, 0.04);
-        --bl-scrim: rgba(0, 0, 0, 0.3);
-        --bl-warning: #9d5d00;
-        --bl-error: #c42b1c;
-    }
+/* Light theme. data-theme is set from the Theme setting (System follows Windows). */
+:root:root[data-aw-fluent][data-theme="light"] {
+    /* Grey sidebar, light page, white cards. Text is darker than WinUI's: most descriptions are only 10px. */
+    --aw-text: #000000;
+    --aw-text-muted: rgba(0, 0, 0, 0.74);
+    --aw-surface: rgba(255, 255, 255, 0.7);
+    --aw-border: rgba(0, 0, 0, 0.14);
+    --aw-control: rgba(255, 255, 255, 0.7);
+    --aw-control-hover: rgba(249, 249, 249, 0.5);
+    --aw-control-pressed: rgba(249, 249, 249, 0.3);
+    --aw-control-edge: rgba(0, 0, 0, 0.162);
+    --aw-input-edge: rgba(0, 0, 0, 0.446);
+    --aw-disabled-surface: rgba(249, 249, 249, 0.3);
+    --aw-disabled-border: rgba(0, 0, 0, 0.058);
+    --aw-disabled-text: rgba(0, 0, 0, 0.361);
+    --aw-subtle-hover: rgba(0, 0, 0, 0.037);
+    --aw-subtle-pressed: rgba(0, 0, 0, 0.024);
+    --aw-layer: #f7f7f7;
+    --aw-layer-edge: rgba(0, 0, 0, 0.12);
+    --bl-flyout: #f9f9f9;
+    --bl-flyout-edge: rgba(0, 0, 0, 0.12);
+    --bl-window: #e6e6e6;
+    --bl-card: #ffffff;
+    --bl-list: #ffffff;
+    --bl-text-faint: rgba(0, 0, 0, 0.72);
+    --bl-placeholder: rgba(0, 0, 0, 0.68);
+    --bl-icon: rgba(0, 0, 0, 0.85);
+    --bl-focus: rgba(0, 0, 0, 0.894);
+    --bl-scrollbar: rgba(0, 0, 0, 0.446);
+    --bl-button-edge: rgba(0, 0, 0, 0.12);       /* ControlStrokeColorDefault is too faint on a white page */
+    --bl-input-line: rgba(0, 0, 0, 0.162);
+    --bl-input-active: #ffffff;
+    --bl-key-edge: rgba(0, 0, 0, 0.162);
+    --bl-row-line: rgba(0, 0, 0, 0.1);
+    --bl-tick: rgba(0, 0, 0, 0.36);
+    --bl-faint: rgba(0, 0, 0, 0.03);
+    --bl-inset: rgba(0, 0, 0, 0.04);
+    --bl-scrim: rgba(0, 0, 0, 0.3);
+    --bl-warning: #9d5d00;
+    --bl-error: #c42b1c;
 }
 
 /* Popups must stay opaque: AwAUI paints them with the translucent control/surface fills set above. */
@@ -486,10 +485,8 @@
 }
 
 /* Its fill is white on a near-white page. */
-@media (prefers-color-scheme: light) {
-    .add-rule {
-        border-width: 1px;
-    }
+:root[data-theme="light"] .add-rule {
+    border-width: 1px;
 }
 
 /* Toggle pill: subtle surface, accent when on. */

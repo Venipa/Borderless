@@ -26,6 +26,15 @@
                                       ItemText="LanguageText" />
                         </div>
                     </div>
+                    <div class="split-row">
+                        <text class="split-label">@Loc.Get("SettingsTheme")</text>
+                        <div class="split-control">
+                            <ComboBox ItemsSource="@Themes"
+                                      SelectedIndex="@((int)S.Theme)"
+                                      SelectedIndexChanged="OnThemeChanged"
+                                      ItemText="ThemeText" />
+                        </div>
+                    </div>
                 </div>
             }
             else if (S.SettingsTab == SettingsTab.Hotkeys)

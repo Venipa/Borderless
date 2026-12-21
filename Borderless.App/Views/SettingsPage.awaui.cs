@@ -66,6 +66,18 @@ public partial class SettingsPage
 
     private static readonly FadeSpeed[] FadeSpeeds = [FadeSpeed.Short, FadeSpeed.Medium, FadeSpeed.Long];
 
+    private static readonly AppTheme[] Themes = [AppTheme.System, AppTheme.Light, AppTheme.Dark];
+
+    private static void OnThemeChanged(int index)
+    {
+        if (index >= 0 && index < Themes.Length)
+        {
+            S.Theme = Themes[index];
+        }
+    }
+
+    private static string? ThemeText(object? item) => item is AppTheme theme ? Loc.Get("Theme" + theme) : null;
+
     private static void OnFadeSpeedChanged(int index)
     {
         if (index >= 0 && index < FadeSpeeds.Length)

@@ -66,6 +66,8 @@ public sealed class AppSettings
 
     public FadeSpeed FadeSpeed { get; set; } = FadeSpeed.Medium;
 
+    public AppTheme Theme { get; set; }
+
     /// <summary>Executable names that rules with "Lower other apps" lower.</summary>
     public List<string> LowerApps { get; set; } = [];
 
@@ -100,6 +102,13 @@ public enum SettingsTab
     Audio,
     Rules,
     Updates
+}
+
+public enum AppTheme
+{
+    System,
+    Light,
+    Dark
 }
 
 public enum FadeSpeed

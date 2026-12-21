@@ -62,6 +62,21 @@ internal static class NativeMethods
     public const uint RdwAllChildren = 0x0080;
     public const uint RdwUpdateNow = 0x0100;
 
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
+
+    /// <summary>DWMWA_USE_IMMERSIVE_DARK_MODE: dark frame and dark Mica tint.</summary>
+    public static void SetDarkFrame(IntPtr hwnd, bool dark)
+    {
+        if (hwnd == IntPtr.Zero)
+        {
+            return;
+        }
+
+        var value = dark ? 1 : 0;
+        _ = DwmSetWindowAttribute(hwnd, 20, ref value, sizeof(int));
+    }
+
     [DllImport("user32.dll")]
     public static extern bool RedrawWindow(IntPtr hWnd, IntPtr lprcUpdate, IntPtr hrgnUpdate, uint flags);
 

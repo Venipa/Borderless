@@ -104,6 +104,10 @@
   <data name="SettingsGeneralGroup" xml:space="preserve"><value>General</value></data>
   <data name="SettingsLanguageLabel" xml:space="preserve"><value>Display language</value></data>
   <data name="SettingsLanguageSystem" xml:space="preserve"><value>System</value></data>
+  <data name="SettingsTheme" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>System</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>Start on startup</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>Close to tray</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>Start in tray</value></data>

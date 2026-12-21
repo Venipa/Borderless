@@ -38,9 +38,9 @@ public static class Program
                 AccentTheme.Attach(host);
                 if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22621))
                 {
-                    // AwAUI has no Mica before Windows 11 22H2, so the window stays white behind the dark mode's white text.
+                    // AwAUI has no Mica before Windows 11 22H2, so the window stays white behind the dark theme's white text.
                     host.AddStyleSheet(AwAUI.Css.StyleSheet.Parse(
-                        "@media (prefers-color-scheme: dark) { :root:root:root[data-aw-fluent] { --bl-window: #202020; } }", "no-mica"));
+                        """:root:root[data-aw-fluent][data-theme="dark"] { --bl-window: #202020; }""", "no-mica"));
                 }
                 // Windows 11 style bars: thin, rounded, fade out when idle (AwAUI's classic bar is a fixed grey).
                 host.Pipeline.ScrollbarStyle = ScrollbarStyle.Overlay;
@@ -103,6 +103,7 @@ public sealed class BorderlessApp : Application
         }
 
         var settings = new AppSettingsViewModel(settingsStore, startupService, updateService);
+        AccentTheme.Mode = settings.Theme;
         var loweredAudio = new LoweredAudioStore(settingsStore.Folder);
         var audio = new AudioMuteService(loweredAudio);
         loweredAudio.RestoreLeftovers(audio.RestoreLevel);
@@ -127,6 +128,10 @@ public sealed class BorderlessApp : Application
             else if (e.PropertyName is nameof(AppSettingsViewModel.LowerApps) or nameof(AppSettingsViewModel.LowerAppsLevel))
             {
                 ApplyOtherApps();
+            }
+            else if (e.PropertyName is nameof(AppSettingsViewModel.Theme))
+            {
+                AccentTheme.Mode = settings.Theme;
             }
             else if (e.PropertyName is nameof(AppSettingsViewModel.TestedModes))
             {
@@ -175,6 +180,8 @@ public sealed class BorderlessApp : Application
         _mainWindow.Deactivated += _ => MainViewModel.Settings.RecordingHotkey = null;
         _mainWindow.Opened += opened =>
         {
+            // The frame exists now; AwAUI set its dark flag from Windows, not from the Theme setting.
+            AccentTheme.ApplyVariant();
             Native.FramePacing.Active = true;
             if (startHidden)
             {

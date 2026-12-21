@@ -13,7 +13,7 @@ public class ThemeColorTests
     public void EveryColorTokenHasALightValue()
     {
         var css = File.ReadAllText(Path.Combine(App, "Styles", "app.css"));
-        var blocks = Regex.Matches(css, @":root:root\[data-aw-fluent\] \{(.*?)\}", RegexOptions.Singleline);
+        var blocks = Regex.Matches(css, @":root:root\[data-aw-fluent\](?:\[data-theme=""light""\])? \{(.*?)\}", RegexOptions.Singleline);
         Assert.Equal(2, blocks.Count);
         Assert.Equal(ColorTokens(blocks[0].Value), ColorTokens(blocks[1].Value));
     }

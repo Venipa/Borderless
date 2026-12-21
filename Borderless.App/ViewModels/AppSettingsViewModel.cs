@@ -100,6 +100,9 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private FadeSpeed _fadeSpeed = FadeSpeed.Medium;
 
+    [ObservableProperty]
+    private AppTheme _theme;
+
     /// <summary>Executable names that rules with "Lower other apps" lower.</summary>
     [ObservableProperty]
     private IReadOnlyList<string> _lowerApps = [];
@@ -197,6 +200,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         ShowUpdateDialog = settings.ShowUpdateDialog ?? true;
         FadeVolume = settings.FadeVolume;
         FadeSpeed = settings.FadeSpeed;
+        Theme = Enum.IsDefined(settings.Theme) ? settings.Theme : AppTheme.System;
         LowerApps = settings.LowerApps ?? [];
         LowerAppsLevel = Math.Clamp(settings.LowerAppsLevel, 5, 100);
         TestedModes = settings.TestedModes?.Where(t => t is { MonitorId: not null, Mode: not null }).ToList() ?? [];
@@ -615,6 +619,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     partial void OnShowUpdateDialogChanged(bool value) => ScheduleSave();
     partial void OnFadeVolumeChanged(bool value) => ScheduleSave();
     partial void OnFadeSpeedChanged(FadeSpeed value) => ScheduleSave();
+    partial void OnThemeChanged(AppTheme value) => ScheduleSave();
     partial void OnLowerAppsChanged(IReadOnlyList<string> value) => ScheduleSave();
     partial void OnLowerAppsLevelChanged(int value) => ScheduleSave();
     partial void OnTestedModesChanged(IReadOnlyList<TestedMode> value) => ScheduleSave();
@@ -693,6 +698,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         ShowUpdateDialog = ShowUpdateDialog,
         FadeVolume = FadeVolume,
         FadeSpeed = FadeSpeed,
+        Theme = Theme,
         LowerApps = [.. LowerApps],
         LowerAppsLevel = LowerAppsLevel,
         TestedModes = [.. TestedModes],
