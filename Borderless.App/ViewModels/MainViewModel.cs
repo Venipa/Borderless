@@ -318,7 +318,9 @@ public sealed partial class MainViewModel : ObservableObject
             }
             else
             {
+                // Store and search names often miss what the window adds ("™", a version), so they match the start.
                 editor.WindowTitle = prefill;
+                editor.TitleMode = TitleMode.StartsWith;
             }
         }
 

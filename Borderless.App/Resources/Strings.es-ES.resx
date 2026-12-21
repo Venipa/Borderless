@@ -343,4 +343,6 @@
   <data name="TitleModeRegex" xml:space="preserve"><value>Regex</value></data>
   <data name="MatchUseWhen" xml:space="preserve"><value>Usar esta regla cuando</value></data>
   <data name="WindowTitleAny" xml:space="preserve"><value>Cualquier ventana</value></data>
+  <data name="TitleModeContains" xml:space="preserve"><value>Contiene</value></data>
+  <data name="MatchTitleContains" xml:space="preserve"><value>contiene «{0}»</value></data>
 </root>

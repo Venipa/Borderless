@@ -49,7 +49,7 @@ public partial class RuleEditorPage
     private static async Task LoadIconsAsync(RuleEditorViewModel ed)
     {
         await ed.RefreshProcessSnapshotAsync();
-        AppIcons.Load(ed.AllProcesses.Select(p => p.Path));
+        AppIcons.Load([RunningPath(ed, ed.ExecutableName.Trim())]);
         UiRefresh.Request();
     }
 
@@ -62,7 +62,28 @@ public partial class RuleEditorPage
         UiDispatch.Post(() => _programInput.Current?.Focus());
     }
 
-    private static List<string> TitleModes() => [Loc.Get("TitleModeExact"), Loc.Get("TitleModeStarts"), Loc.Get("TitleModeRegex")];
+    private static readonly TitleMode[] TitleModeOrder = [TitleMode.Exact, TitleMode.StartsWith, TitleMode.Contains, TitleMode.Regex];
+
+    private static List<string> TitleModes() => [.. TitleModeOrder.Select(TitleModeName)];
+
+    internal static string TitleModeName(TitleMode mode) => Loc.Get(mode switch
+    {
+        TitleMode.StartsWith => "TitleModeStarts",
+        TitleMode.Contains => "TitleModeContains",
+        TitleMode.Regex => "TitleModeRegex",
+        _ => "TitleModeExact",
+    });
+
+    private static bool CloseListOnEscape(RuleEditorViewModel ed)
+    {
+        if (!ed.IsProcessPickerOpen)
+        {
+            return false;
+        }
+
+        ed.CloseProcessPicker();
+        return true;
+    }
 
     // "eldenring.exe · any window", "eldenring.exe · starts with “ELDEN RING”", or the title alone.
     private Node ChipContent(RuleEditorViewModel ed)
@@ -73,6 +94,7 @@ public partial class RuleEditorPage
         var sub = title.Length == 0 ? Loc.Get("MatchAnyWindow") : ed.TitleMode switch
         {
             TitleMode.StartsWith => Loc.Format("MatchTitleStarts", title),
+            TitleMode.Contains => Loc.Format("MatchTitleContains", title),
             TitleMode.Regex => Loc.Format("MatchTitleRegex", title),
             _ => Loc.Format("MatchTitleExact", title),
         };
@@ -92,8 +114,11 @@ public partial class RuleEditorPage
 
     private ImageSource? IconFor(RuleEditorViewModel ed, string exe) =>
         exe.Length == 0 ? null
-        : AppIcons.Get(_pickedPath)
-          ?? AppIcons.Get(ed.AllProcesses.FirstOrDefault(p => string.Equals(p.ExecutableName, exe, StringComparison.OrdinalIgnoreCase))?.Path);
+        : AppIcons.Get(string.Equals(Path.GetFileName(_pickedPath), exe, StringComparison.OrdinalIgnoreCase) ? _pickedPath : null)
+          ?? AppIcons.Get(RunningPath(ed, exe));
+
+    private static string? RunningPath(RuleEditorViewModel ed, string exe) =>
+        ed.AllProcesses.FirstOrDefault(p => string.Equals(p.ExecutableName, exe, StringComparison.OrdinalIgnoreCase))?.Path;
 
     private void SetMatchOpen(RuleEditorViewModel ed, bool open)
     {
@@ -212,11 +237,6 @@ public partial class RuleEditorPage
         {
             e.PreventDefault();
             ed.CloseProcessPicker();
-        }
-        else if (ed.IsMatchOpen)
-        {
-            e.PreventDefault();
-            ed.IsMatchOpen = false;
         }
         else if (ed.IsDimensionDialogOpen)
         {

@@ -6,4 +6,5 @@ public enum TitleMode
     Exact = 0,
     StartsWith = 1,
     Regex = 2,
+    Contains = 3,
 }

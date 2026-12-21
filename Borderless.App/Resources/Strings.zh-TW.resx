@@ -343,4 +343,6 @@
   <data name="TitleModeRegex" xml:space="preserve"><value>正規表示式</value></data>
   <data name="MatchUseWhen" xml:space="preserve"><value>使用此規則的條件</value></data>
   <data name="WindowTitleAny" xml:space="preserve"><value>任意視窗</value></data>
+  <data name="TitleModeContains" xml:space="preserve"><value>包含</value></data>
+  <data name="MatchTitleContains" xml:space="preserve"><value>包含「{0}」</value></data>
 </root>

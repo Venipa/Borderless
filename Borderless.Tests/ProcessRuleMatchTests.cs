@@ -48,6 +48,13 @@ public class ProcessRuleMatchTests
     public void TitleStartsWith(string title, string actual, bool expected) =>
         Assert.Equal(expected, new ProcessRule { WindowTitle = title, TitleMode = TitleMode.StartsWith }.Matches(actual, "x.exe"));
 
+    [Theory]
+    [InlineData("RING", "ELDEN RING™", true)]
+    [InlineData("ring", "ELDEN RING™", false)]
+    [InlineData("NIGHTREIGN", "ELDEN RING™", false)]
+    public void TitleContains(string title, string actual, bool expected) =>
+        Assert.Equal(expected, new ProcessRule { WindowTitle = title, TitleMode = TitleMode.Contains }.Matches(actual, "x.exe"));
+
     [Fact]
     public void OldRegexFlagReadsAsRegexModeAndNewModesSurvive()
     {

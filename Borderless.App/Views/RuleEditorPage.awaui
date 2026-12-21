@@ -48,8 +48,8 @@
                     }
                     else
                     {
-                        <Flyout Class="match-chip" IsOpen="@ed.IsMatchOpen" IsOpenChanged="v => SetMatchOpen(ed, v)"
-                                Trigger="@ChipContent(ed)" TriggerAriaLabel="@Loc.Get("MatchEdit")" ContentAriaLabel="@Loc.Get("MatchEdit")">
+                        <MatchFlyout Class="match-chip" IsOpen="@ed.IsMatchOpen" IsOpenChanged="v => SetMatchOpen(ed, v)"
+                                     Trigger="@ChipContent(ed)" AriaLabel="@Loc.Get("MatchEdit")" EscapeInside="() => CloseListOnEscape(ed)">
                             <div class="match-fly">
                                 <text class="field-label">@Loc.Get("ProgramLabel")</text>
                                 <div class="exec-host" @ref="_execHost" @onkeydown="e => OnExecKey(ed, e)" @onfocusin="() => OnExecFocusIn(ed)" @onpointerdown="() => _ = OpenPickerAsync(ed, false)" @onfocusout="e => OnExecFocusOut(ed, e)">
@@ -73,7 +73,7 @@
                                              TextChanged="v => ed.WindowTitle = v"
                                              Watermark="@ed.WindowTitlePlaceholder"
                                              InnerRightContent="@ClearButton(ed.WindowTitle, () => ed.WindowTitle = string.Empty)" />
-                                    <ComboBox Class="title-mode" ItemsSource="@TitleModes()" SelectedIndex="@((int)ed.TitleMode)" SelectedIndexChanged="i => ed.TitleMode = (TitleMode)Math.Max(0, i)" />
+                                    <ComboBox Class="title-mode" ItemsSource="@TitleModes()" SelectedIndex="@Array.IndexOf(TitleModeOrder, ed.TitleMode)" SelectedIndexChanged="i => ed.TitleMode = TitleModeOrder[Math.Max(0, i)]" />
                                 </div>
                                 @if (!string.IsNullOrWhiteSpace(ed.WindowTitle) && !string.IsNullOrWhiteSpace(ed.ExecutableName))
                                 {
@@ -84,7 +84,7 @@
                                     </div>
                                 }
                             </div>
-                        </Flyout>
+                        </MatchFlyout>
                     }
                     @if (!_inlineProgram)
                     {

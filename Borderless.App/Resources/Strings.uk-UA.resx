@@ -343,4 +343,6 @@
   <data name="TitleModeRegex" xml:space="preserve"><value>Regex</value></data>
   <data name="MatchUseWhen" xml:space="preserve"><value>Застосовувати, коли</value></data>
   <data name="WindowTitleAny" xml:space="preserve"><value>Будь-яке вікно</value></data>
+  <data name="TitleModeContains" xml:space="preserve"><value>Містить</value></data>
+  <data name="MatchTitleContains" xml:space="preserve"><value>містить «{0}»</value></data>
 </root>

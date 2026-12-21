@@ -72,10 +72,6 @@ public partial class Shell
         {
             Vm.DismissPrompt();
         }
-        else if (e.Key == "Escape" && Vm.Editor is { IsMatchOpen: true } open)
-        {
-            open.IsMatchOpen = false;
-        }
         else if (e.Key == "Escape" && Vm.Editor is not null)
         {
             Vm.LeaveEditor();

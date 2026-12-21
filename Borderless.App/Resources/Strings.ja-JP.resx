@@ -343,4 +343,6 @@
   <data name="TitleModeRegex" xml:space="preserve"><value>正規表現</value></data>
   <data name="MatchUseWhen" xml:space="preserve"><value>このルールを使う条件</value></data>
   <data name="WindowTitleAny" xml:space="preserve"><value>すべてのウィンドウ</value></data>
+  <data name="TitleModeContains" xml:space="preserve"><value>部分一致</value></data>
+  <data name="MatchTitleContains" xml:space="preserve"><value>「{0}」を含む</value></data>
 </root>

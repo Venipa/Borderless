@@ -351,4 +351,6 @@
   <data name="TitleModeRegex" xml:space="preserve"><value>Regex</value></data>
   <data name="MatchUseWhen" xml:space="preserve"><value>Use this rule when</value></data>
   <data name="WindowTitleAny" xml:space="preserve"><value>Any window</value></data>
+  <data name="TitleModeContains" xml:space="preserve"><value>Contains</value></data>
+  <data name="MatchTitleContains" xml:space="preserve"><value>contains “{0}”</value></data>
 </root>

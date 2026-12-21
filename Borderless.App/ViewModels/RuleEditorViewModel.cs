@@ -148,9 +148,6 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     public string WindowTitlePlaceholder =>
         TitleMode == TitleMode.Regex ? Loc.Get("WindowTitlePlaceholderRegex") : Loc.Get("WindowTitleAny");
 
-    public string MatchConditionToolTip =>
-        MatchConditionOption.Find(MatchConditionOptions, MatchCondition).FormattedToolTip;
-
     public string CustomDimensionSummary
     {
         get
@@ -559,9 +556,6 @@ public sealed partial class RuleEditorViewModel : ObservableObject
 
     partial void OnTitleModeChanged(TitleMode value) =>
         OnPropertyChanged(nameof(WindowTitlePlaceholder));
-
-    partial void OnMatchConditionChanged(MatchCondition value) =>
-        OnPropertyChanged(nameof(MatchConditionToolTip));
 
     partial void OnIsExpandToScreenChanged(bool value)
     {

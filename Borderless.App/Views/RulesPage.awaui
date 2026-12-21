@@ -64,7 +64,7 @@
                                         }
                                         @if (rule.TitleMode != TitleMode.Exact && !string.IsNullOrWhiteSpace(rule.WindowTitle))
                                         {
-                                            @Tag(Icons.Braces, Loc.Get(rule.TitleMode == TitleMode.Regex ? "TitleModeRegex" : "TitleModeStarts"), "tag tag-regex")
+                                            @Tag(Icons.Braces, RuleEditorPage.TitleModeName(rule.TitleMode), "tag tag-regex")
                                         }
                                         @if (ProfileTagText(rule) is { } profileTag)
                                         {

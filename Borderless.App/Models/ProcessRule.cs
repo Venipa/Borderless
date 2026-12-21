@@ -189,6 +189,11 @@ public sealed partial class ProcessRule : ObservableObject
             return actual.StartsWith(pattern, StringComparison.Ordinal);
         }
 
+        if (TitleMode == TitleMode.Contains)
+        {
+            return actual.Contains(pattern, StringComparison.Ordinal);
+        }
+
         try
         {
             return Regex.IsMatch(
