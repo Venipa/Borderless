@@ -174,5 +174,6 @@ public enum AppSection
 {
     Rules,
     Defaults,
-    Settings
+    Settings,
+    Games
 }

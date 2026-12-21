@@ -24,6 +24,7 @@
 
     <div class="frame">
         <div class="@(_paneOpen.Value ? "pane" : "pane pane-compact")" role="navigation">
+            @NavItem(AppSection.Games, Icons.Games, Loc.Get("NavGames"))
             @NavItem(AppSection.Rules, Icons.Monitor, Loc.Get("NavRules"))
             @NavItem(AppSection.Defaults, Icons.SlidersHorizontal, Loc.Get("NavDefaults"))
             <div class="pane-fill"></div>
@@ -55,6 +56,10 @@
                 else if (Vm.CurrentSection == AppSection.Settings)
                 {
                     <SettingsPage />
+                }
+                else if (Vm.CurrentSection == AppSection.Games)
+                {
+                    <GamesPage />
                 }
                 else if (Vm.Editor is not null)
                 {

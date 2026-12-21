@@ -319,4 +319,17 @@
   <data name="ScreenMonitorMissing" xml:space="preserve"><value>Вибраний монітор не підключено</value></data>
   <data name="ScreenUntested" xml:space="preserve"><value>ще не перевірено</value></data>
   <data name="ResolutionUnchanged" xml:space="preserve"><value>Без змін</value></data>
+  <data name="NavGames" xml:space="preserve"><value>Ігри</value></data>
+  <data name="GamesTitle" xml:space="preserve"><value>Ігри</value></data>
+  <data name="GamesSubtitle" xml:space="preserve"><value>Встановлені ігри, які знайшов Borderless. Натисніть гру, щоб відкрити або створити її правило.</value></data>
+  <data name="GamesSearch" xml:space="preserve"><value>Пошук ігор</value></data>
+  <data name="GamesSortRecent" xml:space="preserve"><value>Нещодавно грали</value></data>
+  <data name="GamesSortName" xml:space="preserve"><value>Назва</value></data>
+  <data name="GamesAll" xml:space="preserve"><value>Усі</value></data>
+  <data name="GamesOther" xml:space="preserve"><value>Інші</value></data>
+  <data name="GamesScanning" xml:space="preserve"><value>Пошук встановлених ігор…</value></data>
+  <data name="GamesNoRule" xml:space="preserve"><value>Немає правила</value></data>
+  <data name="GamesNoMatch" xml:space="preserve"><value>Жодна гра не відповідає «{0}»</value></data>
+  <data name="GamesEmptyTitle" xml:space="preserve"><value>Ігор не знайдено</value></data>
+  <data name="GamesEmptyText" xml:space="preserve"><value>Borderless шукає в Steam, Xbox, EA, Epic, GOG, Ubisoft і серед ігор, відомих Windows.</value></data>
 </root>

@@ -319,4 +319,17 @@
   <data name="ScreenMonitorMissing" xml:space="preserve"><value>선택한 모니터가 연결되어 있지 않습니다</value></data>
   <data name="ScreenUntested" xml:space="preserve"><value>아직 테스트 안 함</value></data>
   <data name="ResolutionUnchanged" xml:space="preserve"><value>변경 안 함</value></data>
+  <data name="NavGames" xml:space="preserve"><value>게임</value></data>
+  <data name="GamesTitle" xml:space="preserve"><value>게임</value></data>
+  <data name="GamesSubtitle" xml:space="preserve"><value>Borderless가 찾은 설치된 게임입니다. 클릭하면 규칙을 열거나 만듭니다.</value></data>
+  <data name="GamesSearch" xml:space="preserve"><value>게임 검색</value></data>
+  <data name="GamesSortRecent" xml:space="preserve"><value>최근 플레이</value></data>
+  <data name="GamesSortName" xml:space="preserve"><value>이름</value></data>
+  <data name="GamesAll" xml:space="preserve"><value>전체</value></data>
+  <data name="GamesOther" xml:space="preserve"><value>기타</value></data>
+  <data name="GamesScanning" xml:space="preserve"><value>설치된 게임을 찾는 중…</value></data>
+  <data name="GamesNoRule" xml:space="preserve"><value>규칙 없음</value></data>
+  <data name="GamesNoMatch" xml:space="preserve"><value>"{0}"와 일치하는 게임이 없습니다</value></data>
+  <data name="GamesEmptyTitle" xml:space="preserve"><value>게임을 찾지 못했습니다</value></data>
+  <data name="GamesEmptyText" xml:space="preserve"><value>Borderless는 Steam, Xbox, EA, Epic, GOG, Ubisoft와 Windows가 아는 게임에서 찾습니다.</value></data>
 </root>

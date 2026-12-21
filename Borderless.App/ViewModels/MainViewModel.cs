@@ -330,6 +330,54 @@ public sealed partial class MainViewModel : ObservableObject
 
     public void OpenEditEditor(ProcessRule rule) => Go(new NavEntry(AppSection.Rules, rule.Id, false));
 
+    private bool _scanningGames;
+
+    /// <summary>Installed games, null until the first scan ends.</summary>
+    public IReadOnlyList<InstalledGame>? Games { get; private set; }
+
+    /// <summary>Looks for installed games in the background, once unless <paramref name="again"/>.</summary>
+    public void LoadGames(bool again = false)
+    {
+        if (_scanningGames || (Games is not null && !again))
+        {
+            return;
+        }
+
+        _scanningGames = true;
+        _ = Task.Run(() =>
+        {
+            var games = GameLibrary.Scan();
+            AppIcons.Load(games.Where(g => g.Art is null).Select(g => g.Exe));
+            UiDispatch.Post(() =>
+            {
+                Games = games;
+                _scanningGames = false;
+                UiRefresh.Request();
+            });
+        });
+    }
+
+    /// <summary>The rule for a game: same program, else same title.</summary>
+    public ProcessRule? RuleFor(InstalledGame game)
+    {
+        var exe = Path.GetFileName(game.Exe);
+        return Rules.FirstOrDefault(r => exe is not null && string.Equals(r.ExecutableName, exe, StringComparison.OrdinalIgnoreCase))
+            ?? Rules.FirstOrDefault(r => string.Equals(r.WindowTitle, game.Name, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>The game's rule page, or a new rule for its program.</summary>
+    public void OpenGame(InstalledGame game)
+    {
+        if (RuleFor(game) is { } rule)
+        {
+            OpenEditEditor(rule);
+        }
+        else
+        {
+            OpenAddEditor(Path.GetFileName(game.Exe) ?? game.Name);
+        }
+    }
+
     /// <summary>The page of the rule that matches this window, or a new unsaved rule filled in for it.</summary>
     public void OpenRuleFor(AppWindow window)
     {

@@ -1,0 +1,132 @@
+.games-page {
+    position: relative;
+}
+
+.games-tools {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    margin: 12px 24px 0 24px;
+}
+
+.store-chips {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 24px 4px 24px;
+}
+
+.games-body {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+    gap: 16px 12px;
+    padding: 12px 24px 32px 24px;
+}
+
+.game-tile {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    cursor: pointer;
+}
+
+/* Box shape from the width (padding % follows width), so art and fallbacks line up. */
+.game-cover {
+    position: relative;
+    height: 0;
+    padding-top: 150%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--bl-row-line);
+    background-color: var(--bl-faint);
+    transition: transform 120ms ease-out, border-color 120ms ease-out;
+}
+
+.game-tile:hover .game-cover {
+    transform: translateY(-2px);
+    border-color: var(--aw-accent);
+}
+
+.game-tile:active .game-cover {
+    transform: translateY(0);
+}
+
+.game-art {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.game-fallback {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px;
+}
+
+.game-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.game-fallback-name {
+    font-size: 12px;
+    color: var(--aw-text-muted);
+    text-align: center;
+}
+
+.game-initials {
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--aw-text-muted);
+}
+
+.game-name {
+    margin-top: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game-tag {
+    align-self: flex-start;
+    margin-top: 3px;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 18px;
+    color: var(--aw-accent);
+    background-color: var(--bl-faint);
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game-norule {
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 18px;
+    color: var(--aw-text-muted);
+}

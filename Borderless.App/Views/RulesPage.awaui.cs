@@ -111,7 +111,7 @@ public partial class RulesPage
     };
 
     // "Active · Chill" for the active profile, the name for a fixed one, nothing for own settings.
-    private static string? ProfileTagText(ProcessRule rule) => Vm.Settings.ProfileFor(rule) is not { } profile
+    internal static string? ProfileTagText(ProcessRule rule) => Vm.Settings.ProfileFor(rule) is not { } profile
         ? null
         : rule.Profile == ProcessRule.ActiveProfileKey
             ? Loc.Format("ProfileTagActive", AppSettingsViewModel.ProfileName(profile))

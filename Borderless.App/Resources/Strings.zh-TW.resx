@@ -319,4 +319,17 @@
   <data name="ScreenMonitorMissing" xml:space="preserve"><value>所選螢幕未連接</value></data>
   <data name="ScreenUntested" xml:space="preserve"><value>尚未測試</value></data>
   <data name="ResolutionUnchanged" xml:space="preserve"><value>不變更</value></data>
+  <data name="NavGames" xml:space="preserve"><value>遊戲</value></data>
+  <data name="GamesTitle" xml:space="preserve"><value>遊戲</value></data>
+  <data name="GamesSubtitle" xml:space="preserve"><value>Borderless 找到的已安裝遊戲。點一下即可開啟或建立它的規則。</value></data>
+  <data name="GamesSearch" xml:space="preserve"><value>搜尋遊戲</value></data>
+  <data name="GamesSortRecent" xml:space="preserve"><value>最近玩過</value></data>
+  <data name="GamesSortName" xml:space="preserve"><value>名稱</value></data>
+  <data name="GamesAll" xml:space="preserve"><value>全部</value></data>
+  <data name="GamesOther" xml:space="preserve"><value>其他</value></data>
+  <data name="GamesScanning" xml:space="preserve"><value>正在尋找已安裝的遊戲…</value></data>
+  <data name="GamesNoRule" xml:space="preserve"><value>無規則</value></data>
+  <data name="GamesNoMatch" xml:space="preserve"><value>沒有符合「{0}」的遊戲</value></data>
+  <data name="GamesEmptyTitle" xml:space="preserve"><value>找不到遊戲</value></data>
+  <data name="GamesEmptyText" xml:space="preserve"><value>Borderless 會在 Steam、Xbox、EA、Epic、GOG、Ubisoft 以及 Windows 認得的遊戲中尋找。</value></data>
 </root>

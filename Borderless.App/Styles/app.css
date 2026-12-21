@@ -306,6 +306,7 @@
 
 /* Same for the rules list and the rule page: full-width scroller, side padding on the content. */
 .page.rules-page,
+.page.games-page,
 .page.editor {
     padding-left: 0;
     padding-right: 0;
@@ -313,6 +314,8 @@
 
 .rules-page .page-title,
 .rules-page .page-caption,
+.games-page .page-title,
+.games-page .page-caption,
 .rules-page .rules-search,
 .rules-page .divider {
     margin-left: 24px;
@@ -1303,7 +1306,19 @@
     margin-bottom: 8px;
 }
 
+/* Games page: scoped CSS cannot reach control roots. */
+.games-search {
+    flex: 1;
+    min-width: 0;
+}
+
+.games-sort {
+    width: 160px;
+    flex-shrink: 0;
+}
+
 .aw-toggle-button.profile-tab,
+.aw-toggle-button.store-chip,
 .aw-button.profile-add,
 .profile-more .aw-drop-down-button-trigger {
     min-height: 30px;
@@ -1363,4 +1378,92 @@
 .locked {
     opacity: 0.5;
     pointer-events: none;
+}
+
+/* Empty and no-results states: centered in the list area. */
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 24px 24px 24px;
+}
+
+.empty-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background-color: var(--bl-faint);
+    border: 1px solid var(--bl-row-line);
+    color: var(--aw-accent);
+    margin-bottom: 16px;
+}
+
+.ghost {
+    position: relative;
+    width: 168px;
+    height: 80px;
+    margin-bottom: 20px;
+}
+
+.ghost-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 20px;
+    border-radius: 6px;
+    background-color: var(--bl-faint);
+    border: 1px solid var(--bl-row-line);
+}
+
+.ghost-2 {
+    top: 28px;
+    opacity: 0.7;
+}
+
+.ghost-3 {
+    top: 56px;
+    opacity: 0.4;
+}
+
+.ghost-badge {
+    position: absolute;
+    right: -10px;
+    bottom: -8px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background-color: var(--aw-layer);
+    border: 1px solid var(--bl-input-line);
+    color: var(--aw-accent);
+}
+
+.empty-title {
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.empty-text {
+    margin: 4px 0 16px 0;
+    max-width: 360px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--aw-text-muted);
+    text-align: center;
+}
+
+.empty-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
 }

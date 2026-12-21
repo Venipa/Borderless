@@ -1,0 +1,92 @@
+<div class="page games-page">
+    <text class="page-title">@Loc.Get("GamesTitle")</text>
+    <text class="page-caption">@Loc.Get("GamesSubtitle")</text>
+
+    @{ var games = Vm.Games; }
+    @if (games is { Count: > 0 })
+    {
+        <div class="games-tools">
+            <TextBox Class="games-search"
+                     Text="@_search.Value"
+                     TextChanged="v => _search.Value = v"
+                     Watermark="@Loc.Get("GamesSearch")"
+                     InnerLeftContent="@SearchIcon" />
+            <ComboBox Class="games-sort" ItemsSource="@SortChoices()" SelectedIndex="@_sort.Value" SelectedIndexChanged="i => _sort.Value = i" />
+        </div>
+        <div class="store-chips">
+            @foreach (var (store, count) in Stores(games))
+            {
+                <ToggleButton @key="ChipKey(store)" Class="store-chip" IsChecked="@(_store.Value == store)" IsCheckedChanged="_ => _store.Value = store">@($"{StoreName(store)}  {count}")</ToggleButton>
+            }
+        </div>
+    }
+
+    <div class="games-body">
+        @if (Vm.Games is null)
+        {
+            <div class="empty-state">
+                <text class="empty-text">@Loc.Get("GamesScanning")</text>
+            </div>
+        }
+        else if (Visible() is { Count: > 0 } visible)
+        {
+            <ScrollViewer Class="games-scroll" ScrollController="@_wheel.Controller">
+                <div class="games-grid" @onwheel="_wheel.OnWheel">
+                    @foreach (var game in visible)
+                    {
+                        var rule = Vm.RuleFor(game);
+                        <div class="game-tile" @key="game.Folder" role="button" aria-label="@game.Name" @onclick="() => Vm.OpenGame(game)">
+                            <div class="game-cover">
+                                @if (game.Art is { } art)
+                                {
+                                    <img class="game-art" src="@AwAUI.UI.ImageSource.FromFile(art)" alt="@game.Name" />
+                                }
+                                else if (Native.AppIcons.Get(game.Exe) is { } icon)
+                                {
+                                    <div class="game-fallback">
+                                        <img class="game-icon" src="@icon" alt="@game.Name" />
+                                        <text class="game-fallback-name">@game.Name</text>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="game-fallback">
+                                        <text class="game-initials">@Initials(game.Name)</text>
+                                    </div>
+                                }
+                            </div>
+                            <text class="game-name">@game.Name</text>
+                            @if (rule is null)
+                            {
+                                <text class="game-norule">@Loc.Get("GamesNoRule")</text>
+                            }
+                            else
+                            {
+                                <span class="game-tag">@(RulesPage.ProfileTagText(rule) ?? Loc.Get("ProfileOwnSettings"))</span>
+                            }
+                        </div>
+                    }
+                </div>
+            </ScrollViewer>
+        }
+        else if (games is { Count: > 0 })
+        {
+            <div class="empty-state">
+                <text class="empty-title">@Loc.Format("GamesNoMatch", _search.Value.Trim())</text>
+                <div class="empty-actions">
+                    <Button @onclick="ClearFilters">@Loc.Get("SearchClear")</Button>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <Svg Document="@Icons.Games" Class="empty-icon-svg" />
+                </div>
+                <text class="empty-title">@Loc.Get("GamesEmptyTitle")</text>
+                <text class="empty-text">@Loc.Get("GamesEmptyText")</text>
+            </div>
+        }
+    </div>
+</div>

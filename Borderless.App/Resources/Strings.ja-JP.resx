@@ -319,4 +319,17 @@
   <data name="ScreenMonitorMissing" xml:space="preserve"><value>選んだモニターが接続されていません</value></data>
   <data name="ScreenUntested" xml:space="preserve"><value>未テスト</value></data>
   <data name="ResolutionUnchanged" xml:space="preserve"><value>変更なし</value></data>
+  <data name="NavGames" xml:space="preserve"><value>ゲーム</value></data>
+  <data name="GamesTitle" xml:space="preserve"><value>ゲーム</value></data>
+  <data name="GamesSubtitle" xml:space="preserve"><value>Borderless が見つけたインストール済みのゲームです。クリックするとルールを開くか作成します。</value></data>
+  <data name="GamesSearch" xml:space="preserve"><value>ゲームを検索</value></data>
+  <data name="GamesSortRecent" xml:space="preserve"><value>最近プレイ</value></data>
+  <data name="GamesSortName" xml:space="preserve"><value>名前</value></data>
+  <data name="GamesAll" xml:space="preserve"><value>すべて</value></data>
+  <data name="GamesOther" xml:space="preserve"><value>その他</value></data>
+  <data name="GamesScanning" xml:space="preserve"><value>インストール済みのゲームを探しています…</value></data>
+  <data name="GamesNoRule" xml:space="preserve"><value>ルールなし</value></data>
+  <data name="GamesNoMatch" xml:space="preserve"><value>「{0}」に一致するゲームはありません</value></data>
+  <data name="GamesEmptyTitle" xml:space="preserve"><value>ゲームが見つかりません</value></data>
+  <data name="GamesEmptyText" xml:space="preserve"><value>Borderless は Steam、Xbox、EA、Epic、GOG、Ubisoft と Windows が認識しているゲームを探します。</value></data>
 </root>

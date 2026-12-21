@@ -319,4 +319,17 @@
   <data name="ScreenMonitorMissing" xml:space="preserve"><value>El monitor elegido no está conectado</value></data>
   <data name="ScreenUntested" xml:space="preserve"><value>aún sin probar</value></data>
   <data name="ResolutionUnchanged" xml:space="preserve"><value>Sin cambios</value></data>
+  <data name="NavGames" xml:space="preserve"><value>Juegos</value></data>
+  <data name="GamesTitle" xml:space="preserve"><value>Juegos</value></data>
+  <data name="GamesSubtitle" xml:space="preserve"><value>Juegos instalados que Borderless encontró. Haz clic en uno para abrir o crear su regla.</value></data>
+  <data name="GamesSearch" xml:space="preserve"><value>Buscar juegos</value></data>
+  <data name="GamesSortRecent" xml:space="preserve"><value>Jugado por última vez</value></data>
+  <data name="GamesSortName" xml:space="preserve"><value>Nombre</value></data>
+  <data name="GamesAll" xml:space="preserve"><value>Todos</value></data>
+  <data name="GamesOther" xml:space="preserve"><value>Otros</value></data>
+  <data name="GamesScanning" xml:space="preserve"><value>Buscando juegos instalados…</value></data>
+  <data name="GamesNoRule" xml:space="preserve"><value>Sin regla</value></data>
+  <data name="GamesNoMatch" xml:space="preserve"><value>Ningún juego coincide con «{0}»</value></data>
+  <data name="GamesEmptyTitle" xml:space="preserve"><value>No se encontraron juegos</value></data>
+  <data name="GamesEmptyText" xml:space="preserve"><value>Borderless busca en Steam, Xbox, EA, Epic, GOG, Ubisoft y en los juegos que Windows conoce.</value></data>
 </root>
