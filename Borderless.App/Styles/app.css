@@ -1393,13 +1393,6 @@
     margin-bottom: 12px;
 }
 
-/* In the flyout the app list pushes the fields down instead of floating over them. */
-.match-fly .picker {
-    position: relative;
-    top: 0;
-    box-shadow: none;
-}
-
 .match-fly .title-row {
     display: flex;
     flex-direction: row;
