@@ -326,7 +326,8 @@
     width: auto;
 }
 
-.page.editor {
+.page.editor,
+.page.games-page {
     padding-bottom: 0;
 }
 
@@ -658,7 +659,8 @@
 }
 
 /* These target control roots or C#-built nodes, which scoped styles never reach. */
-.rules-scroll {
+.rules-scroll,
+.games-scroll {
     flex: 1;
     min-height: 0;
 }
