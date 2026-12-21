@@ -51,7 +51,7 @@
                         <div class="list-rows">
                             @for (var i = 0; i < 8; i++)
                             {
-                                <div class="game-row">
+                                <div class="game-row" @key="i">
                                     <div class="game-row-icon sk"></div>
                                     <div class="game-row-text">
                                         <div class="sk sk-line"></div>
@@ -67,7 +67,7 @@
                     <div class="games-grid">
                         @for (var i = 0; i < 12; i++)
                         {
-                            <div class="game-tile">
+                            <div class="game-tile" @key="i">
                                 <div class="game-cover sk"></div>
                                 <div class="sk sk-line"></div>
                                 <div class="sk sk-line sk-short"></div>
