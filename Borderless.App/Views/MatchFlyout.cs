@@ -21,6 +21,18 @@ public sealed partial class MatchFlyout : ContentControl
     /// <summary>True when something inside took the Escape, so the flyout stays open.</summary>
     public Func<bool>? EscapeInside { get; set; }
 
+    // AwAUI generates these for .awaui components only; without them a re-render keeps the first IsOpen.
+    protected override bool PropsEqual(Component other) => false;
+
+    protected override void AdoptProps(Component other)
+    {
+        base.AdoptProps(other);
+        if (other is MatchFlyout next)
+        {
+            (Trigger, AriaLabel, IsOpen, IsOpenChanged, EscapeInside) = (next.Trigger, next.AriaLabel, next.IsOpen, next.IsOpenChanged, next.EscapeInside);
+        }
+    }
+
     protected override Node BuildTemplate()
     {
         var label = new AttributeDictionary { ["aria-label"] = AriaLabel };
