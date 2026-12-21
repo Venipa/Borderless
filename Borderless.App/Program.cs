@@ -36,6 +36,12 @@ public static class Program
             {
                 host.UseFluentTheme();
                 AccentTheme.Attach(host);
+                if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22621))
+                {
+                    // AwAUI has no Mica before Windows 11 22H2, so the window stays white behind the dark mode's white text.
+                    host.AddStyleSheet(AwAUI.Css.StyleSheet.Parse(
+                        "@media (prefers-color-scheme: dark) { :root:root:root[data-aw-fluent] { --bl-window: #202020; } }", "no-mica"));
+                }
                 // Windows 11 style bars: thin, rounded, fade out when idle (AwAUI's classic bar is a fixed grey).
                 host.Pipeline.ScrollbarStyle = ScrollbarStyle.Overlay;
                 BorderlessApp.OnHostReady(ctx.Platform);
