@@ -83,6 +83,16 @@ public class GameLibraryTests
     }
 
     [Fact]
+    public void LastPlayedReadsAsDaysThenADate()
+    {
+        var now = new DateTime(2026, 12, 21, 10, 0, 0);
+        Assert.Equal(Borderless.App.Localization.Loc.Get("GamesPlayedToday"), Borderless.App.Views.GamesPage.Played(now.AddHours(-9), now));
+        Assert.Equal(Borderless.App.Localization.Loc.Get("GamesPlayedYesterday"), Borderless.App.Views.GamesPage.Played(now.AddHours(-11), now));
+        Assert.Equal(Borderless.App.Localization.Loc.Format("GamesPlayedDays", 6), Borderless.App.Views.GamesPage.Played(now.AddDays(-6), now));
+        Assert.DoesNotContain("ago", Borderless.App.Views.GamesPage.Played(now.AddDays(-30), now));
+    }
+
+    [Fact]
     public void GameFolderSkipsEngineFolders()
     {
         Assert.Equal(@"D:\Games\Foo", GameLibrary.GameFolder(@"D:\Games\Foo\Foo\Binaries\Win64\Foo-Win64-Shipping.exe"));

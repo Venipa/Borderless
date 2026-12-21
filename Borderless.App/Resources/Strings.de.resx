@@ -332,4 +332,9 @@
   <data name="GamesNoMatch" xml:space="preserve"><value>Kein Spiel passt zu „{0}“</value></data>
   <data name="GamesEmptyTitle" xml:space="preserve"><value>Keine Spiele gefunden</value></data>
   <data name="GamesEmptyText" xml:space="preserve"><value>Borderless sucht in Steam, Xbox, EA, Epic, GOG, Ubisoft und den Spielen, die Windows kennt.</value></data>
+  <data name="GamesViewCovers" xml:space="preserve"><value>Cover</value></data>
+  <data name="GamesViewList" xml:space="preserve"><value>Liste</value></data>
+  <data name="GamesPlayedToday" xml:space="preserve"><value>Heute</value></data>
+  <data name="GamesPlayedYesterday" xml:space="preserve"><value>Gestern</value></data>
+  <data name="GamesPlayedDays" xml:space="preserve"><value>vor {0} Tagen</value></data>
 </root>

@@ -332,4 +332,9 @@
   <data name="GamesNoMatch" xml:space="preserve"><value>Жодна гра не відповідає «{0}»</value></data>
   <data name="GamesEmptyTitle" xml:space="preserve"><value>Ігор не знайдено</value></data>
   <data name="GamesEmptyText" xml:space="preserve"><value>Borderless шукає в Steam, Xbox, EA, Epic, GOG, Ubisoft і серед ігор, відомих Windows.</value></data>
+  <data name="GamesViewCovers" xml:space="preserve"><value>Обкладинки</value></data>
+  <data name="GamesViewList" xml:space="preserve"><value>Список</value></data>
+  <data name="GamesPlayedToday" xml:space="preserve"><value>Сьогодні</value></data>
+  <data name="GamesPlayedYesterday" xml:space="preserve"><value>Учора</value></data>
+  <data name="GamesPlayedDays" xml:space="preserve"><value>{0} дн. тому</value></data>
 </root>

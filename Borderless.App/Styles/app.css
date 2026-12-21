@@ -24,6 +24,7 @@
     --aw-layer: rgba(58, 58, 58, 0.3);               /* LayerFillColorDefault: #282828 over the #202020 pane */
     --aw-layer-edge: rgba(0, 0, 0, 0.1);             /* CardStrokeColorDefault */
     --bl-flyout: #2c2c2c;                            /* AcrylicInAppFillColorDefault, opaque */
+    --bl-sweep: rgba(255, 255, 255, 0.07);           /* loading shimmer */
     --bl-flyout-edge: rgba(117, 117, 117, 0.4);      /* SurfaceStrokeColorFlyout */
     --bl-window: transparent;                        /* Mica */
     --bl-card: transparent;
@@ -66,6 +67,7 @@
     --aw-layer: #f7f7f7;
     --aw-layer-edge: rgba(0, 0, 0, 0.12);
     --bl-flyout: #f9f9f9;
+    --bl-sweep: rgba(255, 255, 255, 0.7);
     --bl-flyout-edge: rgba(0, 0, 0, 0.12);
     --bl-window: #e6e6e6;
     --bl-card: #ffffff;
@@ -1309,6 +1311,12 @@
 }
 
 /* Games page: scoped CSS cannot reach control roots. */
+.aw-toggle-button.view-btn {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+}
+
 .games-search {
     flex: 1;
     min-width: 0;
@@ -1321,6 +1329,7 @@
 
 .aw-toggle-button.profile-tab,
 .aw-toggle-button.store-chip,
+.aw-toggle-button.view-btn,
 .aw-button.profile-add,
 .profile-more .aw-drop-down-button-trigger {
     min-height: 30px;

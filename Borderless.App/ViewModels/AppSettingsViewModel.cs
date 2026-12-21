@@ -79,6 +79,9 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     private bool _closeToTray;
 
     [ObservableProperty]
+    private bool _gamesAsList;
+
+    [ObservableProperty]
     private bool _startInTray;
 
     [ObservableProperty]
@@ -181,6 +184,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         ShowProfile(ActiveProfile);
         StartOnStartup = settings.StartOnStartup;
         CloseToTray = settings.CloseToTray;
+        GamesAsList = settings.GamesAsList;
         StartInTray = settings.StartInTray;
         SelectedLanguage = LanguageManager.FindOption(settings.UiLanguage);
         UpdaterEnabled = settings.UpdaterEnabled;
@@ -752,6 +756,8 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
 
     partial void OnCloseToTrayChanged(bool value) => ScheduleSave();
 
+    partial void OnGamesAsListChanged(bool value) => ScheduleSave();
+
     partial void OnStartInTrayChanged(bool value) => ScheduleSave();
 
     partial void OnSelectedLanguageChanged(LanguageOption value)
@@ -873,6 +879,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         ProfilesOffered = ProfilesOffered,
         StartOnStartup = StartOnStartup,
         CloseToTray = CloseToTray,
+        GamesAsList = GamesAsList,
         StartInTray = StartInTray,
         UiLanguage = SelectedLanguage?.Code ?? LanguageManager.SystemCode,
         UpdaterEnabled = UpdaterEnabled,

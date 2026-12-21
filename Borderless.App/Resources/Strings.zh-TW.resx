@@ -332,4 +332,9 @@
   <data name="GamesNoMatch" xml:space="preserve"><value>沒有符合「{0}」的遊戲</value></data>
   <data name="GamesEmptyTitle" xml:space="preserve"><value>找不到遊戲</value></data>
   <data name="GamesEmptyText" xml:space="preserve"><value>Borderless 會在 Steam、Xbox、EA、Epic、GOG、Ubisoft 以及 Windows 認得的遊戲中尋找。</value></data>
+  <data name="GamesViewCovers" xml:space="preserve"><value>封面</value></data>
+  <data name="GamesViewList" xml:space="preserve"><value>清單</value></data>
+  <data name="GamesPlayedToday" xml:space="preserve"><value>今天</value></data>
+  <data name="GamesPlayedYesterday" xml:space="preserve"><value>昨天</value></data>
+  <data name="GamesPlayedDays" xml:space="preserve"><value>{0} 天前</value></data>
 </root>

@@ -356,7 +356,7 @@ public sealed partial class MainViewModel : ObservableObject
             try
             {
                 games = GameLibrary.Scan();
-                AppIcons.Load(games.Where(g => g.Art is null).Select(g => g.Exe));
+                AppIcons.Load(games.Select(g => g.Exe));
             }
             catch (Exception e)
             {

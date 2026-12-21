@@ -340,4 +340,9 @@
   <data name="GamesNoMatch" xml:space="preserve"><value>No game matches "{0}"</value></data>
   <data name="GamesEmptyTitle" xml:space="preserve"><value>No games found</value></data>
   <data name="GamesEmptyText" xml:space="preserve"><value>Borderless looks in Steam, Xbox, EA, Epic, GOG, Ubisoft and the games Windows has seen.</value></data>
+  <data name="GamesViewCovers" xml:space="preserve"><value>Covers</value></data>
+  <data name="GamesViewList" xml:space="preserve"><value>List</value></data>
+  <data name="GamesPlayedToday" xml:space="preserve"><value>Today</value></data>
+  <data name="GamesPlayedYesterday" xml:space="preserve"><value>Yesterday</value></data>
+  <data name="GamesPlayedDays" xml:space="preserve"><value>{0} days ago</value></data>
 </root>

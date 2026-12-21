@@ -139,6 +139,9 @@ public sealed class AppSettings
 
     public string HotkeyNextProfile { get; set; } = "Ctrl+Alt+P";
 
+    /// <summary>Games page shows a list instead of box art.</summary>
+    public bool GamesAsList { get; set; }
+
     /// <summary>Name of the settings tab that was open last.</summary>
     public string SettingsTab { get; set; } = nameof(Models.SettingsTab.General);
 

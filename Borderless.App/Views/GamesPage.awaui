@@ -3,7 +3,7 @@
     <text class="page-caption">@Loc.Get("GamesSubtitle")</text>
 
     @{ var games = Vm.Games; }
-    @if (games is { Count: > 0 })
+    @if (games is null || games.Count > 0)
     {
         <div class="games-tools">
             <TextBox Class="games-search"
@@ -14,62 +14,132 @@
             <ComboBox Class="games-sort" ItemsSource="@SortChoices()" SelectedIndex="@_sort.Value" SelectedIndexChanged="i => _sort.Value = i" />
         </div>
         <div class="store-chips">
-            @foreach (var (store, count) in Stores(games))
+            @if (games is not null)
             {
-                <ToggleButton @key="ChipKey(store)" Class="store-chip" IsChecked="@(_store.Value == store)" IsCheckedChanged="_ => _store.Value = store">@($"{StoreName(store)}  {count}")</ToggleButton>
+                @foreach (var (store, count) in Stores(games))
+                {
+                    <ToggleButton @key="ChipKey(store)" Class="store-chip" IsChecked="@(_store.Value == store)" IsCheckedChanged="_ => _store.Value = store">@($"{StoreName(store)}  {count}")</ToggleButton>
+                }
             }
+            <div class="chips-fill"></div>
+            <div class="view-toggle">
+                <ToolTip Content="@Loc.Get("GamesViewCovers")">
+                    <span>
+                        <ToggleButton Class="view-btn" AriaLabel="@Loc.Get("GamesViewCovers")" IsChecked="@(!S.GamesAsList)" IsCheckedChanged="_ => SetList(false)">
+                            <Svg Document="@Icons.Grid" Class="ico-sm" />
+                        </ToggleButton>
+                    </span>
+                </ToolTip>
+                <ToolTip Content="@Loc.Get("GamesViewList")">
+                    <span>
+                        <ToggleButton Class="view-btn" AriaLabel="@Loc.Get("GamesViewList")" IsChecked="@S.GamesAsList" IsCheckedChanged="_ => SetList(true)">
+                            <Svg Document="@Icons.ListView" Class="ico-sm" />
+                        </ToggleButton>
+                    </span>
+                </ToolTip>
+            </div>
         </div>
     }
 
     <div class="games-body">
-        @if (Vm.Games is null)
+        @if (games is null)
         {
-            <div class="empty-state">
-                <text class="empty-text">@Loc.Get("GamesScanning")</text>
+            <div class="games-skeleton">
+                @if (S.GamesAsList)
+                {
+                    <div class="games-list">
+                        <div class="list-rows">
+                            @for (var i = 0; i < 8; i++)
+                            {
+                                <div class="game-row">
+                                    <div class="game-row-icon sk"></div>
+                                    <div class="game-row-text">
+                                        <div class="sk sk-line"></div>
+                                        <div class="sk sk-line sk-short"></div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="games-grid">
+                        @for (var i = 0; i < 12; i++)
+                        {
+                            <div class="game-tile">
+                                <div class="game-cover sk"></div>
+                                <div class="sk sk-line"></div>
+                                <div class="sk sk-line sk-short"></div>
+                            </div>
+                        }
+                    </div>
+                }
             </div>
         }
         else if (Visible() is { Count: > 0 } visible)
         {
             <ScrollViewer Class="games-scroll" ScrollController="@_wheel.Controller">
-                <div class="games-grid" @onwheel="_wheel.OnWheel">
-                    @foreach (var game in visible)
-                    {
-                        var rule = Vm.RuleFor(game);
-                        <div class="game-tile" @key="game.Folder" role="button" aria-label="@game.Name" @onclick="() => Vm.OpenGame(game)">
-                            <div class="game-cover">
-                                @if (game.Art is { } art)
-                                {
-                                    <img class="game-art" src="@AwAUI.UI.ImageSource.FromFile(art)" alt="@game.Name" />
-                                }
-                                else if (Native.AppIcons.Get(game.Exe) is { } icon)
-                                {
-                                    <div class="game-fallback">
-                                        <img class="game-icon" src="@icon" alt="@game.Name" />
-                                        <text class="game-fallback-name">@game.Name</text>
-                                    </div>
-                                }
-                                else
-                                {
-                                    <div class="game-fallback">
-                                        <text class="game-initials">@Initials(game.Name)</text>
-                                    </div>
-                                }
-                            </div>
-                            <text class="game-name">@game.Name</text>
-                            @if (rule is null)
+                @if (S.GamesAsList)
+                {
+                    <div class="games-list" @onwheel="_wheel.OnWheel">
+                        <div class="list-rows">
+                            @foreach (var game in visible)
                             {
-                                <text class="game-norule">@Loc.Get("GamesNoRule")</text>
-                            }
-                            else
-                            {
-                                <span class="game-tag">@(RulesPage.ProfileTagText(rule) ?? Loc.Get("ProfileOwnSettings"))</span>
+                                <div class="game-row" @key="game.Folder" role="button" aria-label="@game.Name" @onclick="() => Vm.OpenGame(game)">
+                                    @if (Native.AppIcons.Get(game.Exe) is { } icon)
+                                    {
+                                        <img class="game-row-icon" src="@icon" alt="" />
+                                    }
+                                    else
+                                    {
+                                        <div class="game-row-icon game-row-initials"><text>@Initials(game.Name)</text></div>
+                                    }
+                                    <div class="game-row-text">
+                                        <text class="game-row-name">@game.Name</text>
+                                        <text class="game-row-sub">@Sub(game)</text>
+                                    </div>
+                                    @RuleTag(game)
+                                    <Svg Document="@Icons.ChevronRight" Class="ico-sm row-chevron" />
+                                </div>
                             }
                         </div>
-                    }
-                </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="games-grid" @onwheel="_wheel.OnWheel">
+                        @foreach (var game in visible)
+                        {
+                            <div class="game-tile" @key="game.Folder" role="button" aria-label="@game.Name" @onclick="() => Vm.OpenGame(game)">
+                                <div class="game-cover">
+                                    @if (game.Art is { } art)
+                                    {
+                                        <img class="game-art" src="@AwAUI.UI.ImageSource.FromFile(art)" alt="@game.Name" />
+                                    }
+                                    else if (Native.AppIcons.Get(game.Exe) is { } icon)
+                                    {
+                                        <div class="game-fallback">
+                                            <img class="game-icon" src="@icon" alt="@game.Name" />
+                                            <text class="game-fallback-name">@game.Name</text>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="game-fallback">
+                                            <text class="game-initials">@Initials(game.Name)</text>
+                                        </div>
+                                    }
+                                </div>
+                                <text class="game-name">@game.Name</text>
+                                @RuleTag(game)
+                            </div>
+                        }
+                    </div>
+                }
             </ScrollViewer>
         }
-        else if (games is { Count: > 0 })
+        else if (games.Count > 0)
         {
             <div class="empty-state">
                 <text class="empty-title">@Loc.Format("GamesNoMatch", _search.Value.Trim())</text>

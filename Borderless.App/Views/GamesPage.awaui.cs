@@ -26,6 +26,8 @@ public partial class GamesPage
 
     private static MainViewModel Vm => BorderlessApp.MainViewModel;
 
+    private static AppSettingsViewModel S => Vm.Settings;
+
     protected override void OnMount()
     {
         _refresh = UiRefresh.Subscribe(Invalidate);
@@ -83,6 +85,35 @@ public partial class GamesPage
                 : games.OrderBy(g => g.Name, StringComparer.CurrentCultureIgnoreCase))
             .ToList();
     }
+
+    private void SetList(bool list)
+    {
+        if (S.GamesAsList == list)
+        {
+            Invalidate();
+            return;
+        }
+
+        S.GamesAsList = list;
+        _wheel.Controller.JumpTo(0, 0);
+        Invalidate();
+    }
+
+    private static Node RuleTag(InstalledGame game) => Vm.RuleFor(game) is { } rule
+        ? new Span { Class = "game-tag", Children = [new Text(RulesPage.ProfileTagText(rule) ?? Loc.Get("ProfileOwnSettings"))] }
+        : new Text(Loc.Get("GamesNoRule")) { Class = "game-norule" };
+
+    // "Steam · 2 days ago".
+    private static string Sub(InstalledGame game) =>
+        game.LastPlayed is { } last ? $"{StoreName(game.Store)} · {Played(last, DateTime.Now)}" : StoreName(game.Store);
+
+    internal static string Played(DateTime last, DateTime now) => (now.Date - last.Date).Days switch
+    {
+        <= 0 => Loc.Get("GamesPlayedToday"),
+        1 => Loc.Get("GamesPlayedYesterday"),
+        < 7 and var days => Loc.Format("GamesPlayedDays", days),
+        _ => last.ToString("d", System.Globalization.CultureInfo.CurrentUICulture),
+    };
 
     private void ClearFilters()
     {
