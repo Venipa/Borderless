@@ -30,7 +30,7 @@
   </resheader>
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>규칙</value></data>
-  <data name="ProcessRulesSubtitle" xml:space="preserve"><value>제목/실행 파일로 맞추고 테두리 없음·항상 위·백그라운드 음소거를 적용합니다.</value></data>
+  <data name="ProcessRulesSubtitle" xml:space="preserve"><value>게임마다 규칙 하나. 프로그램, 창 제목 또는 둘 다로 맞추고, 게임이 실행되는 동안 적용합니다.</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>테두리 없음</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>항상 위</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>최대 크기</value></data>

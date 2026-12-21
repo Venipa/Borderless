@@ -30,7 +30,7 @@
   </resheader>
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>ルール</value></data>
-  <data name="ProcessRulesSubtitle" xml:space="preserve"><value>タイトル／exe で一致させ、枠なし・最前面・バックグラウンドミュートを適用。</value></data>
+  <data name="ProcessRulesSubtitle" xml:space="preserve"><value>ゲームごとに 1 つのルール。プログラム、ウィンドウタイトル、またはその両方で一致させ、ゲームの実行中に適用します。</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>枠なし</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>最前面</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>最大サイズ</value></data>

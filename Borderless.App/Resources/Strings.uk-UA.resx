@@ -30,7 +30,7 @@
   </resheader>
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>Правила</value></data>
-  <data name="ProcessRulesSubtitle" xml:space="preserve"><value>Зіставте за заголовком і/або exe; без рамок, завжди зверху та mute у фоні.</value></data>
+  <data name="ProcessRulesSubtitle" xml:space="preserve"><value>Одне правило на гру, за програмою, заголовком вікна або обома. Borderless застосовує його, поки гра працює.</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>Без рамок</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>Завжди зверху</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>Макс. розмір</value></data>

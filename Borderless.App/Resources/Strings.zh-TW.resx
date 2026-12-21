@@ -30,7 +30,7 @@
   </resheader>
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>規則</value></data>
-  <data name="ProcessRulesSubtitle" xml:space="preserve"><value>依標題與／或 exe 配對，套用無邊框、置頂與背景靜音。</value></data>
+  <data name="ProcessRulesSubtitle" xml:space="preserve"><value>每個遊戲一條規則，依程式、視窗標題或兩者配對，遊戲執行時套用。</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>無邊框</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>置頂</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>最大尺寸</value></data>

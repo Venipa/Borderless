@@ -30,7 +30,7 @@
   </resheader>
   <data name="AppTitle" xml:space="preserve"><value>Borderless</value></data>
   <data name="ProcessRulesTitle" xml:space="preserve"><value>Règles</value></data>
-  <data name="ProcessRulesSubtitle" xml:space="preserve"><value>Lie titre et/ou exe, puis applique sans bordure, toujours au premier plan et mute en arrière-plan.</value></data>
+  <data name="ProcessRulesSubtitle" xml:space="preserve"><value>Une règle par jeu, reconnue par son programme, le titre de sa fenêtre ou les deux. Borderless l’applique tant que le jeu tourne.</value></data>
   <data name="BadgeBorderless" xml:space="preserve"><value>Sans bordure</value></data>
   <data name="BadgeAlwaysOnTop" xml:space="preserve"><value>Toujours devant</value></data>
   <data name="BadgeExpandToScreen" xml:space="preserve"><value>Taille max</value></data>
