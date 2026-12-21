@@ -131,9 +131,15 @@ public sealed partial class MainViewModel : ObservableObject
     private void MoveToFirstProfile(Guid gone)
     {
         var first = Settings.Profiles[0].Id.ToString();
-        foreach (var rule in Rules.Where(r => r.Profile == gone.ToString()))
+        var moved = Rules.Where(r => r.Profile == gone.ToString()).ToList();
+        foreach (var rule in moved)
         {
             rule.Profile = first;
+        }
+
+        if (moved.Count > 0)
+        {
+            PersistAsync();
         }
 
         if (Editor is { } editor && editor.Profile == gone.ToString())
@@ -346,14 +352,26 @@ public sealed partial class MainViewModel : ObservableObject
         _scanningGames = true;
         _ = Task.Run(() =>
         {
-            var games = GameLibrary.Scan();
-            AppIcons.Load(games.Where(g => g.Art is null).Select(g => g.Exe));
-            UiDispatch.Post(() =>
+            List<InstalledGame> games = [];
+            try
             {
-                Games = games;
-                _scanningGames = false;
-                UiRefresh.Request();
-            });
+                games = GameLibrary.Scan();
+                AppIcons.Load(games.Where(g => g.Art is null).Select(g => g.Exe));
+            }
+            catch (Exception e)
+            {
+                // An empty page beats one stuck on "Looking for games" forever.
+                Debug.WriteLine($"[Borderless] game scan failed: {e.Message}");
+            }
+            finally
+            {
+                UiDispatch.Post(() =>
+                {
+                    Games = games;
+                    _scanningGames = false;
+                    UiRefresh.Request();
+                });
+            }
         });
     }
 
@@ -361,7 +379,8 @@ public sealed partial class MainViewModel : ObservableObject
     public ProcessRule? RuleFor(InstalledGame game)
     {
         var exe = Path.GetFileName(game.Exe);
-        return Rules.FirstOrDefault(r => exe is not null && string.Equals(r.ExecutableName, exe, StringComparison.OrdinalIgnoreCase))
+        // Same comparison as the engine (ProcessRule.MatchExecutable): file name only, trimmed.
+        return Rules.FirstOrDefault(r => exe is not null && string.Equals(Path.GetFileName(r.ExecutableName)?.Trim(), exe, StringComparison.OrdinalIgnoreCase))
             ?? Rules.FirstOrDefault(r => string.Equals(r.WindowTitle, game.Name, StringComparison.OrdinalIgnoreCase));
     }
 
