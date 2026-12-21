@@ -91,7 +91,9 @@
 /* Popups must stay opaque: AwAUI paints them with the translucent control/surface fills set above. */
 .aw-combobox-popup,
 .aw-autocomplete-box-popup,
-.aw-menu-content {
+.aw-menu-content,
+.aw-menu-flyout-content,
+.aw-flyout-content {
     background: var(--bl-flyout);
     border: 1px solid var(--bl-flyout-edge);
     border-radius: 10px;
@@ -102,6 +104,12 @@
 .aw-combobox-item,
 .aw-menu-flyout-item {
     border-radius: 6px;
+}
+
+.aw-menu-flyout-item {
+    justify-content: flex-start;
+    padding: 0 12px;
+    min-width: 120px;
 }
 
 .aw-combobox-item[data-highlighted],
