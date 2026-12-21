@@ -1,4 +1,4 @@
-import { AppWindowIcon, ChevronRightIcon, InfoIcon, MenuIcon, SearchIcon, MinusIcon, SettingsIcon, SlidersHorizontalIcon, SquareIcon, Trash2Icon, Volume1Icon, Volume2Icon, XIcon, MonitorCogIcon } from 'lucide-react';
+import { AppWindowIcon, ChevronDownIcon, ChevronRightIcon, Gamepad2Icon, InfoIcon, MenuIcon, SearchIcon, MinusIcon, SettingsIcon, SlidersHorizontalIcon, SquareIcon, Trash2Icon, Volume1Icon, Volume2Icon, XIcon, MonitorCogIcon } from 'lucide-react';
 import type { ReactNode, Ref } from 'react';
 import { appName } from '@/lib/shared';
 import { assetUrl } from '@/lib/site';
@@ -76,7 +76,7 @@ function ProcessField({ game, query, pickerOpen, picked, fieldRef, pickRef }: Pi
         style={{ borderBottomColor: pickerOpen ? ACCENT : 'rgba(255,255,255,0.545)', borderBottomWidth: pickerOpen ? 2 : 1 }}
       >
         <SearchIcon aria-hidden className="size-3.5 text-white/70" />
-        {picked ? game.exe : query ? query : <span className="text-white/50">Search running processes</span>}
+        {picked ? game.exe : query ? query : <span className="text-white/50">Pick a game or program</span>}
         {pickerOpen ? <span className="-ml-1.5 h-4 w-px animate-pulse bg-white" /> : null}
       </div>
       {pickerOpen ? (
@@ -189,6 +189,9 @@ export function RuleEditor({ borderless, expand, lockCursor, audio, volume, fron
 
       <div className="flex min-h-0 flex-1">
         <div className="flex w-11 shrink-0 flex-col gap-1 p-1">
+          <span className="grid h-9 place-items-center">
+            <Gamepad2Icon aria-hidden className="size-4" />
+          </span>
           <span className="relative grid h-9 place-items-center rounded-md bg-white/[0.061]">
             <span className="absolute left-0 h-4 w-[3px] rounded-sm" style={{ backgroundColor: ACCENT }} />
             <MonitorCogIcon aria-hidden className="size-4" />
@@ -213,8 +216,27 @@ export function RuleEditor({ borderless, expand, lockCursor, audio, volume, fron
             <Trash2Icon aria-hidden className="ml-2 size-4" />
           </div>
 
-          <p className="mb-1.5 mt-3.5 text-[11px] text-white/80">Executable name</p>
-          <ProcessField {...field} />
+          {/* The app's match line: a new rule types its program inline, a saved one shows it as a chip that opens the match menu. */}
+          <div className="mt-3.5 flex items-center gap-2.5">
+            {field.picked ? (
+              <div ref={field.fieldRef} className="flex h-8 min-w-0 items-center gap-2 rounded-md border border-white/[0.094] bg-white/[0.061] px-2.5 text-[13px]">
+                <AppWindowIcon aria-hidden className="size-3.5 shrink-0 text-white/70" />
+                {field.game.exe}
+                <span className="truncate text-[11px] text-white/60">· “{field.game.title}”</span>
+                <ChevronDownIcon aria-hidden className="size-3 shrink-0 text-white/70" />
+              </div>
+            ) : (
+              <div className="min-w-0 flex-1">
+                <ProcessField {...field} />
+              </div>
+            )}
+            {field.picked ? <span className="flex-1" /> : null}
+            <span className="shrink-0 text-[12px] text-white/80">Settings</span>
+            <span className="flex h-8 w-32 shrink-0 items-center justify-between rounded-md border border-white/[0.094] bg-white/[0.061] px-2.5 text-[12px]">
+              Own settings
+              <ChevronDownIcon aria-hidden className="size-3 text-white/70" />
+            </span>
+          </div>
 
           <Heading>Video</Heading>
           <Card>
