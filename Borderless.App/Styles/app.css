@@ -1014,13 +1014,29 @@
     border-top: 1px solid var(--bl-row-line);
 }
 
+/* The monitor row's header is the band, so it gets the switch rows' hover. */
+.group-card > .sor ~ .screen-options {
+    padding: 0;
+}
+
+.group-card > .sor ~ .screen-options > .aw-button[part="header"] {
+    min-height: 52px;
+    padding: 10px 14px;
+    border-radius: 0;
+    transition: background-color 83ms ease-out;
+}
+
+.group-card > .sor ~ .screen-options > .aw-button[part="header"]:hover {
+    background-color: var(--aw-subtle-hover);
+}
+
 .group-card > .sor ~ .split-row:last-child {
     margin-bottom: -14px;
 }
 
 /* The opened monitor panel ends on the next row's line. */
 .group-card > .sor ~ .screen-options > [part="content"][data-state="open"] {
-    margin-bottom: -10px;
+    margin: 0;
     border-bottom-width: 0;
 }
 
