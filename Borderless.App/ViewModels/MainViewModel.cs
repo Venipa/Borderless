@@ -532,10 +532,13 @@ public sealed partial class MainViewModel : ObservableObject
 
     public void GoForward() => Step(_forward, _back);
 
-    /// <summary>Breadcrumb and Escape: back to the list, as a step back when that is where the page was opened from.</summary>
+    // A page the editor was opened from (rules list, games), not another rule page.
+    private static bool IsListPage(NavEntry entry) => entry.RuleId is null && !entry.IsAdd;
+
+    /// <summary>Breadcrumb and Escape: back to the page it was opened from, else the rules list.</summary>
     public void LeaveEditor()
     {
-        if (_back.TryPeek(out var previous) && previous == ListEntry)
+        if (_back.TryPeek(out var previous) && IsListPage(previous))
         {
             GoBack();
         }
@@ -659,20 +662,19 @@ public sealed partial class MainViewModel : ObservableObject
         }
     }
 
-    /// <summary>Save, Cancel and Delete end the page without asking: back to the list.</summary>
+    /// <summary>Save, Cancel and Delete end the page without asking: back to the page it was opened from, else the list.</summary>
     private void FinishEditing()
     {
         _forward.Clear();
-        if (_back.TryPeek(out var previous) && previous == ListEntry)
+        if (_back.TryPeek(out var previous) && IsListPage(previous))
         {
-            _back.Pop();
+            Show(_back.Pop());
         }
         else
         {
             _back.Push(CurrentEntry);
+            Show(ListEntry);
         }
-
-        Show(ListEntry);
     }
 
     [RelayCommand]

@@ -31,7 +31,7 @@ internal static partial class GameLibrary
     [GeneratedRegex(@"^\s*""(\w+)""\s+""((?:[^""\\]|\\.)*)""", RegexOptions.Multiline)]
     private static partial Regex VdfPair();
 
-    [GeneratedRegex(@"unreal|bootstrap|launcher|^game$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"unreal|bootstrap|launcher|^(game|client|data|bin|app|win64)$", RegexOptions.IgnoreCase)]
     private static partial Regex PoorName();
 
     // Launchers that Windows lists in its game list too.

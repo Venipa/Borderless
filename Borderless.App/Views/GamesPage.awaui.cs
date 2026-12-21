@@ -12,10 +12,16 @@ public partial class GamesPage
     private static readonly Node SearchIcon = new Svg(Icons.Search) { Class = "ico search-icon" };
 
     private readonly SmoothWheel _wheel = new();
-    private readonly State<string> _search = new(string.Empty);
-    private readonly State<GameStore?> _store = new((GameStore?)null);
+    // Kept across visits, so coming back from a rule page shows the same list at the same place.
+    private static string _savedSearch = string.Empty;
+    private static GameStore? _savedStore;
+    private static int _savedSort;
+    private static double _savedOffset;
+
+    private readonly State<string> _search = new(_savedSearch);
+    private readonly State<GameStore?> _store = new((GameStore?)_savedStore);
     // 0 = last played, 1 = name.
-    private readonly State<int> _sort = new(0);
+    private readonly State<int> _sort = new(_savedSort);
     private IDisposable? _refresh;
 
     private static MainViewModel Vm => BorderlessApp.MainViewModel;
@@ -24,9 +30,29 @@ public partial class GamesPage
     {
         _refresh = UiRefresh.Subscribe(Invalidate);
         Vm.LoadGames();
+        if (_savedOffset > 0)
+        {
+            _ = RestoreScrollAsync(_savedOffset);
+        }
     }
 
-    protected override void OnUnmount() => _refresh?.Dispose();
+    protected override void OnUnmount()
+    {
+        _refresh?.Dispose();
+        (_savedSearch, _savedStore, _savedSort, _savedOffset) = (_search.Value, _store.Value, _sort.Value, _wheel.Controller.OffsetY);
+    }
+
+    // The list has no height until its first layout, so wait for it (a few frames at most).
+    private async Task RestoreScrollAsync(double offset)
+    {
+        var c = _wheel.Controller;
+        for (var i = 0; i < 30 && c.MaxOffset.Y < Math.Min(offset, 1); i++)
+        {
+            await Task.Delay(16);
+        }
+
+        UiDispatch.Post(() => c.JumpTo(0, offset));
+    }
 
     private static string ChipKey(GameStore? store) => store?.ToString() ?? "all";
 
