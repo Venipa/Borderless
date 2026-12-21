@@ -20,7 +20,7 @@
 
 ---
 
-Borderless is a Windows app that makes games and other windows borderless. You add a rule per game, by window title or exe, and Borderless applies it whenever that window is open.
+Borderless is a Windows app that makes games and other windows borderless. You add a rule per game, by exe or window title, or straight from your installed games, and Borderless applies it whenever that window is open.
 
 <img width="1100" height="720" alt="Rule page for ELDEN RING with video, input, performance and audio options" src="docs/public/app-screenshot-1.png" />
 
@@ -29,10 +29,14 @@ Borderless is a Windows app that makes games and other windows borderless. You a
 ## Features
 
 ### Matching
-- By exact window title, exe name, or both
-- Regex for the title
+- By exe name, window title, or both
+- Title exact, starts with, contains or regex
 - Pick from running apps or choose the exe file
 - Turn single rules off, and see which ones are active
+
+### Games and profiles
+- Games page with installed games from Steam, Xbox, EA, Epic, GOG, Ubisoft and Windows, as covers or a list, with their rule
+- Profiles: named option sets that rules follow, switchable from the tray or a hotkey
 
 ### Window and video
 - Remove the window frame, and remove it again if the game brings it back
@@ -53,12 +57,11 @@ Borderless is a Windows app that makes games and other windows borderless. You a
 - Set process priority and power plan while the game is in front. If another program changes them, Borderless leaves them alone
 
 ### App
-- Global hotkeys for borderless, cursor lock, game volume and adding a rule (off by default)
-- Tray menu to switch rules, pause all of them or add one from the last window
+- Global hotkeys for borderless, cursor lock, game volume, next profile and adding a rule (off by default)
+- Tray menu to switch rules or the profile, pause all rules or add one from the last window
 - Import and export rules as `.json`
-- Default options for new rules
 - Start with Windows, close to tray
-- Light and dark mode, following Windows
+- Light, dark, or following Windows
 - Optional updates from GitHub Releases
 - One exe, no .NET runtime needed
 - English, German, Spanish, French, Italian, Portuguese, Japanese, Korean, Polish, Ukrainian, Simplified and Traditional Chinese

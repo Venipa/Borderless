@@ -1,15 +1,26 @@
 ---
 title: Features
-description: "Features of Borderless: borderless windowed, resolution per game, cursor lock, game volume, hotkeys and per-game rules."
+description: "Features of Borderless: borderless windowed, installed games, profiles, resolution per game, cursor lock, game volume, hotkeys and per-game rules."
 ---
 
 ## Matching
 
-- Match by exact window title and/or executable name
-- Optional title **regex**
-- Match condition: **Both** (all filled fields), **And** (title + exe required), or **Or**
-- Live process picker when adding/editing a rule, or choose the exe file
+- Match the program (exe), the window title, or both
+- Window title: **Exact**, **Starts with**, **Contains** or **Regex**
+- With both filled: **Both match** or **Either matches**
+- Pick from running apps, or choose the exe file
 - Per-rule enable/disable and live status (idle / active / error)
+
+## Games
+
+- The **[Games](/docs/usage#games)** page lists installed games from Steam, Xbox, EA, Epic, GOG, Ubisoft and the games Windows has seen
+- Covers or a list, sorted by last played or name, filtered by store, with search
+- Each game shows its rule. Click it to open the rule, or to start one for its program
+
+## Profiles
+
+- **[Profiles](/docs/usage#profiles)** are named sets of options. A rule follows the active profile, a profile you pick, or has its own settings
+- Switch the active profile from the tray or with a hotkey, and every rule that follows it changes too
 
 ## Window & video
 
@@ -36,15 +47,14 @@ description: "Features of Borderless: borderless windowed, resolution per game, 
 
 ## Hotkeys & tray
 
-- **[Global hotkeys](/docs/usage#hotkeys)** (off by default) to switch borderless, cursor lock or game volume for the game in front, or add a rule for it
-- **Tray menu**: switch single rules, pause all rules, add a rule from the last window
+- **[Global hotkeys](/docs/usage#hotkeys)** (off by default) to switch borderless, cursor lock or game volume for the game in front, add a rule for it, or switch to the next profile
+- **Tray menu**: switch single rules, switch the profile, pause all rules, add a rule from the last window
 
 ## App
 
 - Fluent UI ([AwAUI](https://github.com/AwAUI/AwAUI)), start with Windows, close to tray
-- Light and dark mode, following Windows
+- Light, dark, or following Windows
 - **[Import and export](/docs/usage#back-up-or-move-your-rules)** rules as a `.json` file
-- **Defaults** page for new-rule presets
 - Optional **GitHub Releases** updater: dialog and/or sidebar hint, download now or install after exit
 - Portable zip, bundled zip, and installer builds
 - UI languages: English, German, Spanish, French, Italian, Portuguese, Japanese, Korean, Polish, Ukrainian, Simplified Chinese, Traditional Chinese

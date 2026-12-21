@@ -1,20 +1,51 @@
 ---
 title: Usage
-description: "Add a rule by window title or exe, then set monitor, resolution, game volume and hotkeys for borderless windowed games."
+description: "Add a rule from your installed games, by exe or window title, then set monitor, resolution, game volume, profiles and hotkeys for borderless windowed games."
 ---
 
 Borderless works with rules. One rule describes one game or window and the options to apply to it. A rule is applied as soon as a matching window shows up.
 
 ## Add a rule
 
-1. Start Borderless. On the **Rules** page click the **+** button (or **Pick from running apps** on the empty page).
-2. Pick the running process, or type the match yourself:
-   - **Window title**, for example `Counter-Strike 2`. Use the regex toggle (**Match title as regular expression**) for patterns like `^Marvel Rivals`.
-   - **Executable name**, for example `cs2.exe`. The list shows running apps while you type. If the game is not running, use **Choose executable…** at the bottom of the list and pick its file.
-3. Choose the **Match condition**: **Both** (all filled fields must match), **And** (title and exe are both required) or **Or** (either one is enough).
-4. Set the options below, then click **Save**.
+1. Start Borderless. Click a game on the **[Games](#games)** page, or click the **+** button on the **Rules** page.
+2. A new rule starts with the program field. Type to see running apps and pick one, for example `cs2.exe`. If the game is not running, use **Choose executable…** at the bottom of the list and pick its file.
+3. Set the options below, then click **Save**.
 
 <img width="1100" height="720" loading="lazy" alt="Rule page for ELDEN RING with video, input, performance and audio options" src="/app-screenshot-1.webp" />
+
+### Change what a rule matches
+
+Click the program at the top of the rule page. The menu has:
+
+- **Program**: the exe name. Type to pick from running apps.
+- **Window title** with **Exact**, **Starts with**, **Contains** or **Regex**, for example **Starts with** `Marvel Rivals` or **Regex** `^Marvel Rivals`. The title is case-sensitive.
+- **Use this rule when**, once both are filled: **Both match** or **Either matches**.
+
+A rule made from a game name, without its exe, matches the start of the title, so `ELDEN RING` also matches `ELDEN RING™`.
+
+<img width="1100" height="720" loading="lazy" alt="Open program menu with the program eldenring.exe, the window title ELDEN RING™ set to Exact, and Both match" src="/app-screenshot-9.webp" />
+
+## Games
+
+The **Games** page lists the games installed through Steam, Xbox, EA, Epic, GOG and Ubisoft, and the games Windows has seen. Switch between covers and a list, sort by **Last played** or **Name**, filter by store or search.
+
+Each game shows its rule: **No rule**, **Own settings** or the profile it follows. Click a game to open its rule, or to start a new one for its program. Going back returns to the same place in the list.
+
+<img width="1100" height="720" loading="lazy" alt="Games page as a list with ELDEN RING, Monster Hunter Wilds, Cyberpunk 2077 and other games, their store, when they were played and their rule" src="/app-screenshot-7.webp" />
+
+## Profiles
+
+A profile is a named set of options, for example one for quiet evenings and one for full volume. The **Profiles** page sets them up: **New**, then **Rename**, **Duplicate**, **Make active** or **Delete** under **⋯**. The **Default** profile is the options a new rule starts with.
+
+On a rule page, **Settings** chooses where the options come from:
+
+- **Active profile**: the rule changes whenever you switch the active profile.
+- A profile by name: the rule always uses that one.
+- **Own settings**: the rule keeps its own options.
+
+Switch the active profile from the tray (**Profile**) or with the **Next profile** hotkey. Deleting a profile moves its games to **Default**.
+
+<img width="1100" height="720" loading="lazy" alt="Profiles page with the Default and Chill profiles, Chill active and followed by 2 games" src="/app-screenshot-8.webp" />
 
 ## Options
 
@@ -23,13 +54,13 @@ Borderless works with rules. One rule describes one game or window and the optio
 - **Audio:** **Game volume** and **Lower other apps**.
 - **Performance:** **Process priority** and **Power plan**.
 
-The **Defaults** page sets the options a new rule starts with. Some games already have their own borderless mode. If a rule fights the game, turn **Borderless window** off. See [Compatibility](/docs/compatibility).
+The **Default** profile sets the options a new rule starts with. Some games already have their own borderless mode. If a rule fights the game, turn **Borderless window** off. See [Compatibility](/docs/compatibility).
 
 ## Monitor and resolution
 
 Click the **Monitor and resolution** row to open it. While it is closed, its second line says what is set.
 
-<img width="1100" height="720" loading="lazy" alt="Opened monitor and resolution row with a map of two monitors, resolution and refresh rate lists, and the game volume sliders below" src="/app-screenshot-3.webp" />
+<img width="1100" height="720" loading="lazy" alt="Opened monitor and resolution row with a map of two monitors and the resolution and refresh rate lists" src="/app-screenshot-3.webp" />
 
 - **Monitor:** click a monitor on the map to move the game there. Click it again to leave the game on the monitor it is on. With only one monitor there is no map and the row is called **Resolution**.
 - **Resolution** and **Refresh rate** change that monitor while the game runs. Your normal mode comes back when the game closes or crashes. If Borderless itself is cut off, it comes back the next time Borderless starts.
@@ -61,7 +92,7 @@ Turn music, a browser or other apps down while a game is in front:
 2. Set the level with **Lower to**.
 3. Turn on **Lower other apps** in the rules that should use it.
 
-<img width="900" height="560" loading="lazy" alt="Audio settings with fade speed, Spotify and Discord as apps to lower, and the level they are lowered to" src="/app-screenshot-5.webp" />
+<img width="1100" height="720" loading="lazy" alt="Audio settings with fade speed, Spotify and Discord as apps to lower, and the level they are lowered to" src="/app-screenshot-5.webp" />
 
 ## Process priority and power plan
 
@@ -77,10 +108,11 @@ Turn on **Global hotkeys** under **Settings > Hotkeys**. They are off by default
 | Borderless on / off | `Ctrl+Alt+B` |
 | Cursor lock on / off | `Ctrl+Alt+L` |
 | Game volume on / off | `Ctrl+Alt+V` |
+| Next profile | `Ctrl+Alt+P` |
 
 Click a combination to record a new one. A short note over the game confirms the change.
 
-<img width="900" height="560" loading="lazy" alt="Hotkey settings with the four actions and their key combinations" src="/app-screenshot-4.webp" />
+<img width="1100" height="720" loading="lazy" alt="Hotkey settings with the five actions and their key combinations" src="/app-screenshot-4.webp" />
 
 ## Keep it running
 
@@ -93,6 +125,7 @@ Under **Settings** you can turn on **Start on startup**, **Close to tray** and *
 The tray menu can:
 
 - switch single rules on and off (**Rules**)
+- switch the active profile (**Profile**)
 - add a rule from the last window you used (**Add rule from last window…**)
 - pause everything (**Pause all rules**, then **Resume rules**)
 - **Show**, **Hide** and **Quit**. Quit to stop applying rules.
