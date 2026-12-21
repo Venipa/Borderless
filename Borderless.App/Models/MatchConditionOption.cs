@@ -28,10 +28,6 @@ public sealed class MatchConditionOption
             Loc.Get("MatchConditionBoth"),
             Loc.Get("MatchConditionBothSummary")),
         new(
-            MatchCondition.And,
-            Loc.Get("MatchConditionAnd"),
-            Loc.Get("MatchConditionAndSummary")),
-        new(
             MatchCondition.Or,
             Loc.Get("MatchConditionOr"),
             Loc.Get("MatchConditionOrSummary"))

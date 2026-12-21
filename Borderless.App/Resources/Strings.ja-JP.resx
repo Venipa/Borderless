@@ -51,18 +51,12 @@
   <data name="WindowTitleLabel" xml:space="preserve"><value>ウィンドウタイトル</value></data>
   <data name="WindowTitlePlaceholder" xml:space="preserve"><value>例: Counter-Strike 2</value></data>
   <data name="WindowTitlePlaceholderRegex" xml:space="preserve"><value>例: ^Marvel Rivals</value></data>
-  <data name="ToggleTitleRegexTooltip" xml:space="preserve"><value>タイトルを正規表現で一致</value></data>
   <data name="MatchConditionLabel" xml:space="preserve"><value>一致条件</value></data>
-  <data name="MatchConditionBoth" xml:space="preserve"><value>両方</value></data>
+  <data name="MatchConditionBoth" xml:space="preserve"><value>両方一致</value></data>
   <data name="MatchConditionBothSummary" xml:space="preserve"><value>入力した全フィールドが一致する必要があります（タイトルおよび/または exe）。</value></data>
-  <data name="MatchConditionAnd" xml:space="preserve"><value>かつ</value></data>
-  <data name="MatchConditionAndSummary" xml:space="preserve"><value>タイトルと exe の両方が一致する必要があります。両方のフィールド必須です。</value></data>
-  <data name="MatchConditionOr" xml:space="preserve"><value>または</value></data>
+  <data name="MatchConditionOr" xml:space="preserve"><value>どちらか一致</value></data>
   <data name="MatchConditionOrSummary" xml:space="preserve"><value>タイトルまたは exe のいずれかが一致すればマッチします。</value></data>
-  <data name="ValidationAndRequiresBoth" xml:space="preserve"><value>「かつ」にはタイトルと exe の両方が必要です。</value></data>
   <data name="ValidationInvalidRegex" xml:space="preserve"><value>タイトルは有効な正規表現ではありません。</value></data>
-  <data name="ExecutableNameLabel" xml:space="preserve"><value>実行ファイル名</value></data>
-  <data name="ExecutableNamePlaceholder" xml:space="preserve"><value>例: cs2.exe</value></data>
   <data name="ToggleBorderless" xml:space="preserve"><value>枠なしウィンドウ</value></data>
   <data name="ToggleBorderlessHint" xml:space="preserve"><value>ゲームに独自のボーダーレスモードがある場合はオフにします。</value></data>
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>常に最前面</value></data>
@@ -337,4 +331,16 @@
   <data name="GamesPlayedToday" xml:space="preserve"><value>今日</value></data>
   <data name="GamesPlayedYesterday" xml:space="preserve"><value>昨日</value></data>
   <data name="GamesPlayedDays" xml:space="preserve"><value>{0} 日前</value></data>
+  <data name="ProgramLabel" xml:space="preserve"><value>プログラム</value></data>
+  <data name="ProgramPick" xml:space="preserve"><value>ゲームまたはプログラムを選択</value></data>
+  <data name="MatchAnyWindow" xml:space="preserve"><value>すべてのウィンドウ</value></data>
+  <data name="MatchTitleExact" xml:space="preserve"><value>「{0}」</value></data>
+  <data name="MatchTitleStarts" xml:space="preserve"><value>「{0}」で始まる</value></data>
+  <data name="MatchTitleRegex" xml:space="preserve"><value>正規表現 {0}</value></data>
+  <data name="MatchEdit" xml:space="preserve"><value>プログラムまたはウィンドウタイトルを変更</value></data>
+  <data name="TitleModeExact" xml:space="preserve"><value>完全一致</value></data>
+  <data name="TitleModeStarts" xml:space="preserve"><value>前方一致</value></data>
+  <data name="TitleModeRegex" xml:space="preserve"><value>正規表現</value></data>
+  <data name="MatchUseWhen" xml:space="preserve"><value>このルールを使う条件</value></data>
+  <data name="WindowTitleAny" xml:space="preserve"><value>すべてのウィンドウ</value></data>
 </root>

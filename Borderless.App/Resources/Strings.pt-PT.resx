@@ -51,18 +51,12 @@
   <data name="WindowTitleLabel" xml:space="preserve"><value>Título da janela</value></data>
   <data name="WindowTitlePlaceholder" xml:space="preserve"><value>ex. Counter-Strike 2</value></data>
   <data name="WindowTitlePlaceholderRegex" xml:space="preserve"><value>p. ex. ^Marvel Rivals</value></data>
-  <data name="ToggleTitleRegexTooltip" xml:space="preserve"><value>Corresponder título como expressão regular</value></data>
   <data name="MatchConditionLabel" xml:space="preserve"><value>Condição de correspondência</value></data>
-  <data name="MatchConditionBoth" xml:space="preserve"><value>Ambos</value></data>
+  <data name="MatchConditionBoth" xml:space="preserve"><value>Ambos coincidem</value></data>
   <data name="MatchConditionBothSummary" xml:space="preserve"><value>Todos os campos preenchidos devem corresponder (título e/ou exe).</value></data>
-  <data name="MatchConditionAnd" xml:space="preserve"><value>E</value></data>
-  <data name="MatchConditionAndSummary" xml:space="preserve"><value>O título e o exe devem ambos corresponder. Ambos os campos são obrigatórios.</value></data>
-  <data name="MatchConditionOr" xml:space="preserve"><value>Ou</value></data>
+  <data name="MatchConditionOr" xml:space="preserve"><value>Um coincide</value></data>
   <data name="MatchConditionOrSummary" xml:space="preserve"><value>Corresponde se o título ou o exe corresponder.</value></data>
-  <data name="ValidationAndRequiresBoth" xml:space="preserve"><value>«E» exige título e exe.</value></data>
   <data name="ValidationInvalidRegex" xml:space="preserve"><value>O título não é uma expressão regular válida.</value></data>
-  <data name="ExecutableNameLabel" xml:space="preserve"><value>Nome do exe</value></data>
-  <data name="ExecutableNamePlaceholder" xml:space="preserve"><value>ex. cs2.exe</value></data>
   <data name="ToggleBorderless" xml:space="preserve"><value>Janela sem bordas</value></data>
   <data name="ToggleBorderlessHint" xml:space="preserve"><value>Desligue se o jogo tiver o seu próprio modo sem margens.</value></data>
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>Sempre no topo</value></data>
@@ -337,4 +331,16 @@
   <data name="GamesPlayedToday" xml:space="preserve"><value>Hoje</value></data>
   <data name="GamesPlayedYesterday" xml:space="preserve"><value>Ontem</value></data>
   <data name="GamesPlayedDays" xml:space="preserve"><value>há {0} dias</value></data>
+  <data name="ProgramLabel" xml:space="preserve"><value>Programa</value></data>
+  <data name="ProgramPick" xml:space="preserve"><value>Escolher um jogo ou programa</value></data>
+  <data name="MatchAnyWindow" xml:space="preserve"><value>qualquer janela</value></data>
+  <data name="MatchTitleExact" xml:space="preserve"><value>«{0}»</value></data>
+  <data name="MatchTitleStarts" xml:space="preserve"><value>começa por «{0}»</value></data>
+  <data name="MatchTitleRegex" xml:space="preserve"><value>regex {0}</value></data>
+  <data name="MatchEdit" xml:space="preserve"><value>Alterar programa ou título da janela</value></data>
+  <data name="TitleModeExact" xml:space="preserve"><value>Exato</value></data>
+  <data name="TitleModeStarts" xml:space="preserve"><value>Começa por</value></data>
+  <data name="TitleModeRegex" xml:space="preserve"><value>Regex</value></data>
+  <data name="MatchUseWhen" xml:space="preserve"><value>Usar esta regra quando</value></data>
+  <data name="WindowTitleAny" xml:space="preserve"><value>Qualquer janela</value></data>
 </root>

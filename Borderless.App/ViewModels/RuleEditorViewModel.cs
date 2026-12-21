@@ -27,7 +27,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     private string _windowTitle = string.Empty;
 
     [ObservableProperty]
-    private bool _useTitleRegex;
+    private TitleMode _titleMode;
 
     [ObservableProperty]
     private string _executableName = string.Empty;
@@ -139,10 +139,14 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     [ObservableProperty]
     private bool _isProcessPickerOpen;
 
+    /// <summary>The program and window title flyout under the page title.</summary>
+    [ObservableProperty]
+    private bool _isMatchOpen;
+
     public string DialogTitle { get; }
 
     public string WindowTitlePlaceholder =>
-        UseTitleRegex ? Loc.Get("WindowTitlePlaceholderRegex") : Loc.Get("WindowTitlePlaceholder");
+        TitleMode == TitleMode.Regex ? Loc.Get("WindowTitlePlaceholderRegex") : Loc.Get("WindowTitleAny");
 
     public string MatchConditionToolTip =>
         MatchConditionOption.Find(MatchConditionOptions, MatchCondition).FormattedToolTip;
@@ -167,7 +171,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         _readLiveLevel = readLiveLevel;
         RuleId = Guid.NewGuid();
         DialogTitle = Loc.Get("AddRuleTitle");
-        MatchCondition = defaults.MatchCondition;
+        MatchCondition = WithoutAnd(defaults.MatchCondition);
         IsBorderless = defaults.IsBorderless;
         IsAlwaysOnTop = defaults.IsAlwaysOnTop;
         MuteInBackground = defaults.MuteInBackground;
@@ -193,9 +197,9 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         _readLiveLevel = readLiveLevel;
         RuleId = rule.Id;
         WindowTitle = rule.WindowTitle;
-        UseTitleRegex = rule.UseTitleRegex;
+        TitleMode = rule.TitleMode;
         ExecutableName = rule.ExecutableName;
-        MatchCondition = rule.MatchCondition;
+        MatchCondition = WithoutAnd(rule.MatchCondition);
         IsBorderless = rule.IsBorderless;
         IsAlwaysOnTop = rule.IsAlwaysOnTop;
         MuteInBackground = rule.MuteInBackground;
@@ -247,9 +251,9 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         return RefreshProcessSnapshotCoreAsync(_refreshCts.Token);
     }
 
+    // The program alone picks the game; window titles change with versions and scenes.
     public void SelectProcess(ProcessSuggestion suggestion)
     {
-        WindowTitle = suggestion.WindowTitle ?? string.Empty;
         ExecutableName = suggestion.ExecutableName ?? string.Empty;
         IsProcessPickerOpen = false;
         RefreshFilteredProcesses();
@@ -270,7 +274,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
 
     private RuleEditState CaptureState() => new(
         WindowTitle,
-        UseTitleRegex,
+        TitleMode,
         ExecutableName,
         MatchCondition,
         IsBorderless,
@@ -298,7 +302,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
 
     private readonly record struct RuleEditState(
         string WindowTitle,
-        bool UseTitleRegex,
+        TitleMode TitleMode,
         string ExecutableName,
         MatchCondition MatchCondition,
         bool IsBorderless,
@@ -496,15 +500,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
             return false;
         }
 
-        if (MatchCondition == MatchCondition.And
-            && (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(exe)))
-        {
-            ValidationMessage = Loc.Get("ValidationAndRequiresBoth");
-            rule = null;
-            return false;
-        }
-
-        if (UseTitleRegex && !string.IsNullOrWhiteSpace(title) && !IsValidRegex(title))
+        if (TitleMode == TitleMode.Regex && !string.IsNullOrWhiteSpace(title) && !IsValidRegex(title))
         {
             ValidationMessage = Loc.Get("ValidationInvalidRegex");
             rule = null;
@@ -515,7 +511,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         {
             Id = RuleId,
             WindowTitle = title,
-            UseTitleRegex = UseTitleRegex,
+            TitleMode = TitleMode,
             ExecutableName = exe,
             MatchCondition = MatchCondition,
             IsBorderless = IsBorderless,
@@ -557,7 +553,11 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         }
     }
 
-    partial void OnUseTitleRegexChanged(bool value) =>
+    // Old "And" rules: the same as "Both" once both fields are filled, and the editor asks for both only then.
+    private static MatchCondition WithoutAnd(MatchCondition condition) =>
+        condition == MatchCondition.And ? MatchCondition.Both : condition;
+
+    partial void OnTitleModeChanged(TitleMode value) =>
         OnPropertyChanged(nameof(WindowTitlePlaceholder));
 
     partial void OnMatchConditionChanged(MatchCondition value) =>

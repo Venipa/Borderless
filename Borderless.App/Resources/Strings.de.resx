@@ -51,18 +51,12 @@
   <data name="WindowTitleLabel" xml:space="preserve"><value>Fenstertitel</value></data>
   <data name="WindowTitlePlaceholder" xml:space="preserve"><value>z. B. Counter-Strike 2</value></data>
   <data name="WindowTitlePlaceholderRegex" xml:space="preserve"><value>z. B. ^Marvel Rivals</value></data>
-  <data name="ToggleTitleRegexTooltip" xml:space="preserve"><value>Titel als regulären Ausdruck abgleichen</value></data>
   <data name="MatchConditionLabel" xml:space="preserve"><value>Match-Bedingung</value></data>
-  <data name="MatchConditionBoth" xml:space="preserve"><value>Beide</value></data>
+  <data name="MatchConditionBoth" xml:space="preserve"><value>Beide passen</value></data>
   <data name="MatchConditionBothSummary" xml:space="preserve"><value>Alle ausgefüllten Felder müssen passen (Titel und/oder Exe).</value></data>
-  <data name="MatchConditionAnd" xml:space="preserve"><value>Und</value></data>
-  <data name="MatchConditionAndSummary" xml:space="preserve"><value>Fenstertitel und Exe müssen beide passen. Beide Felder sind erforderlich.</value></data>
-  <data name="MatchConditionOr" xml:space="preserve"><value>Oder</value></data>
+  <data name="MatchConditionOr" xml:space="preserve"><value>Eines passt</value></data>
   <data name="MatchConditionOrSummary" xml:space="preserve"><value>Passt, wenn Titel oder Exe übereinstimmt.</value></data>
-  <data name="ValidationAndRequiresBoth" xml:space="preserve"><value>„Und“ erfordert Fenstertitel und Exe.</value></data>
   <data name="ValidationInvalidRegex" xml:space="preserve"><value>Fenstertitel ist kein gültiger regulärer Ausdruck.</value></data>
-  <data name="ExecutableNameLabel" xml:space="preserve"><value>Executable-Name</value></data>
-  <data name="ExecutableNamePlaceholder" xml:space="preserve"><value>z. B. cs2.exe</value></data>
   <data name="ToggleBorderless" xml:space="preserve"><value>Borderless-Fenster</value></data>
   <data name="ToggleBorderlessHint" xml:space="preserve"><value>Ausschalten, wenn das Spiel einen eigenen randlosen Modus hat.</value></data>
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>Immer im Vordergrund</value></data>
@@ -337,4 +331,16 @@
   <data name="GamesPlayedToday" xml:space="preserve"><value>Heute</value></data>
   <data name="GamesPlayedYesterday" xml:space="preserve"><value>Gestern</value></data>
   <data name="GamesPlayedDays" xml:space="preserve"><value>vor {0} Tagen</value></data>
+  <data name="ProgramLabel" xml:space="preserve"><value>Programm</value></data>
+  <data name="ProgramPick" xml:space="preserve"><value>Spiel oder Programm wählen</value></data>
+  <data name="MatchAnyWindow" xml:space="preserve"><value>jedes Fenster</value></data>
+  <data name="MatchTitleExact" xml:space="preserve"><value>„{0}“</value></data>
+  <data name="MatchTitleStarts" xml:space="preserve"><value>beginnt mit „{0}“</value></data>
+  <data name="MatchTitleRegex" xml:space="preserve"><value>Regex {0}</value></data>
+  <data name="MatchEdit" xml:space="preserve"><value>Programm oder Fenstertitel ändern</value></data>
+  <data name="TitleModeExact" xml:space="preserve"><value>Exakt</value></data>
+  <data name="TitleModeStarts" xml:space="preserve"><value>Beginnt mit</value></data>
+  <data name="TitleModeRegex" xml:space="preserve"><value>Regex</value></data>
+  <data name="MatchUseWhen" xml:space="preserve"><value>Regel verwenden, wenn</value></data>
+  <data name="WindowTitleAny" xml:space="preserve"><value>Jedes Fenster</value></data>
 </root>

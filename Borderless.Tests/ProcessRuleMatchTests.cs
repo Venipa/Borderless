@@ -40,4 +40,33 @@ public class ProcessRuleMatchTests
 
         Assert.Equal(expected, rule.Matches(actualTitle, actualExe));
     }
+
+    [Theory]
+    [InlineData("ELDEN RING", "ELDEN RING™", true)]
+    [InlineData("ELDEN RING", "Elden Ring", false)]
+    [InlineData("ELDEN RING", "The ELDEN RING", false)]
+    public void TitleStartsWith(string title, string actual, bool expected) =>
+        Assert.Equal(expected, new ProcessRule { WindowTitle = title, TitleMode = TitleMode.StartsWith }.Matches(actual, "x.exe"));
+
+    [Fact]
+    public void OldRegexFlagReadsAsRegexModeAndNewModesSurvive()
+    {
+        var old = System.Text.Json.JsonSerializer.Deserialize("""[{"windowTitle": "^A", "useTitleRegex": true}]""", Borderless.App.Helpers.AppJson.Default.ListProcessRule)![0];
+        Assert.Equal(TitleMode.Regex, old.TitleMode);
+
+        var json = System.Text.Json.JsonSerializer.Serialize([new ProcessRule { WindowTitle = "A", TitleMode = TitleMode.StartsWith }], Borderless.App.Helpers.AppJson.Default.ListProcessRule);
+        Assert.Equal(TitleMode.StartsWith, System.Text.Json.JsonSerializer.Deserialize(json, Borderless.App.Helpers.AppJson.Default.ListProcessRule)![0].TitleMode);
+    }
+
+    [Fact]
+    public void EditorReadsOldAndAsBothAndPickingKeepsTheTitleEmpty()
+    {
+        var editor = new Borderless.App.ViewModels.RuleEditorViewModel(new Borderless.App.Services.ProcessCatalogService(), new ProcessRule { ExecutableName = "a.exe", WindowTitle = "A", MatchCondition = MatchCondition.And });
+        Assert.Equal(MatchCondition.Both, editor.MatchCondition);
+        Assert.False(editor.IsDirty);
+
+        editor.WindowTitle = string.Empty;
+        editor.SelectProcess(new ProcessSuggestion { WindowTitle = "Game 1.2", ExecutableName = "game.exe", Path = "C:/g/game.exe" });
+        Assert.Equal(("game.exe", ""), (editor.ExecutableName, editor.WindowTitle));
+    }
 }

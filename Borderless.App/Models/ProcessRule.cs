@@ -15,11 +15,17 @@ public sealed partial class ProcessRule : ObservableObject
 
     public Guid Id { get; set; } = Guid.NewGuid();
 
-    /// <summary>Window title match (exact or regex). Empty skips title matching.</summary>
+    /// <summary>Window title to match, compared as <see cref="TitleMode"/> says. Empty skips title matching.</summary>
     public string WindowTitle { get; set; } = string.Empty;
 
-    /// <summary>When true, <see cref="WindowTitle"/> is treated as a regular expression.</summary>
-    public bool UseTitleRegex { get; set; }
+    public TitleMode TitleMode { get; set; }
+
+    /// <summary>Rule files from before <see cref="TitleMode"/> stored regex as this flag.</summary>
+    public bool UseTitleRegex
+    {
+        get => TitleMode == TitleMode.Regex;
+        set => TitleMode = value ? TitleMode.Regex : TitleMode == TitleMode.Regex ? TitleMode.Exact : TitleMode;
+    }
 
     /// <summary>Executable file name, e.g. game.exe. Empty skips executable matching.</summary>
     public string ExecutableName { get; set; } = string.Empty;
@@ -160,7 +166,7 @@ public sealed partial class ProcessRule : ObservableObject
         ArgumentNullException.ThrowIfNull(other);
 
         return string.Equals(WindowTitle.Trim(), other.WindowTitle.Trim(), StringComparison.Ordinal)
-            && UseTitleRegex == other.UseTitleRegex
+            && TitleMode == other.TitleMode
             && MatchCondition == other.MatchCondition
             && string.Equals(
                 Path.GetFileName(ExecutableName)?.Trim() ?? string.Empty,
@@ -173,9 +179,14 @@ public sealed partial class ProcessRule : ObservableObject
         var actual = windowTitle?.Trim() ?? string.Empty;
         var pattern = WindowTitle.Trim();
 
-        if (!UseTitleRegex)
+        if (TitleMode == TitleMode.Exact)
         {
             return string.Equals(actual, pattern, StringComparison.Ordinal);
+        }
+
+        if (TitleMode == TitleMode.StartsWith)
+        {
+            return actual.StartsWith(pattern, StringComparison.Ordinal);
         }
 
         try

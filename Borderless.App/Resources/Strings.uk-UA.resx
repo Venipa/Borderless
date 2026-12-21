@@ -51,18 +51,12 @@
   <data name="WindowTitleLabel" xml:space="preserve"><value>Заголовок вікна</value></data>
   <data name="WindowTitlePlaceholder" xml:space="preserve"><value>напр. Counter-Strike 2</value></data>
   <data name="WindowTitlePlaceholderRegex" xml:space="preserve"><value>напр. ^Marvel Rivals</value></data>
-  <data name="ToggleTitleRegexTooltip" xml:space="preserve"><value>Зіставляти заголовок як регулярний вираз</value></data>
   <data name="MatchConditionLabel" xml:space="preserve"><value>Умова збігу</value></data>
-  <data name="MatchConditionBoth" xml:space="preserve"><value>Обидва</value></data>
+  <data name="MatchConditionBoth" xml:space="preserve"><value>Збігаються обидва</value></data>
   <data name="MatchConditionBothSummary" xml:space="preserve"><value>Усі заповнені поля мають збігатися (заголовок і/або exe).</value></data>
-  <data name="MatchConditionAnd" xml:space="preserve"><value>І</value></data>
-  <data name="MatchConditionAndSummary" xml:space="preserve"><value>Заголовок і exe мають збігатися. Обидва поля обовʼязкові.</value></data>
-  <data name="MatchConditionOr" xml:space="preserve"><value>Або</value></data>
+  <data name="MatchConditionOr" xml:space="preserve"><value>Збігається одне</value></data>
   <data name="MatchConditionOrSummary" xml:space="preserve"><value>Збіг, якщо відповідає заголовок або exe.</value></data>
-  <data name="ValidationAndRequiresBoth" xml:space="preserve"><value>«І» потребує і заголовок, і exe.</value></data>
   <data name="ValidationInvalidRegex" xml:space="preserve"><value>Заголовок не є коректним регулярним виразом.</value></data>
-  <data name="ExecutableNameLabel" xml:space="preserve"><value>Ім'я exe</value></data>
-  <data name="ExecutableNamePlaceholder" xml:space="preserve"><value>напр. cs2.exe</value></data>
   <data name="ToggleBorderless" xml:space="preserve"><value>Вікно без рамок</value></data>
   <data name="ToggleBorderlessHint" xml:space="preserve"><value>Вимкніть, якщо гра має власний режим без рамки.</value></data>
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>Завжди зверху</value></data>
@@ -337,4 +331,16 @@
   <data name="GamesPlayedToday" xml:space="preserve"><value>Сьогодні</value></data>
   <data name="GamesPlayedYesterday" xml:space="preserve"><value>Учора</value></data>
   <data name="GamesPlayedDays" xml:space="preserve"><value>{0} дн. тому</value></data>
+  <data name="ProgramLabel" xml:space="preserve"><value>Програма</value></data>
+  <data name="ProgramPick" xml:space="preserve"><value>Виберіть гру або програму</value></data>
+  <data name="MatchAnyWindow" xml:space="preserve"><value>будь-яке вікно</value></data>
+  <data name="MatchTitleExact" xml:space="preserve"><value>«{0}»</value></data>
+  <data name="MatchTitleStarts" xml:space="preserve"><value>починається з «{0}»</value></data>
+  <data name="MatchTitleRegex" xml:space="preserve"><value>regex {0}</value></data>
+  <data name="MatchEdit" xml:space="preserve"><value>Змінити програму або заголовок вікна</value></data>
+  <data name="TitleModeExact" xml:space="preserve"><value>Точно</value></data>
+  <data name="TitleModeStarts" xml:space="preserve"><value>Починається з</value></data>
+  <data name="TitleModeRegex" xml:space="preserve"><value>Regex</value></data>
+  <data name="MatchUseWhen" xml:space="preserve"><value>Застосовувати, коли</value></data>
+  <data name="WindowTitleAny" xml:space="preserve"><value>Будь-яке вікно</value></data>
 </root>

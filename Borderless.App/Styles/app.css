@@ -535,11 +535,6 @@
     transition: background-color 167ms ease-out;
 }
 
-.pill-regex::after {
-    width: 16px;
-    margin-left: -8px;
-}
-
 .pill-toggle.pill-toggle[data-state="on"] {
     background-color: var(--aw-control);
     border-color: var(--aw-border);
@@ -552,11 +547,6 @@
 
 .pill-toggle[data-state="on"]::after {
     background-color: var(--aw-accent);
-}
-
-.pill-regex {
-    width: 36px;
-    padding: 0;
 }
 
 /* Floating save bar: standard 32px Fluent buttons. */
@@ -1308,6 +1298,120 @@
     align-items: center;
     gap: 6px;
     margin-bottom: 8px;
+}
+
+/* Rule page program chip: a Flyout trigger, so global. */
+.match-chip {
+    min-width: 0;
+    flex-shrink: 1;
+}
+
+.match-chip .aw-flyout-trigger {
+    height: 32px;
+    max-width: 100%;
+    padding: 0 10px;
+    justify-content: flex-start;
+}
+
+.chip-body {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.chip-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.chip-main {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.chip-empty,
+.chip-sub {
+    color: var(--aw-text-muted);
+}
+
+.chip-sub {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.chip-chevron {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    transform: rotate(90deg);
+    color: var(--aw-text-muted);
+}
+
+.match-profile {
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.match-fly {
+    width: 440px;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 8px 10px 8px;
+}
+
+.match-fly .field-label {
+    margin-top: 4px;
+}
+
+.match-fly .exec-host {
+    margin-bottom: 12px;
+}
+
+/* In the flyout the app list pushes the fields down instead of floating over them. */
+.match-fly .picker {
+    position: relative;
+    top: 0;
+    box-shadow: none;
+}
+
+.match-fly .title-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.match-fly .title-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.match-fly .title-mode {
+    width: 128px;
+    flex-shrink: 0;
+}
+
+.match-when {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.match-when-text {
+    font-size: 13px;
+    color: var(--aw-text-muted);
+}
+
+.match-when-combo {
+    width: 170px;
 }
 
 /* Games page: scoped CSS cannot reach control roots. */

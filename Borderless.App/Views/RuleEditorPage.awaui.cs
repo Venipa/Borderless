@@ -13,11 +13,14 @@ public partial class RuleEditorPage
     private static readonly Node SearchIcon = new Svg(Icons.Search) { Class = "ico search-icon" };
 
     private readonly Ref<Element> _execHost = new();
-    private readonly Ref<Element> _titleInput = new();
+    private readonly Ref<Element> _programInput = new();
     private readonly SmoothWheel _wheel = new();
     private readonly PickerKeys _pickerKeys = new();
     private IDisposable? _refresh;
     private int _openPickerVersion;
+    // A new rule shows the program field itself until a program is picked or the field is left.
+    private bool _inlineProgram;
+    private string? _pickedPath;
 
     private static MainViewModel Vm => BorderlessApp.MainViewModel;
 
@@ -26,16 +29,81 @@ public partial class RuleEditorPage
     protected override void OnMount()
     {
         _refresh = UiRefresh.Subscribe(Invalidate);
-        _ = FocusTitleAsync();
+        if (Editor is not { } ed)
+        {
+            return;
+        }
+
+        _inlineProgram = ed.ExecutableName.Length == 0 && ed.WindowTitle.Length == 0;
+        if (_inlineProgram)
+        {
+            _ = FocusProgramAsync();
+        }
+        else
+        {
+            // Running programs give the chip its icon.
+            _ = LoadIconsAsync(ed);
+        }
+    }
+
+    private static async Task LoadIconsAsync(RuleEditorViewModel ed)
+    {
+        await ed.RefreshProcessSnapshotAsync();
+        AppIcons.Load(ed.AllProcesses.Select(p => p.Path));
+        UiRefresh.Request();
     }
 
     protected override void OnUnmount() => _refresh?.Dispose();
 
-    // Focus the title box once the drill-in has settled: focusing mid-scale scrolls the whole shell to reveal it.
-    private async Task FocusTitleAsync()
+    // Focus once the drill-in has settled: focusing mid-scale scrolls the whole shell to reveal it.
+    private async Task FocusProgramAsync()
     {
         await Task.Delay(220).ConfigureAwait(false);
-        UiDispatch.Post(() => _titleInput.Current?.Focus());
+        UiDispatch.Post(() => _programInput.Current?.Focus());
+    }
+
+    private static List<string> TitleModes() => [Loc.Get("TitleModeExact"), Loc.Get("TitleModeStarts"), Loc.Get("TitleModeRegex")];
+
+    // "eldenring.exe · any window", "eldenring.exe · starts with “ELDEN RING”", or the title alone.
+    private Node ChipContent(RuleEditorViewModel ed)
+    {
+        var exe = ed.ExecutableName.Trim();
+        var title = ed.WindowTitle.Trim();
+        var main = exe.Length > 0 ? exe : title.Length > 0 ? Loc.Get("WindowTitleLabel") : Loc.Get("ProgramPick");
+        var sub = title.Length == 0 ? Loc.Get("MatchAnyWindow") : ed.TitleMode switch
+        {
+            TitleMode.StartsWith => Loc.Format("MatchTitleStarts", title),
+            TitleMode.Regex => Loc.Format("MatchTitleRegex", title),
+            _ => Loc.Format("MatchTitleExact", title),
+        };
+        List<Node> parts =
+        [
+            IconFor(ed, exe) is { } icon ? new Image { Source = icon, Alt = "", Class = "chip-icon" } : new Svg(Icons.AppGeneric) { Class = "chip-icon" },
+            new Text(main) { Class = exe.Length > 0 || title.Length > 0 ? "chip-main" : "chip-main chip-empty" },
+        ];
+        if (exe.Length > 0 || title.Length > 0)
+        {
+            parts.Add(new Text("· " + sub) { Class = "chip-sub" });
+        }
+
+        parts.Add(new Svg(Icons.ChevronRight) { Class = "chip-chevron" });
+        return new Div { Class = "chip-body", Children = [.. parts] };
+    }
+
+    private ImageSource? IconFor(RuleEditorViewModel ed, string exe) =>
+        exe.Length == 0 ? null
+        : AppIcons.Get(_pickedPath)
+          ?? AppIcons.Get(ed.AllProcesses.FirstOrDefault(p => string.Equals(p.ExecutableName, exe, StringComparison.OrdinalIgnoreCase))?.Path);
+
+    private void SetMatchOpen(RuleEditorViewModel ed, bool open)
+    {
+        ed.IsMatchOpen = open;
+        if (!open)
+        {
+            ed.CloseProcessPicker();
+        }
+
+        Invalidate();
     }
     private static Node? ClearButton(string? text, Action clear) =>
         string.IsNullOrEmpty(text)
@@ -145,6 +213,11 @@ public partial class RuleEditorPage
             e.PreventDefault();
             ed.CloseProcessPicker();
         }
+        else if (ed.IsMatchOpen)
+        {
+            e.PreventDefault();
+            ed.IsMatchOpen = false;
+        }
         else if (ed.IsDimensionDialogOpen)
         {
             e.PreventDefault();
@@ -181,22 +254,48 @@ public partial class RuleEditorPage
         }
 
         ed.CloseProcessPicker();
+        if (_inlineProgram)
+        {
+            _inlineProgram = false;
+            Invalidate();
+        }
+    }
+
+    private void OnExecFocusIn(RuleEditorViewModel ed)
+    {
+        if (_inlineProgram)
+        {
+            _ = OpenPickerAsync(ed, true);
+        }
+    }
+
+    private void Pick(RuleEditorViewModel ed, ProcessSuggestion process)
+    {
+        ed.SelectProcess(process);
+        _pickedPath = process.Path;
+        _inlineProgram = false;
+        Invalidate();
     }
 
     private static List<PickerRow> ProcessRows(IReadOnlyList<ProcessSuggestion> processes) =>
         [.. processes.Select(p => new PickerRow(PickerRowKind.App, p.ExecutableName, p.WindowTitle, p.Path))];
 
     // Opens again after a pick or Escape.
-    private static void OnExecChanged(RuleEditorViewModel ed, string name)
+    private void OnExecChanged(RuleEditorViewModel ed, string name)
     {
         ed.ExecutableName = name;
-        ed.OpenProcessPicker();
+        _ = OpenPickerAsync(ed, false);
     }
 
-    private static void ChooseExecutable(RuleEditorViewModel ed)
+    private void ChooseExecutable(RuleEditorViewModel ed)
     {
         ed.CloseProcessPicker();
-        _ = ExecutableFile.ChooseAsync(name => ed.ExecutableName = name);
+        _ = ExecutableFile.ChooseAsync(name =>
+        {
+            ed.ExecutableName = name;
+            _inlineProgram = false;
+            Invalidate();
+        });
     }
 
     private void OnExecKey(RuleEditorViewModel ed, KeyEvent e)

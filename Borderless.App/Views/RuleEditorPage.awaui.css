@@ -87,25 +87,6 @@
     margin-bottom: 6px;
 }
 
-.title-row {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
-}
-
-.title-box {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.regex-wrap {
-    display: flex;
-}
-
 .field-block {
     display: flex;
     flex-direction: column;
@@ -116,8 +97,33 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    margin-bottom: 20px;
     z-index: 20;
+}
+
+/* Program chip (or the program field on a new rule), then Settings, on one line. */
+.match-line {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 20;
+}
+
+.match-inline {
+    flex: 1;
+    min-width: 0;
+}
+
+.match-fill {
+    flex: 1;
+}
+
+.match-settings {
+    font-size: 13px;
+    color: var(--aw-text-muted);
+    margin-left: 8px;
 }
 
 .cols {

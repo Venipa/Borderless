@@ -27,53 +27,71 @@
 
         <ScrollViewer Class="editor-scroll" ScrollController="@_wheel.Controller">
             <div class="editor-body" @onwheel="_wheel.OnWheel">
-                <text class="field-label">@Loc.Get("WindowTitleLabel")</text>
-                <div class="title-row">
-                    <div class="title-box">
-                        <TextBox Ref="_titleInput"
-                                 Text="@ed.WindowTitle"
-                                 TextChanged="v => ed.WindowTitle = v"
-                                 Watermark="@ed.WindowTitlePlaceholder"
-                                 InnerRightContent="@ClearButton(ed.WindowTitle, () => ed.WindowTitle = string.Empty)" />
-                    </div>
-                    <ToolTip Content="@Loc.Get("ToggleTitleRegexTooltip")">
-                        <div class="regex-wrap">
-                            <ToggleButton Class="pill-toggle pill-regex" IsChecked="@ed.UseTitleRegex"
-                                          IsCheckedChanged="v => ed.UseTitleRegex = v">
-                                <Svg Document="@Icons.Braces" Class="ico" />
-                            </ToggleButton>
-                        </div>
-                    </ToolTip>
-                </div>
-
-                <text class="field-label">@Loc.Get("MatchConditionLabel")</text>
-                <ToolTip Content="@ed.MatchConditionToolTip">
-                    <div class="field-block">
-                        <ComboBox ItemsSource="@ed.MatchConditionOptions"
-                                  SelectedIndex="@MatchIndex(ed)"
-                                  SelectedIndexChanged="i => OnMatchChanged(ed, i)"
-                                  ItemText="MatchText" />
-                    </div>
-                </ToolTip>
-
-                <text class="field-label">@Loc.Get("ExecutableNameLabel")</text>
-                <div class="exec-host" @ref="_execHost" @onkeydown="e => OnExecKey(ed, e)" @onfocusin="() => _ = OpenPickerAsync(ed, true)" @onfocusout="e => OnExecFocusOut(ed, e)">
-                    <TextBox Text="@ed.ExecutableName"
-                             TextChanged="v => OnExecChanged(ed, v)"
-                             Watermark="@Loc.Get("ExecutableNamePlaceholder")"
-                             InnerLeftContent="@SearchIcon"
-                             InnerRightContent="@ClearButton(ed.ExecutableName, () => ed.ExecutableName = string.Empty)" />
-                    @if (ed.IsProcessPickerOpen)
+                @* Program, window title and both/either: one line, since the program alone is enough for most games. *@
+                <div class="match-line">
+                    @if (_inlineProgram)
                     {
-                        var processes = ed.FilteredProcesses;
-                        <PickerList Rows="@ProcessRows(processes)" Query="@ed.ExecutableName" EmptyText="@Loc.Get("AddAppNone")" Picked="i => ed.SelectProcess(processes[i])"
-                                    Footer="@Loc.Get("ChooseExecutable")" FooterPicked="() => ChooseExecutable(ed)" Keys="@_pickerKeys" />
+                        <div class="exec-host match-inline" @ref="_execHost" @onkeydown="e => OnExecKey(ed, e)" @onfocusin="() => OnExecFocusIn(ed)" @onpointerdown="() => _ = OpenPickerAsync(ed, false)" @onfocusout="e => OnExecFocusOut(ed, e)">
+                            <TextBox Ref="_programInput"
+                                     Text="@ed.ExecutableName"
+                                     TextChanged="v => OnExecChanged(ed, v)"
+                                     Watermark="@Loc.Get("ProgramPick")"
+                                     InnerLeftContent="@SearchIcon"
+                                     InnerRightContent="@ClearButton(ed.ExecutableName, () => ed.ExecutableName = string.Empty)" />
+                            @if (ed.IsProcessPickerOpen)
+                            {
+                                var processes = ed.FilteredProcesses;
+                                <PickerList Rows="@ProcessRows(processes)" Query="@ed.ExecutableName" EmptyText="@Loc.Get("AddAppNone")" Picked="i => Pick(ed, processes[i])"
+                                            Footer="@Loc.Get("ChooseExecutable")" FooterPicked="() => ChooseExecutable(ed)" Keys="@_pickerKeys" />
+                            }
+                        </div>
                     }
-                </div>
-
-                <text class="field-label">@Loc.Get("ProfileSettingsLabel")</text>
-                <div class="field-block">
-                    <ComboBox ItemsSource="@ProfileChoices()" SelectedIndex="@ProfileIndex(ed)" SelectedIndexChanged="i => OnProfileChanged(ed, i)" />
+                    else
+                    {
+                        <Flyout Class="match-chip" IsOpen="@ed.IsMatchOpen" IsOpenChanged="v => SetMatchOpen(ed, v)"
+                                Trigger="@ChipContent(ed)" TriggerAriaLabel="@Loc.Get("MatchEdit")" ContentAriaLabel="@Loc.Get("MatchEdit")">
+                            <div class="match-fly">
+                                <text class="field-label">@Loc.Get("ProgramLabel")</text>
+                                <div class="exec-host" @ref="_execHost" @onkeydown="e => OnExecKey(ed, e)" @onfocusin="() => OnExecFocusIn(ed)" @onpointerdown="() => _ = OpenPickerAsync(ed, false)" @onfocusout="e => OnExecFocusOut(ed, e)">
+                            <TextBox Ref="_programInput"
+                                     Text="@ed.ExecutableName"
+                                     TextChanged="v => OnExecChanged(ed, v)"
+                                     Watermark="@Loc.Get("ProgramPick")"
+                                     InnerLeftContent="@SearchIcon"
+                                     InnerRightContent="@ClearButton(ed.ExecutableName, () => ed.ExecutableName = string.Empty)" />
+                            @if (ed.IsProcessPickerOpen)
+                            {
+                                var processes = ed.FilteredProcesses;
+                                <PickerList Rows="@ProcessRows(processes)" Query="@ed.ExecutableName" EmptyText="@Loc.Get("AddAppNone")" Picked="i => Pick(ed, processes[i])"
+                                            Footer="@Loc.Get("ChooseExecutable")" FooterPicked="() => ChooseExecutable(ed)" Keys="@_pickerKeys" />
+                            }
+                        </div>
+                                <text class="field-label">@Loc.Get("WindowTitleLabel")</text>
+                                <div class="title-row">
+                                    <TextBox Class="title-input"
+                                             Text="@ed.WindowTitle"
+                                             TextChanged="v => ed.WindowTitle = v"
+                                             Watermark="@ed.WindowTitlePlaceholder"
+                                             InnerRightContent="@ClearButton(ed.WindowTitle, () => ed.WindowTitle = string.Empty)" />
+                                    <ComboBox Class="title-mode" ItemsSource="@TitleModes()" SelectedIndex="@((int)ed.TitleMode)" SelectedIndexChanged="i => ed.TitleMode = (TitleMode)Math.Max(0, i)" />
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(ed.WindowTitle) && !string.IsNullOrWhiteSpace(ed.ExecutableName))
+                                {
+                                    <div class="match-when">
+                                        <text class="match-when-text">@Loc.Get("MatchUseWhen")</text>
+                                        <ComboBox Class="match-when-combo" ItemsSource="@ed.MatchConditionOptions" SelectedIndex="@MatchIndex(ed)"
+                                                  SelectedIndexChanged="i => OnMatchChanged(ed, i)" ItemText="MatchText" />
+                                    </div>
+                                }
+                            </div>
+                        </Flyout>
+                    }
+                    @if (!_inlineProgram)
+                    {
+                        <div class="match-fill"></div>
+                    }
+                    <text class="match-settings">@Loc.Get("ProfileSettingsLabel")</text>
+                    <ComboBox Class="match-profile" ItemsSource="@ProfileChoices()" SelectedIndex="@ProfileIndex(ed)" SelectedIndexChanged="i => OnProfileChanged(ed, i)" />
                 </div>
                 @if (ed.IsFollowing)
                 {

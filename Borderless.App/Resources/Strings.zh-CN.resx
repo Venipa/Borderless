@@ -51,18 +51,12 @@
   <data name="WindowTitleLabel" xml:space="preserve"><value>窗口标题</value></data>
   <data name="WindowTitlePlaceholder" xml:space="preserve"><value>例如 Counter-Strike 2</value></data>
   <data name="WindowTitlePlaceholderRegex" xml:space="preserve"><value>例如 ^Marvel Rivals</value></data>
-  <data name="ToggleTitleRegexTooltip" xml:space="preserve"><value>将标题作为正则表达式匹配</value></data>
   <data name="MatchConditionLabel" xml:space="preserve"><value>匹配条件</value></data>
-  <data name="MatchConditionBoth" xml:space="preserve"><value>两者</value></data>
+  <data name="MatchConditionBoth" xml:space="preserve"><value>两者都匹配</value></data>
   <data name="MatchConditionBothSummary" xml:space="preserve"><value>所有已填字段都必须匹配（标题和/或可执行文件）。</value></data>
-  <data name="MatchConditionAnd" xml:space="preserve"><value>与</value></data>
-  <data name="MatchConditionAndSummary" xml:space="preserve"><value>窗口标题与可执行文件都必须匹配。两个字段均为必填。</value></data>
-  <data name="MatchConditionOr" xml:space="preserve"><value>或</value></data>
+  <data name="MatchConditionOr" xml:space="preserve"><value>任一匹配</value></data>
   <data name="MatchConditionOrSummary" xml:space="preserve"><value>标题或可执行文件任一匹配即可。</value></data>
-  <data name="ValidationAndRequiresBoth" xml:space="preserve"><value>“与”需要同时填写窗口标题和可执行文件。</value></data>
   <data name="ValidationInvalidRegex" xml:space="preserve"><value>窗口标题不是有效的正则表达式。</value></data>
-  <data name="ExecutableNameLabel" xml:space="preserve"><value>可执行文件名</value></data>
-  <data name="ExecutableNamePlaceholder" xml:space="preserve"><value>例如 cs2.exe</value></data>
   <data name="ToggleBorderless" xml:space="preserve"><value>无边框窗口</value></data>
   <data name="ToggleBorderlessHint" xml:space="preserve"><value>如果游戏自带无边框模式，请关闭此项。</value></data>
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>始终置顶</value></data>
@@ -337,4 +331,16 @@
   <data name="GamesPlayedToday" xml:space="preserve"><value>今天</value></data>
   <data name="GamesPlayedYesterday" xml:space="preserve"><value>昨天</value></data>
   <data name="GamesPlayedDays" xml:space="preserve"><value>{0} 天前</value></data>
+  <data name="ProgramLabel" xml:space="preserve"><value>程序</value></data>
+  <data name="ProgramPick" xml:space="preserve"><value>选择游戏或程序</value></data>
+  <data name="MatchAnyWindow" xml:space="preserve"><value>任意窗口</value></data>
+  <data name="MatchTitleExact" xml:space="preserve"><value>“{0}”</value></data>
+  <data name="MatchTitleStarts" xml:space="preserve"><value>以“{0}”开头</value></data>
+  <data name="MatchTitleRegex" xml:space="preserve"><value>正则 {0}</value></data>
+  <data name="MatchEdit" xml:space="preserve"><value>更改程序或窗口标题</value></data>
+  <data name="TitleModeExact" xml:space="preserve"><value>完全匹配</value></data>
+  <data name="TitleModeStarts" xml:space="preserve"><value>开头匹配</value></data>
+  <data name="TitleModeRegex" xml:space="preserve"><value>正则</value></data>
+  <data name="MatchUseWhen" xml:space="preserve"><value>使用此规则的条件</value></data>
+  <data name="WindowTitleAny" xml:space="preserve"><value>任意窗口</value></data>
 </root>
