@@ -137,6 +137,10 @@ public sealed class BorderlessApp : Application
             {
                 displayModes.Tested = settings.TestedModes;
             }
+            else if (e.PropertyName is nameof(AppSettingsViewModel.Profiles))
+            {
+                RefreshTray();
+            }
             else if (e.PropertyName is nameof(AppSettingsViewModel.HotkeysEnabled) or nameof(AppSettingsViewModel.RecordingHotkey))
             {
                 ApplyHotkeys();
@@ -147,6 +151,7 @@ public sealed class BorderlessApp : Application
         ApplyOtherApps();
         MainViewModel = new MainViewModel(ruleStore, _ruleEngine, new ProcessCatalogService(), settings);
         MainViewModel.RulesSaved += RefreshTray;
+        MainViewModel.Settings.ProfilesChanged += RefreshTray;
         MainViewModel.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(ViewModels.MainViewModel.IsPaused))
@@ -317,9 +322,15 @@ public sealed class BorderlessApp : Application
     {
         var hwnd = NativeMethods.GetForegroundWindow();
         var window = RuleEngineService.ReadAppWindow(hwnd);
-        if (action != HotkeyAction.AddRule)
+        if (action == HotkeyAction.NextProfile)
         {
-            NoteWindow.Show(hwnd, MainViewModel.ToggleFor(window, action), window?.Title ?? NativeMethods.ReadTitle(hwnd));
+            var profile = MainViewModel.Settings.NextProfile();
+            NoteWindow.Show(hwnd, Loc.Format("NoteProfile", AppSettingsViewModel.ProfileName(profile)), MainViewModel.ProfileGamesText(profile));
+        }
+        else if (action != HotkeyAction.AddRule)
+        {
+            var (text, sub) = MainViewModel.ToggleFor(window, action);
+            NoteWindow.Show(hwnd, text, sub ?? window?.Title ?? NativeMethods.ReadTitle(hwnd));
         }
         else if (window is { } w && !RuleEngineService.IsShellWindow(NativeMethods.ReadClassName(hwnd), w.ExecutableName))
         {
@@ -405,8 +416,17 @@ public sealed class BorderlessApp : Application
             rules.Items.Add(new NativeMenuItem(rule.DisplayName.Replace("&", "&&"), () => MainViewModel.ToggleRule(id)) { IsChecked = rule.IsEnabled });
         }
 
+        var settings = MainViewModel.Settings;
+        var profiles = new NativeMenu();
+        foreach (var profile in settings.Profiles)
+        {
+            var id = profile.Id;
+            profiles.Items.Add(new NativeMenuItem(AppSettingsViewModel.ProfileName(profile).Replace("&", "&&"), () => settings.ActiveProfileId = id) { IsChecked = profile == settings.ActiveProfile });
+        }
+
         var menu = new NativeMenu();
         menu.Items.Add(new NativeMenuItem(Loc.Get("NavRules")) { Submenu = rules, IsEnabled = rules.Items.Count > 0 });
+        menu.Items.Add(new NativeMenuItem(Loc.Format("TrayProfile", AppSettingsViewModel.ProfileName(settings.ActiveProfile).Replace("&", "&&"))) { Submenu = profiles });
         menu.Items.Add(new NativeMenuItem(Loc.Get("TrayAddRule"), AddRuleFromLastWindow) { IsEnabled = _ruleEngine.LastWindow != 0 });
         menu.Items.Add(new NativeMenuItem(Loc.Get(MainViewModel.IsPaused ? "TrayResume" : "TrayPause"), () => MainViewModel.IsPaused = !MainViewModel.IsPaused));
         menu.Items.Add(NativeMenuItem.Separator());

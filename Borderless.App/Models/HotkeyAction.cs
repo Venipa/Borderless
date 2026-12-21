@@ -5,5 +5,6 @@ public enum HotkeyAction
     AddRule,
     Borderless,
     CursorLock,
-    GameVolume
+    GameVolume,
+    NextProfile
 }

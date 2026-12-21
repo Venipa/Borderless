@@ -73,6 +73,65 @@ public partial class RuleEditorPage
 
     private static bool IsSaved(RuleEditorViewModel ed) => Vm.Rules.Any(r => r.Id == ed.RuleId);
 
+    private static AppSettingsViewModel S => Vm.Settings;
+
+    // Active profile, each profile, then own settings.
+    private static List<string> ProfileChoices() =>
+    [
+        Loc.Format("ProfileActiveChoice", AppSettingsViewModel.ProfileName(S.ActiveProfile)),
+        .. S.Profiles.Select(AppSettingsViewModel.ProfileName),
+        Loc.Get("ProfileOwnSettings"),
+    ];
+
+    private static int ProfileIndex(RuleEditorViewModel ed)
+    {
+        if (ed.Profile == ProcessRule.ActiveProfileKey)
+        {
+            return 0;
+        }
+
+        var i = S.Profiles.ToList().FindIndex(p => p.Id.ToString() == ed.Profile);
+        return i >= 0 ? i + 1 : S.Profiles.Count + 1;
+    }
+
+    private static void OnProfileChanged(RuleEditorViewModel ed, int index)
+    {
+        if (index == 0)
+        {
+            ed.Follow(ProcessRule.ActiveProfileKey, S.ActiveProfile);
+        }
+        else if (index <= S.Profiles.Count)
+        {
+            var profile = S.Profiles[index - 1];
+            ed.Follow(profile.Id.ToString(), profile);
+        }
+        else
+        {
+            ed.Follow(string.Empty, null);
+        }
+    }
+
+    private static string FollowText(RuleEditorViewModel ed)
+    {
+        var rule = new ProcessRule { Profile = ed.Profile };
+        if (S.ProfileFor(rule) is not { } profile)
+        {
+            return string.Empty;
+        }
+
+        var name = AppSettingsViewModel.ProfileName(profile);
+        return ed.Profile == ProcessRule.ActiveProfileKey ? Loc.Format("ProfileFollowsActive", name) : Loc.Format("ProfileFollows", name);
+    }
+
+    private static void EditProfile(RuleEditorViewModel ed)
+    {
+        if (S.ProfileFor(new ProcessRule { Profile = ed.Profile }) is { } profile)
+        {
+            S.SelectProfile(S.Profiles.ToList().IndexOf(profile));
+            Vm.Navigate(AppSection.Defaults);
+        }
+    }
+
     /// <summary>Picker, then the dimension dialog; anything else bubbles to the shell (back to the list).</summary>
     private static void OnKey(RuleEditorViewModel ed, KeyEvent e)
     {

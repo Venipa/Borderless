@@ -95,10 +95,10 @@
   <data name="RuleStatusDisabled" xml:space="preserve"><value>規則已停用</value></data>
   <data name="UntitledRule" xml:space="preserve"><value>未命名規則</value></data>
   <data name="NavRules" xml:space="preserve"><value>規則</value></data>
-  <data name="NavDefaults" xml:space="preserve"><value>預設</value></data>
+  <data name="NavDefaults" xml:space="preserve"><value>設定檔</value></data>
   <data name="NavSettings" xml:space="preserve"><value>設定</value></data>
-  <data name="DefaultsTitle" xml:space="preserve"><value>預設值</value></data>
-  <data name="DefaultsSubtitle" xml:space="preserve"><value>建立新規則時自動套用。</value></data>
+  <data name="DefaultsTitle" xml:space="preserve"><value>設定檔</value></data>
+  <data name="DefaultsSubtitle" xml:space="preserve"><value>新規則的初始選項，跟隨它的規則也會使用。</value></data>
   <data name="SettingsTitle" xml:space="preserve"><value>設定</value></data>
   <data name="SettingsSubtitle" xml:space="preserve"><value>應用程式行為與更新偏好。</value></data>
   <data name="SettingsGeneralGroup" xml:space="preserve"><value>一般</value></data>
@@ -110,6 +110,36 @@
   <data name="ThemeDark" xml:space="preserve"><value>深色</value></data>
   <data name="StateOn" xml:space="preserve"><value>開啟</value></data>
   <data name="StateOff" xml:space="preserve"><value>關閉</value></data>
+  <data name="ProfileDefault" xml:space="preserve"><value>預設</value></data>
+  <data name="ProfileNewName" xml:space="preserve"><value>設定檔 {0}</value></data>
+  <data name="ProfileCopyName" xml:space="preserve"><value>{0} 副本</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>新增</value></data>
+  <data name="ProfileMore" xml:space="preserve"><value>更多設定檔動作</value></data>
+  <data name="ProfileRename" xml:space="preserve"><value>重新命名</value></data>
+  <data name="ProfileDuplicate" xml:space="preserve"><value>複製</value></data>
+  <data name="ProfileMakeActive" xml:space="preserve"><value>設為使用中</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>刪除</value></data>
+  <data name="ProfileDeleteTitle" xml:space="preserve"><value>刪除 {0}？</value></data>
+  <data name="ProfileDeleteText" xml:space="preserve"><value>其遊戲今後將跟隨 {0}。</value></data>
+  <data name="ProfileMetaActive" xml:space="preserve"><value>使用中 · {0}</value></data>
+  <data name="ProfileGames" xml:space="preserve"><value>{0} 設定檔 · {1} 個遊戲</value></data>
+  <data name="ProfileGamesOne" xml:space="preserve"><value>{0} 設定檔 · 1 個遊戲</value></data>
+  <data name="ProfileSettingsLabel" xml:space="preserve"><value>設定</value></data>
+  <data name="ProfileActiveChoice" xml:space="preserve"><value>使用中的設定檔（{0}）</value></data>
+  <data name="ProfileOwnSettings" xml:space="preserve"><value>獨立設定</value></data>
+  <data name="ProfileFollows" xml:space="preserve"><value>跟隨 {0}。</value></data>
+  <data name="ProfileFollowsActive" xml:space="preserve"><value>跟隨使用中的設定檔，目前為 {0}。</value></data>
+  <data name="ProfileEdit" xml:space="preserve"><value>編輯設定檔</value></data>
+  <data name="ProfileTagActive" xml:space="preserve"><value>使用中 · {0}</value></data>
+  <data name="ProfilesOfferTitle" xml:space="preserve"><value>為遊戲使用設定檔？</value></data>
+  <data name="ProfilesOfferText" xml:space="preserve"><value>有 {0} 條規則的選項與預設值相同。讓它們跟隨使用中的設定檔後，變更設定檔也會變更它們。</value></data>
+  <data name="ProfilesOfferTextOne" xml:space="preserve"><value>有 1 條規則的選項與預設值相同。讓它跟隨使用中的設定檔後，變更設定檔也會變更它。</value></data>
+  <data name="ProfilesOfferMore" xml:space="preserve"><value>等 {0} 個</value></data>
+  <data name="ProfilesOfferFollow" xml:space="preserve"><value>跟隨設定檔</value></data>
+  <data name="ProfilesOfferKeep" xml:space="preserve"><value>維持不變</value></data>
+  <data name="NoteProfile" xml:space="preserve"><value>設定檔：{0}</value></data>
+  <data name="HotkeyNextProfile" xml:space="preserve"><value>下一個設定檔</value></data>
+  <data name="TrayProfile" xml:space="preserve"><value>設定檔：{0}</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>開機啟動</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>關閉到系統匣</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>啟動到系統匣</value></data>

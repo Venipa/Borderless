@@ -29,6 +29,11 @@ public sealed partial class ProcessRule : ObservableObject
 
     public bool IsEnabled { get; set; } = true;
 
+    /// <summary>Empty: own settings. <see cref="ActiveProfileKey"/>: the active profile. Else a profile id.</summary>
+    public string Profile { get; set; } = string.Empty;
+
+    public const string ActiveProfileKey = "*";
+
     public bool IsBorderless { get; set; } = true;
 
     public bool IsAlwaysOnTop { get; set; }

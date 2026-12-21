@@ -92,9 +92,97 @@ public sealed partial class MainViewModel : ObservableObject
             Rules.Add(rule);
         }
 
+        Settings.ProfilesChanged += SyncFollowers;
+        Settings.ProfileRemoved += MoveToFirstProfile;
+        SyncFollowers();
+        OfferProfiles();
+
         RefreshRuleVisibility();
         PushRulesToEngine();
         _ruleEngine.Start();
+    }
+
+    /// <summary>Copies each profile's options into the rules that follow it.</summary>
+    private void SyncFollowers()
+    {
+        var changed = false;
+        foreach (var rule in Rules)
+        {
+            if (Settings.ProfileFor(rule) is { } profile && !profile.SameOptions(rule))
+            {
+                profile.CopyTo(rule);
+                changed = true;
+                if (Editor?.RuleId == rule.Id)
+                {
+                    Editor.ApplyFollowed(rule);
+                }
+            }
+        }
+
+        if (changed)
+        {
+            PersistAsync();
+            _ruleEngine.ApplyNow();
+        }
+
+        UiRefresh.Request();
+    }
+
+    private void MoveToFirstProfile(Guid gone)
+    {
+        var first = Settings.Profiles[0].Id.ToString();
+        foreach (var rule in Rules.Where(r => r.Profile == gone.ToString()))
+        {
+            rule.Profile = first;
+        }
+
+        if (Editor is { } editor && editor.Profile == gone.ToString())
+        {
+            editor.Profile = first;
+        }
+    }
+
+    public int FollowerCount(RuleDefaults profile) => Rules.Count(r => Settings.ProfileFor(r) == profile);
+
+    /// <summary>"Chill profile · 4 games".</summary>
+    public string ProfileGamesText(RuleDefaults profile)
+    {
+        var count = FollowerCount(profile);
+        return Loc.Format(count == 1 ? "ProfileGamesOne" : "ProfileGames", AppSettingsViewModel.ProfileName(profile), count);
+    }
+
+    // Once, after the update that brought profiles: rules that match the defaults may follow the active profile.
+    private void OfferProfiles()
+    {
+        if (Settings.ProfilesOffered)
+        {
+            return;
+        }
+
+        Settings.MarkProfilesOffered();
+        var same = Rules.Where(r => r.Profile.Length == 0 && Settings.Profiles[0].SameOptions(r)).ToList();
+        if (same.Count == 0)
+        {
+            return;
+        }
+
+        var names = string.Join(", ", same.Take(3).Select(r => r.DisplayName))
+            + (same.Count > 3 ? " " + Loc.Format("ProfilesOfferMore", same.Count - 3) : string.Empty);
+        Prompt = new PendingConfirm(
+            Loc.Get("ProfilesOfferTitle"),
+            Loc.Plural("ProfilesOfferText", same.Count) + " " + names,
+            Loc.Get("ProfilesOfferFollow"),
+            Loc.Get("ProfilesOfferKeep"),
+            () =>
+            {
+                foreach (var rule in same)
+                {
+                    rule.Profile = ProcessRule.ActiveProfileKey;
+                }
+
+                PersistAsync();
+                SyncFollowers();
+            });
     }
 
     private void OnRuleStatusesChanged(IReadOnlyDictionary<Guid, RuleLiveStatus> live)
@@ -266,22 +354,29 @@ public sealed partial class MainViewModel : ObservableObject
         });
     }
 
-    /// <summary>Flips one option of the rule for this window and saves it; returns the text to show.</summary>
-    public string ToggleFor(AppWindow? window, HotkeyAction action)
+    /// <summary>Flips one option of the rule for this window, or of the profile it follows, and saves it; returns the note to show (Sub null: the window title).</summary>
+    public (string Text, string? Sub) ToggleFor(AppWindow? window, HotkeyAction action)
     {
         if (IsPaused)
         {
-            return Loc.Get("RulesPaused");
+            return (Loc.Get("RulesPaused"), null);
         }
 
         if (window is not { } w || RuleEngineService.FindRule(Rules, w.Title, w.ExecutableName) is not { } rule)
         {
-            return Loc.Get("NoteNoRule");
+            return (Loc.Get("NoteNoRule"), null);
         }
 
         if (!rule.IsEnabled)
         {
-            return Loc.Get("NoteRuleOff");
+            return (Loc.Get("NoteRuleOff"), null);
+        }
+
+        if (Settings.ProfileFor(rule) is { } profile)
+        {
+            var state = Settings.ToggleProfileOption(profile, action);
+            return (Loc.Get($"Note{action}{(state ? "On" : "Off")}"),
+                ProfileGamesText(profile));
         }
 
         var on = action switch
@@ -291,7 +386,7 @@ public sealed partial class MainViewModel : ObservableObject
             _ => rule.MuteInBackground = !rule.MuteInBackground
         };
         OnRuleSwitched(rule);
-        return Loc.Get($"Note{action}{(on ? "On" : "Off")}");
+        return (Loc.Get($"Note{action}{(on ? "On" : "Off")}"), null);
     }
 
     public void ToggleRule(Guid ruleId)

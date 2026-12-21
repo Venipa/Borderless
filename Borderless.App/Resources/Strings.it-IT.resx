@@ -95,10 +95,10 @@
   <data name="RuleStatusDisabled" xml:space="preserve"><value>Regola disattivata</value></data>
   <data name="UntitledRule" xml:space="preserve"><value>Regola senza nome</value></data>
   <data name="NavRules" xml:space="preserve"><value>Regole</value></data>
-  <data name="NavDefaults" xml:space="preserve"><value>Predef.</value></data>
+  <data name="NavDefaults" xml:space="preserve"><value>Profili</value></data>
   <data name="NavSettings" xml:space="preserve"><value>Impostazioni</value></data>
-  <data name="DefaultsTitle" xml:space="preserve"><value>Predefiniti</value></data>
-  <data name="DefaultsSubtitle" xml:space="preserve"><value>Usati quando crei una nuova regola.</value></data>
+  <data name="DefaultsTitle" xml:space="preserve"><value>Profili</value></data>
+  <data name="DefaultsSubtitle" xml:space="preserve"><value>Opzioni con cui partono le nuove regole e che usano le regole che le seguono.</value></data>
   <data name="SettingsTitle" xml:space="preserve"><value>Impostazioni</value></data>
   <data name="SettingsSubtitle" xml:space="preserve"><value>Comportamento app e aggiornamenti.</value></data>
   <data name="SettingsGeneralGroup" xml:space="preserve"><value>Generale</value></data>
@@ -110,6 +110,36 @@
   <data name="ThemeDark" xml:space="preserve"><value>Scuro</value></data>
   <data name="StateOn" xml:space="preserve"><value>Attivato</value></data>
   <data name="StateOff" xml:space="preserve"><value>Disattivato</value></data>
+  <data name="ProfileDefault" xml:space="preserve"><value>Predefinito</value></data>
+  <data name="ProfileNewName" xml:space="preserve"><value>Profilo {0}</value></data>
+  <data name="ProfileCopyName" xml:space="preserve"><value>{0} copia</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Nuovo</value></data>
+  <data name="ProfileMore" xml:space="preserve"><value>Altre azioni del profilo</value></data>
+  <data name="ProfileRename" xml:space="preserve"><value>Rinomina</value></data>
+  <data name="ProfileDuplicate" xml:space="preserve"><value>Duplica</value></data>
+  <data name="ProfileMakeActive" xml:space="preserve"><value>Rendi attivo</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Elimina</value></data>
+  <data name="ProfileDeleteTitle" xml:space="preserve"><value>Eliminare {0}?</value></data>
+  <data name="ProfileDeleteText" xml:space="preserve"><value>I suoi giochi seguiranno {0} da ora in poi.</value></data>
+  <data name="ProfileMetaActive" xml:space="preserve"><value>Attivo · {0}</value></data>
+  <data name="ProfileGames" xml:space="preserve"><value>Profilo {0} · {1} giochi</value></data>
+  <data name="ProfileGamesOne" xml:space="preserve"><value>Profilo {0} · 1 gioco</value></data>
+  <data name="ProfileSettingsLabel" xml:space="preserve"><value>Impostazioni</value></data>
+  <data name="ProfileActiveChoice" xml:space="preserve"><value>Profilo attivo ({0})</value></data>
+  <data name="ProfileOwnSettings" xml:space="preserve"><value>Impostazioni proprie</value></data>
+  <data name="ProfileFollows" xml:space="preserve"><value>Segue {0}.</value></data>
+  <data name="ProfileFollowsActive" xml:space="preserve"><value>Segue il profilo attivo, ora {0}.</value></data>
+  <data name="ProfileEdit" xml:space="preserve"><value>Modifica profilo</value></data>
+  <data name="ProfileTagActive" xml:space="preserve"><value>Attivo · {0}</value></data>
+  <data name="ProfilesOfferTitle" xml:space="preserve"><value>Usare i profili per i tuoi giochi?</value></data>
+  <data name="ProfilesOfferText" xml:space="preserve"><value>{0} regole hanno le stesse opzioni dei tuoi predefiniti. Possono seguire il profilo attivo, così cambiando il profilo cambiano anche loro.</value></data>
+  <data name="ProfilesOfferTextOne" xml:space="preserve"><value>1 regola ha le stesse opzioni dei tuoi predefiniti. Può seguire il profilo attivo, così cambiando il profilo cambia anche lei.</value></data>
+  <data name="ProfilesOfferMore" xml:space="preserve"><value>e altri {0}</value></data>
+  <data name="ProfilesOfferFollow" xml:space="preserve"><value>Segui profilo</value></data>
+  <data name="ProfilesOfferKeep" xml:space="preserve"><value>Lascia così</value></data>
+  <data name="NoteProfile" xml:space="preserve"><value>Profilo: {0}</value></data>
+  <data name="HotkeyNextProfile" xml:space="preserve"><value>Profilo successivo</value></data>
+  <data name="TrayProfile" xml:space="preserve"><value>Profilo: {0}</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>Avvia con Windows</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>Chiudi nel tray</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>Avvia nel tray</value></data>

@@ -71,15 +71,28 @@
                     }
                 </div>
 
+                <text class="field-label">@Loc.Get("ProfileSettingsLabel")</text>
+                <div class="field-block">
+                    <ComboBox ItemsSource="@ProfileChoices()" SelectedIndex="@ProfileIndex(ed)" SelectedIndexChanged="i => OnProfileChanged(ed, i)" />
+                </div>
+                @if (ed.IsFollowing)
+                {
+                    <div class="follow-note">
+                        <Svg Document="@Icons.Link" Class="ico-sm" />
+                        <text class="follow-text">@FollowText(ed)</text>
+                        <text class="follow-link" role="link" @onclick="() => EditProfile(ed)">@Loc.Get("ProfileEdit")</text>
+                    </div>
+                }
+
                 <div class="cols">
                     <div class="col">
                         <text class="group-title">@Loc.Get("GroupVideo")</text>
                         <div class="group-card flush">
-                            <SwitchOptionRow Icon="@Icons.Window" Title="@Loc.Get("ToggleBorderless")" Compact="true" Description="@Loc.Get("ToggleBorderlessHint")"
+                            <SwitchOptionRow Icon="@Icons.Window" Title="@Loc.Get("ToggleBorderless")" Compact="true" IsEnabled="@(!ed.IsFollowing)" Description="@Loc.Get("ToggleBorderlessHint")"
                                              IsChecked="@ed.IsBorderless" IsCheckedChanged="v => ed.IsBorderless = v" />
-                            <SwitchOptionRow Icon="@Icons.Pin" Title="@Loc.Get("ToggleAlwaysOnTop")" Compact="true"
+                            <SwitchOptionRow Icon="@Icons.Pin" Title="@Loc.Get("ToggleAlwaysOnTop")" Compact="true" IsEnabled="@(!ed.IsFollowing)"
                                              IsChecked="@ed.IsAlwaysOnTop" IsCheckedChanged="v => ed.IsAlwaysOnTop = v" />
-                            <SwitchOptionRow Icon="@Icons.Maximize" Title="@Loc.Get("ToggleExpandToScreen")" Compact="true" IsEnabled="@(!ed.UseCustomDimension)"
+                            <SwitchOptionRow Icon="@Icons.Maximize" Title="@Loc.Get("ToggleExpandToScreen")" Compact="true" IsEnabled="@(!ed.UseCustomDimension && !ed.IsFollowing)"
                                              IsChecked="@ed.IsExpandToScreen" IsCheckedChanged="v => ed.IsExpandToScreen = v" />
                             <SwitchOptionRow Icon="@Icons.Resize" Title="@Loc.Get("ToggleCustomDimension")" Compact="true" IsEnabled="@(!ed.IsExpandToScreen)"
                                              IsChecked="@ed.UseCustomDimension" IsCheckedChanged="v => ed.UseCustomDimension = v" />
@@ -93,17 +106,19 @@
                             @* Keyed by rule, so every rule page starts with it closed. *@
                             <ScreenOptions @key="ed.RuleId" MonitorId="@ed.MonitorId" MonitorChanged="v => ed.MonitorId = v"
                                            Resolution="@ed.Resolution" ResolutionChanged="v => ed.Resolution = v" />
-                            <SwitchOptionRow Icon="@Icons.HideTaskbar" Title="@Loc.Get("ToggleHideTaskbar")" Compact="true" Description="@Loc.Get("ToggleHideTaskbarHint")"
+                            <SwitchOptionRow Icon="@Icons.HideTaskbar" Title="@Loc.Get("ToggleHideTaskbar")" Compact="true" IsEnabled="@(!ed.IsFollowing)" Description="@Loc.Get("ToggleHideTaskbarHint")"
                                              IsChecked="@ed.HideTaskbar" IsCheckedChanged="v => ed.HideTaskbar = v" />
                         </div>
 
                         <text class="group-title audio-title">@Loc.Get("GroupAudio")</text>
                         <div class="group-card flush">
-                            <BackgroundAudio IsOn="@ed.MuteInBackground" Volume="@ed.BackgroundVolume" Changed="(on, level) => SetAudio(ed, on, level)"
-                                             FrontVolume="@ed.ForegroundVolume" FrontLive="@ed.LiveForegroundVolume" FrontLiveTip="@ed.LiveLevelTooltip"
-                                             FrontChanged="v => ed.ForegroundVolume = v" />
+                            <div class="@(ed.IsFollowing ? "locked" : "")">
+                                <BackgroundAudio IsOn="@ed.MuteInBackground" Volume="@ed.BackgroundVolume" Changed="(on, level) => SetAudio(ed, on, level)"
+                                                 FrontVolume="@ed.ForegroundVolume" FrontLive="@ed.LiveForegroundVolume" FrontLiveTip="@ed.LiveLevelTooltip"
+                                                 FrontChanged="v => ed.ForegroundVolume = v" />
+                            </div>
                             <div class="row-gap">
-                                <SwitchOptionRow Icon="@Icons.Speaker1" Title="@Loc.Get("ToggleLowerOtherApps")" Compact="true" Description="@Vm.Settings.LowerOtherAppsText"
+                                <SwitchOptionRow Icon="@Icons.Speaker1" Title="@Loc.Get("ToggleLowerOtherApps")" Compact="true" IsEnabled="@(!ed.IsFollowing)" Description="@Vm.Settings.LowerOtherAppsText"
                                                  IsChecked="@ed.LowerOtherApps" IsCheckedChanged="v => ed.LowerOtherApps = v" />
                             </div>
                         </div>
@@ -111,17 +126,19 @@
                     <div class="col">
                         <text class="group-title">@Loc.Get("GroupInput")</text>
                         <div class="group-card flush">
-                            <SwitchOptionRow Icon="@Icons.Lock" Title="@Loc.Get("ToggleLockCursor")" Compact="true" Description="@Loc.Get("ToggleLockCursorHint")"
+                            <SwitchOptionRow Icon="@Icons.Lock" Title="@Loc.Get("ToggleLockCursor")" Compact="true" IsEnabled="@(!ed.IsFollowing)" Description="@Loc.Get("ToggleLockCursorHint")"
                                              IsChecked="@ed.LockCursor" IsCheckedChanged="v => ed.LockCursor = v" />
-                            <SwitchOptionRow Icon="@Icons.MousePointerBan" Title="@Loc.Get("ToggleHideCursor")" Compact="true" Description="@Loc.Get("ToggleHideCursorHint")"
+                            <SwitchOptionRow Icon="@Icons.MousePointerBan" Title="@Loc.Get("ToggleHideCursor")" Compact="true" IsEnabled="@(!ed.IsFollowing)" Description="@Loc.Get("ToggleHideCursorHint")"
                                              IsChecked="@ed.HideCursor" IsCheckedChanged="v => ed.HideCursor = v" />
-                            <SwitchOptionRow Icon="@Icons.ListX" Title="@Loc.Get("ToggleRemoveGameMenus")" Compact="true" Description="@Loc.Get("ToggleRemoveGameMenusHint")"
+                            <SwitchOptionRow Icon="@Icons.ListX" Title="@Loc.Get("ToggleRemoveGameMenus")" Compact="true" IsEnabled="@(!ed.IsFollowing)" Description="@Loc.Get("ToggleRemoveGameMenusHint")"
                                              IsChecked="@ed.RemoveGameMenus" IsCheckedChanged="v => ed.RemoveGameMenus = v" />
                         </div>
 
                         <text class="group-title audio-title">@Loc.Get("GroupPerformance")</text>
                         <div class="group-card flush">
-                            <PerformanceOptions Priority="@ed.Priority" PriorityChanged="v => ed.Priority = v" Plan="@ed.PowerPlan" PlanChanged="v => ed.PowerPlan = v" />
+                            <div class="@(ed.IsFollowing ? "locked" : "")">
+                                <PerformanceOptions Priority="@ed.Priority" PriorityChanged="v => ed.Priority = v" Plan="@ed.PowerPlan" PlanChanged="v => ed.PowerPlan = v" />
+                            </div>
                         </div>
                     </div>
                 </div>

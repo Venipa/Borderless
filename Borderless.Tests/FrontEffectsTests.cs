@@ -180,7 +180,7 @@ public class FrontEffectsTests
             MonitorId = "mon", ResolutionWidth = 5, ResolutionHeight = 6, RefreshRate = 7,
             HideTaskbar = true, LowerOtherApps = true, Priority = GamePriority.High, PowerPlan = Mine.ToString(),
             MuteInBackground = true, BackgroundVolume = 8, ForegroundVolume = 9,
-            LockCursor = true, HideCursor = true, RemoveGameMenus = true
+            LockCursor = true, HideCursor = true, RemoveGameMenus = true, Profile = ProcessRule.ActiveProfileKey
         };
 
         // A saved option that is missing above would be lost by the editor without failing this test.

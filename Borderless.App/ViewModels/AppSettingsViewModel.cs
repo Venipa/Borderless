@@ -174,21 +174,11 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
 
         _suppressSave = true;
         var settings = store.Load();
-        DefaultIsBorderless = settings.Defaults.IsBorderless;
-        DefaultIsAlwaysOnTop = settings.Defaults.IsAlwaysOnTop;
-        DefaultIsExpandToScreen = settings.Defaults.IsExpandToScreen;
-        DefaultMuteInBackground = settings.Defaults.MuteInBackground;
-        DefaultBackgroundVolume = settings.Defaults.BackgroundVolume;
-        DefaultForegroundVolume = settings.Defaults.ForegroundVolume;
-        DefaultLockCursor = settings.Defaults.LockCursor;
-        DefaultHideCursor = settings.Defaults.HideCursor;
-        DefaultRemoveGameMenus = settings.Defaults.RemoveGameMenus;
-        DefaultHideTaskbar = settings.Defaults.HideTaskbar;
-        DefaultLowerOtherApps = settings.Defaults.LowerOtherApps;
-        DefaultPriority = settings.Defaults.Priority;
-        DefaultPowerPlan = settings.Defaults.PowerPlan ?? string.Empty;
-        DefaultIsEnabled = settings.Defaults.IsEnabled;
-        DefaultMatchCondition = settings.Defaults.MatchCondition;
+        _profiles = settings.Profiles is { Count: > 0 } saved ? saved.DistinctBy(p => p.Id).ToList() : [settings.Defaults];
+        ActiveProfileId = _profiles.Any(p => p.Id == settings.ActiveProfile) ? settings.ActiveProfile : _profiles[0].Id;
+        ProfilesOffered = settings.ProfilesOffered;
+        EditedProfile = _profiles.IndexOf(ActiveProfile);
+        ShowProfile(ActiveProfile);
         StartOnStartup = settings.StartOnStartup;
         CloseToTray = settings.CloseToTray;
         StartInTray = settings.StartInTray;
@@ -211,7 +201,8 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
             HotkeyText.Parse(settings.HotkeyAddRule),
             HotkeyText.Parse(settings.HotkeyBorderless),
             HotkeyText.Parse(settings.HotkeyCursorLock),
-            HotkeyText.Parse(settings.HotkeyGameVolume)
+            HotkeyText.Parse(settings.HotkeyGameVolume),
+            HotkeyText.Parse(settings.HotkeyNextProfile)
         ];
         _suppressSave = false;
 
@@ -237,29 +228,217 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
             ? Loc.Get("SettingsAutoUpdateStoreDisabledHint")
             : string.Empty;
 
-    public RuleDefaults CreateRuleDefaults() => new()
+    /// <summary>What a new rule starts with: the active profile.</summary>
+    public RuleDefaults CreateRuleDefaults()
     {
-        MatchCondition = DefaultMatchCondition,
-        IsBorderless = DefaultIsBorderless,
-        IsAlwaysOnTop = DefaultIsAlwaysOnTop,
-        IsExpandToScreen = DefaultIsExpandToScreen,
-        MuteInBackground = DefaultMuteInBackground,
-        BackgroundVolume = DefaultBackgroundVolume,
-        ForegroundVolume = DefaultForegroundVolume,
-        LockCursor = DefaultLockCursor,
-        HideCursor = DefaultHideCursor,
-        RemoveGameMenus = DefaultRemoveGameMenus,
-        HideTaskbar = DefaultHideTaskbar,
-        LowerOtherApps = DefaultLowerOtherApps,
-        Priority = DefaultPriority,
-        PowerPlan = DefaultPowerPlan,
-        IsEnabled = DefaultIsEnabled
-    };
+        StoreEdited();
+        return ActiveProfile.Clone();
+    }
 
     /// <summary>What "Lower other apps" does now, shown under that switch.</summary>
     public string LowerOtherAppsText => LowerApps.Count == 0
         ? Loc.Get("LowerOtherAppsEmpty")
         : Loc.Format("LowerOtherAppsHint", string.Join(", ", LowerApps), LowerAppsLevel);
+
+    private List<RuleDefaults> _profiles;
+
+    public IReadOnlyList<RuleDefaults> Profiles => _profiles;
+
+    /// <summary>The profile tab shown on the Profiles page; the Default* properties edit it.</summary>
+    [ObservableProperty]
+    private int _editedProfile;
+
+    [ObservableProperty]
+    private Guid _activeProfileId;
+
+    public bool ProfilesOffered { get; set; }
+
+    /// <summary>A profile's options, the list or the active profile changed; following rules must copy again.</summary>
+    public event Action? ProfilesChanged;
+
+    /// <summary>A profile was deleted; its rules move to the first profile.</summary>
+    public event Action<Guid>? ProfileRemoved;
+
+    public void MarkProfilesOffered()
+    {
+        ProfilesOffered = true;
+        ScheduleSave();
+    }
+
+    public RuleDefaults ActiveProfile => _profiles.FirstOrDefault(p => p.Id == ActiveProfileId) ?? _profiles[0];
+
+    /// <summary>The profile a rule follows; null for own settings.</summary>
+    public RuleDefaults? ProfileFor(ProcessRule rule) => rule.Profile switch
+    {
+        "" => null,
+        ProcessRule.ActiveProfileKey => ActiveProfile,
+        // An id from another PC (imported rule) keeps the rule's own options.
+        var id => _profiles.FirstOrDefault(p => p.Id.ToString() == id),
+    };
+
+    public static string ProfileName(RuleDefaults profile) =>
+        profile.Name.Length == 0 ? Loc.Get("ProfileDefault") : profile.Name;
+
+    public void SelectProfile(int index)
+    {
+        if (index < 0 || index >= _profiles.Count || index == EditedProfile)
+        {
+            return;
+        }
+
+        StoreEdited();
+        EditedProfile = index;
+        ShowProfile(_profiles[index]);
+    }
+
+    /// <summary>A new profile, a copy of <paramref name="from"/> or of the first one.</summary>
+    public void AddProfile(RuleDefaults? from = null)
+    {
+        StoreEdited();
+        var copy = (from ?? _profiles[0]).Clone();
+        copy.Id = Guid.NewGuid();
+        copy.Name = from is null
+            ? Loc.Format("ProfileNewName", _profiles.Count + 1)
+            : Loc.Format("ProfileCopyName", ProfileName(from));
+        _profiles.Add(copy);
+        EditedProfile = _profiles.Count - 1;
+        ShowProfile(copy);
+        OnPropertyChanged(nameof(Profiles));
+        ScheduleSave();
+    }
+
+    public void RenameProfile(int index, string name)
+    {
+        name = name.Trim();
+        if (index < 0 || index >= _profiles.Count || name.Length == 0)
+        {
+            return;
+        }
+
+        // The first profile keeps its translated name until it gets a real one.
+        _profiles[index].Name = index == 0 && name == Loc.Get("ProfileDefault") ? string.Empty : name;
+        OnPropertyChanged(nameof(Profiles));
+        ScheduleSave();
+    }
+
+    /// <summary>The first profile stays; rules of a deleted one follow the first.</summary>
+    public void DeleteProfile(int index)
+    {
+        if (index <= 0 || index >= _profiles.Count)
+        {
+            return;
+        }
+
+        StoreEdited();
+        var gone = _profiles[index];
+        _profiles.RemoveAt(index);
+        if (ActiveProfileId == gone.Id)
+        {
+            _suppressSave = true;
+            ActiveProfileId = _profiles[0].Id;
+            _suppressSave = false;
+        }
+
+        EditedProfile = 0;
+        ShowProfile(_profiles[0]);
+        OnPropertyChanged(nameof(Profiles));
+        ProfileRemoved?.Invoke(gone.Id);
+        ProfilesChanged?.Invoke();
+        ScheduleSave();
+    }
+
+    /// <summary>Makes the next profile active and returns it.</summary>
+    public RuleDefaults NextProfile()
+    {
+        var next = _profiles[(_profiles.IndexOf(ActiveProfile) + 1) % _profiles.Count];
+        ActiveProfileId = next.Id;
+        return next;
+    }
+
+    /// <summary>Flips one hotkey option in a profile; returns the new state.</summary>
+    public bool ToggleProfileOption(RuleDefaults profile, HotkeyAction action)
+    {
+        StoreEdited();
+        var on = action switch
+        {
+            HotkeyAction.Borderless => profile.IsBorderless = !profile.IsBorderless,
+            HotkeyAction.CursorLock => profile.LockCursor = !profile.LockCursor,
+            _ => profile.MuteInBackground = !profile.MuteInBackground,
+        };
+        if (_profiles.IndexOf(profile) == EditedProfile)
+        {
+            ShowProfile(profile);
+        }
+
+        ProfilesChanged?.Invoke();
+        ScheduleSave();
+        return on;
+    }
+
+    partial void OnActiveProfileIdChanged(Guid value)
+    {
+        if (_suppressSave)
+        {
+            return;
+        }
+
+        ProfilesChanged?.Invoke();
+        ScheduleSave();
+    }
+
+    private void ProfileEdited()
+    {
+        if (_suppressSave)
+        {
+            return;
+        }
+
+        StoreEdited();
+        ProfilesChanged?.Invoke();
+        ScheduleSave();
+    }
+
+    private void ShowProfile(RuleDefaults p)
+    {
+        var suppressed = _suppressSave;
+        _suppressSave = true;
+        DefaultIsBorderless = p.IsBorderless;
+        DefaultIsAlwaysOnTop = p.IsAlwaysOnTop;
+        DefaultIsExpandToScreen = p.IsExpandToScreen;
+        DefaultMuteInBackground = p.MuteInBackground;
+        DefaultBackgroundVolume = p.BackgroundVolume;
+        DefaultForegroundVolume = p.ForegroundVolume;
+        DefaultLockCursor = p.LockCursor;
+        DefaultHideCursor = p.HideCursor;
+        DefaultRemoveGameMenus = p.RemoveGameMenus;
+        DefaultHideTaskbar = p.HideTaskbar;
+        DefaultLowerOtherApps = p.LowerOtherApps;
+        DefaultPriority = p.Priority;
+        DefaultPowerPlan = p.PowerPlan ?? string.Empty;
+        DefaultIsEnabled = p.IsEnabled;
+        DefaultMatchCondition = p.MatchCondition;
+        _suppressSave = suppressed;
+    }
+
+    private void StoreEdited()
+    {
+        var p = _profiles[EditedProfile];
+        p.IsBorderless = DefaultIsBorderless;
+        p.IsAlwaysOnTop = DefaultIsAlwaysOnTop;
+        p.IsExpandToScreen = DefaultIsExpandToScreen;
+        p.MuteInBackground = DefaultMuteInBackground;
+        p.BackgroundVolume = DefaultBackgroundVolume;
+        p.ForegroundVolume = DefaultForegroundVolume;
+        p.LockCursor = DefaultLockCursor;
+        p.HideCursor = DefaultHideCursor;
+        p.RemoveGameMenus = DefaultRemoveGameMenus;
+        p.HideTaskbar = DefaultHideTaskbar;
+        p.LowerOtherApps = DefaultLowerOtherApps;
+        p.Priority = DefaultPriority;
+        p.PowerPlan = DefaultPowerPlan;
+        p.IsEnabled = DefaultIsEnabled;
+        p.MatchCondition = DefaultMatchCondition;
+    }
 
     public GlobalHotKeyGesture? GetHotkey(HotkeyAction action) => _hotkeys[(int)action];
 
@@ -523,25 +702,25 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         UpdateHintToolTip = string.Format(Loc.Get("UpdateAvailableFormat"), remote, local);
     }
 
-    partial void OnDefaultIsBorderlessChanged(bool value) => ScheduleSave();
-    partial void OnDefaultIsAlwaysOnTopChanged(bool value) => ScheduleSave();
-    partial void OnDefaultIsExpandToScreenChanged(bool value) => ScheduleSave();
-    partial void OnDefaultMuteInBackgroundChanged(bool value) => ScheduleSave();
-    partial void OnDefaultBackgroundVolumeChanged(int value) => ScheduleSave();
-    partial void OnDefaultForegroundVolumeChanged(int? value) => ScheduleSave();
-    partial void OnDefaultLockCursorChanged(bool value) => ScheduleSave();
-    partial void OnDefaultHideCursorChanged(bool value) => ScheduleSave();
-    partial void OnDefaultRemoveGameMenusChanged(bool value) => ScheduleSave();
-    partial void OnDefaultHideTaskbarChanged(bool value) => ScheduleSave();
-    partial void OnDefaultLowerOtherAppsChanged(bool value) => ScheduleSave();
-    partial void OnDefaultPriorityChanged(GamePriority value) => ScheduleSave();
-    partial void OnDefaultPowerPlanChanged(string value) => ScheduleSave();
-    partial void OnDefaultIsEnabledChanged(bool value) => ScheduleSave();
+    partial void OnDefaultIsBorderlessChanged(bool value) => ProfileEdited();
+    partial void OnDefaultIsAlwaysOnTopChanged(bool value) => ProfileEdited();
+    partial void OnDefaultIsExpandToScreenChanged(bool value) => ProfileEdited();
+    partial void OnDefaultMuteInBackgroundChanged(bool value) => ProfileEdited();
+    partial void OnDefaultBackgroundVolumeChanged(int value) => ProfileEdited();
+    partial void OnDefaultForegroundVolumeChanged(int? value) => ProfileEdited();
+    partial void OnDefaultLockCursorChanged(bool value) => ProfileEdited();
+    partial void OnDefaultHideCursorChanged(bool value) => ProfileEdited();
+    partial void OnDefaultRemoveGameMenusChanged(bool value) => ProfileEdited();
+    partial void OnDefaultHideTaskbarChanged(bool value) => ProfileEdited();
+    partial void OnDefaultLowerOtherAppsChanged(bool value) => ProfileEdited();
+    partial void OnDefaultPriorityChanged(GamePriority value) => ProfileEdited();
+    partial void OnDefaultPowerPlanChanged(string value) => ProfileEdited();
+    partial void OnDefaultIsEnabledChanged(bool value) => ProfileEdited();
 
     partial void OnDefaultMatchConditionChanged(MatchCondition value)
     {
         OnPropertyChanged(nameof(DefaultMatchConditionToolTip));
-        ScheduleSave();
+        ProfileEdited();
     }
 
     partial void OnStartOnStartupChanged(bool value)
@@ -689,6 +868,9 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
     private AppSettings ToModel() => new()
     {
         Defaults = CreateRuleDefaults(),
+        Profiles = [.. _profiles.Select(p => p.Clone())],
+        ActiveProfile = ActiveProfileId,
+        ProfilesOffered = ProfilesOffered,
         StartOnStartup = StartOnStartup,
         CloseToTray = CloseToTray,
         StartInTray = StartInTray,
@@ -707,6 +889,7 @@ public sealed partial class AppSettingsViewModel : ObservableObject, IDisposable
         HotkeyBorderless = HotkeyText.Format(GetHotkey(HotkeyAction.Borderless)),
         HotkeyCursorLock = HotkeyText.Format(GetHotkey(HotkeyAction.CursorLock)),
         HotkeyGameVolume = HotkeyText.Format(GetHotkey(HotkeyAction.GameVolume)),
+        HotkeyNextProfile = HotkeyText.Format(GetHotkey(HotkeyAction.NextProfile)),
         SettingsTab = SettingsTab.ToString()
     };
 }

@@ -104,6 +104,12 @@ public sealed partial class RuleEditorViewModel : ObservableObject
     [ObservableProperty]
     private bool _isEnabled = true;
 
+    /// <summary>See <see cref="ProcessRule.Profile"/>.</summary>
+    [ObservableProperty]
+    private string _profile = string.Empty;
+
+    public bool IsFollowing => Profile.Length > 0;
+
     [ObservableProperty]
     private string? _validationMessage;
 
@@ -176,6 +182,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         PowerPlan = defaults.PowerPlan;
         IsEnabled = defaults.IsEnabled;
         IsExpandToScreen = defaults.IsExpandToScreen;
+        Profile = ProcessRule.ActiveProfileKey;
         _baseline = CaptureState();
         RefreshLiveLevel();
     }
@@ -204,6 +211,7 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         Priority = rule.Priority;
         PowerPlan = rule.PowerPlan ?? string.Empty;
         IsEnabled = rule.IsEnabled;
+        Profile = rule.Profile ?? string.Empty;
         CustomX = rule.CustomX;
         CustomY = rule.CustomY;
         CustomWidth = rule.CustomWidth;
@@ -285,7 +293,8 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         LowerOtherApps,
         Priority,
         PowerPlan,
-        IsEnabled);
+        IsEnabled,
+        Profile);
 
     private readonly record struct RuleEditState(
         string WindowTitle,
@@ -312,7 +321,8 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         bool LowerOtherApps,
         GamePriority Priority,
         string PowerPlan,
-        bool IsEnabled);
+        bool IsEnabled,
+        string Profile);
 
     partial void OnExecutableNameChanged(string value)
     {
@@ -405,6 +415,62 @@ public sealed partial class RuleEditorViewModel : ObservableObject
         };
     }
 
+    /// <summary>Follow a profile (its options fill in at once) or, with an empty key, keep the current options as own settings.</summary>
+    public void Follow(string key, RuleDefaults? profile)
+    {
+        Profile = key;
+        if (profile is not null)
+        {
+            ShowOptions(profile);
+        }
+    }
+
+    /// <summary>A profile this rule follows changed; show its options without making the page dirty.</summary>
+    public void ApplyFollowed(ProcessRule rule)
+    {
+        if (!IsFollowing || rule.Profile != _baseline.Profile)
+        {
+            return;
+        }
+
+        var dirty = IsDirty;
+        var opts = new RuleDefaults
+        {
+            IsBorderless = rule.IsBorderless, IsAlwaysOnTop = rule.IsAlwaysOnTop, IsExpandToScreen = rule.IsExpandToScreen,
+            MuteInBackground = rule.MuteInBackground, BackgroundVolume = rule.BackgroundVolume, ForegroundVolume = rule.ForegroundVolume,
+            LockCursor = rule.LockCursor, HideCursor = rule.HideCursor, RemoveGameMenus = rule.RemoveGameMenus, HideTaskbar = rule.HideTaskbar,
+            LowerOtherApps = rule.LowerOtherApps, Priority = rule.Priority, PowerPlan = rule.PowerPlan,
+        };
+        ShowOptions(opts);
+        if (!dirty)
+        {
+            _baseline = CaptureState();
+        }
+    }
+
+    private void ShowOptions(RuleDefaults p)
+    {
+        IsBorderless = p.IsBorderless;
+        IsAlwaysOnTop = p.IsAlwaysOnTop;
+        if (!UseCustomDimension)
+        {
+            IsExpandToScreen = p.IsExpandToScreen;
+        }
+
+        MuteInBackground = p.MuteInBackground;
+        BackgroundVolume = p.BackgroundVolume;
+        ForegroundVolume = p.ForegroundVolume;
+        LockCursor = p.LockCursor;
+        HideCursor = p.HideCursor;
+        RemoveGameMenus = p.RemoveGameMenus;
+        HideTaskbar = p.HideTaskbar;
+        LowerOtherApps = p.LowerOtherApps;
+        Priority = p.Priority;
+        PowerPlan = p.PowerPlan;
+    }
+
+    partial void OnProfileChanged(string value) => OnPropertyChanged(nameof(IsFollowing));
+
     public void RefreshFilteredProcesses()
     {
         var filter = ExecutableName?.Trim() ?? string.Empty;
@@ -472,7 +538,8 @@ public sealed partial class RuleEditorViewModel : ObservableObject
             LowerOtherApps = LowerOtherApps,
             Priority = Priority,
             PowerPlan = PowerPlan,
-            IsEnabled = IsEnabled
+            IsEnabled = IsEnabled,
+            Profile = Profile
         };
         return true;
     }

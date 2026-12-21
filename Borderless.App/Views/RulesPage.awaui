@@ -66,6 +66,10 @@
                                         {
                                             @Tag(Icons.Braces, "Regex", "tag tag-regex")
                                         }
+                                        @if (ProfileTagText(rule) is { } profileTag)
+                                        {
+                                            @Tag(Icons.Link, profileTag, "tag tag-profile")
+                                        }
                                     </div>
                                 </div>
                                 <div class="rule-features">

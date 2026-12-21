@@ -46,6 +46,7 @@
                     <HotkeyRow Hotkey="HotkeyAction.Borderless" />
                     <HotkeyRow Hotkey="HotkeyAction.CursorLock" />
                     <HotkeyRow Hotkey="HotkeyAction.GameVolume" />
+                    <HotkeyRow Hotkey="HotkeyAction.NextProfile" />
                 </div>
             }
             else if (S.SettingsTab == SettingsTab.Audio)

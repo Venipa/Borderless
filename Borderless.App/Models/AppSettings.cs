@@ -1,7 +1,13 @@
 namespace Borderless.App.Models;
 
+/// <summary>A profile: options that new rules start with and that following rules copy.</summary>
 public sealed class RuleDefaults
 {
+    public Guid Id { get; set; } = Guid.NewGuid();
+
+    /// <summary>Empty for the first profile, shown as the translated "Default".</summary>
+    public string Name { get; set; } = string.Empty;
+
     /// <summary>Default match logic for new rules. Default: <see cref="MatchCondition.Both"/>.</summary>
     public MatchCondition MatchCondition { get; set; } = MatchCondition.Both;
 
@@ -32,11 +38,55 @@ public sealed class RuleDefaults
     public string PowerPlan { get; set; } = string.Empty;
 
     public bool IsEnabled { get; set; } = true;
+
+    public RuleDefaults Clone() => (RuleDefaults)MemberwiseClone();
+
+    /// <summary>The options a rule takes over while it follows this profile (not monitor, size or matching).</summary>
+    public void CopyTo(ProcessRule rule)
+    {
+        rule.IsBorderless = IsBorderless;
+        rule.IsAlwaysOnTop = IsAlwaysOnTop;
+        // A custom size replaces Max size, so the profile's Max size only counts without one.
+        rule.IsExpandToScreen = IsExpandToScreen && !rule.UseCustomDimension;
+        rule.MuteInBackground = MuteInBackground;
+        rule.BackgroundVolume = BackgroundVolume;
+        rule.ForegroundVolume = ForegroundVolume;
+        rule.LockCursor = LockCursor;
+        rule.HideCursor = HideCursor;
+        rule.RemoveGameMenus = RemoveGameMenus;
+        rule.HideTaskbar = HideTaskbar;
+        rule.LowerOtherApps = LowerOtherApps;
+        rule.Priority = Priority;
+        rule.PowerPlan = PowerPlan;
+    }
+
+    public bool SameOptions(ProcessRule rule) =>
+        rule.IsBorderless == IsBorderless
+        && rule.IsAlwaysOnTop == IsAlwaysOnTop
+        && rule.IsExpandToScreen == (IsExpandToScreen && !rule.UseCustomDimension)
+        && rule.MuteInBackground == MuteInBackground
+        && rule.BackgroundVolume == BackgroundVolume
+        && rule.ForegroundVolume == ForegroundVolume
+        && rule.LockCursor == LockCursor
+        && rule.HideCursor == HideCursor
+        && rule.RemoveGameMenus == RemoveGameMenus
+        && rule.HideTaskbar == HideTaskbar
+        && rule.LowerOtherApps == LowerOtherApps
+        && rule.Priority == Priority
+        && rule.PowerPlan == PowerPlan;
 }
 
 public sealed class AppSettings
 {
+    /// <summary>Read only to move settings from before profiles; then the first profile.</summary>
     public RuleDefaults Defaults { get; set; } = new();
+
+    public List<RuleDefaults>? Profiles { get; set; }
+
+    public Guid ActiveProfile { get; set; }
+
+    /// <summary>True once the "let your rules follow the profile" question was asked.</summary>
+    public bool ProfilesOffered { get; set; }
 
     public bool StartOnStartup { get; set; }
 
@@ -86,6 +136,8 @@ public sealed class AppSettings
     public string HotkeyCursorLock { get; set; } = "Ctrl+Alt+L";
 
     public string HotkeyGameVolume { get; set; } = "Ctrl+Alt+V";
+
+    public string HotkeyNextProfile { get; set; } = "Ctrl+Alt+P";
 
     /// <summary>Name of the settings tab that was open last.</summary>
     public string SettingsTab { get; set; } = nameof(Models.SettingsTab.General);

@@ -5,6 +5,36 @@
             <text class="page-caption">@Loc.Get("DefaultsSubtitle")</text>
             <div class="divider page-divider"></div>
 
+            <div class="profile-tabs">
+                @for (var i = 0; i < S.Profiles.Count; i++)
+                {
+                    var index = i;
+                    <ContextMenu @key="S.Profiles[index].Id" Items="@TabMenu(index)">
+                        <div class="profile-tab-wrap">
+                            <ToggleButton Class="profile-tab" IsChecked="@(index == S.EditedProfile)" IsCheckedChanged="_ => Select(index)">@AppSettingsViewModel.ProfileName(S.Profiles[index])</ToggleButton>
+                        </div>
+                    </ContextMenu>
+                }
+                <Button Class="profile-add" @onclick="() => S.AddProfile()">
+                    <Svg Document="@Icons.Plus" Class="ico-sm" />
+                    <text>@Loc.Get("ProfileNew")</text>
+                </Button>
+                <DropDownButton Class="profile-more" AriaLabel="@Loc.Get("ProfileMore")" Items="@MoreMenu()">
+                    <Svg Document="@Icons.More" Class="ico-sm" />
+                </DropDownButton>
+            </div>
+            @if (_renaming)
+            {
+                <div class="profile-rename" @onkeydown="OnRenameKey">
+                    <div class="fill">
+                        <TextBox Ref="_renameBox" Text="@_renameText" TextChanged="v => _renameText = v" />
+                    </div>
+                    <Button IsAccent="true" @onclick="FinishRename">@Loc.Get("Save")</Button>
+                    <Button @onclick="() => { _renaming = false; Invalidate(); }">@Loc.Get("Cancel")</Button>
+                </div>
+            }
+            <text class="profile-meta">@Meta()</text>
+
             <text class="group-title">@Loc.Get("MatchConditionLabel")</text>
             <div class="group-card">
                 <ToolTip Content="@S.DefaultMatchConditionToolTip">

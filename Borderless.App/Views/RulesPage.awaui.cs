@@ -110,6 +110,13 @@ public partial class RulesPage
         Children = [new Svg(icon) { Class = "tag-icon" }, new Text(text) { Class = "tag-text" }],
     };
 
+    // "Active · Chill" for the active profile, the name for a fixed one, nothing for own settings.
+    private static string? ProfileTagText(ProcessRule rule) => Vm.Settings.ProfileFor(rule) is not { } profile
+        ? null
+        : rule.Profile == ProcessRule.ActiveProfileKey
+            ? Loc.Format("ProfileTagActive", AppSettingsViewModel.ProfileName(profile))
+            : AppSettingsViewModel.ProfileName(profile);
+
     private static NodeList RowMenu(ProcessRule rule) =>
     [
         new MenuItem { Header = Loc.Get("EditRuleMenu"), OnClick = _ => Vm.OpenEditEditor(rule) },

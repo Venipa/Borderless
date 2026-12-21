@@ -95,10 +95,10 @@
   <data name="RuleStatusDisabled" xml:space="preserve"><value>规则已禁用</value></data>
   <data name="UntitledRule" xml:space="preserve"><value>未命名规则</value></data>
   <data name="NavRules" xml:space="preserve"><value>规则</value></data>
-  <data name="NavDefaults" xml:space="preserve"><value>默认</value></data>
+  <data name="NavDefaults" xml:space="preserve"><value>配置</value></data>
   <data name="NavSettings" xml:space="preserve"><value>设置</value></data>
-  <data name="DefaultsTitle" xml:space="preserve"><value>默认值</value></data>
-  <data name="DefaultsSubtitle" xml:space="preserve"><value>新建规则时自动套用。</value></data>
+  <data name="DefaultsTitle" xml:space="preserve"><value>配置</value></data>
+  <data name="DefaultsSubtitle" xml:space="preserve"><value>新规则的初始选项，跟随它的规则也会使用。</value></data>
   <data name="SettingsTitle" xml:space="preserve"><value>设置</value></data>
   <data name="SettingsSubtitle" xml:space="preserve"><value>应用行为与更新偏好。</value></data>
   <data name="SettingsGeneralGroup" xml:space="preserve"><value>常规</value></data>
@@ -110,6 +110,36 @@
   <data name="ThemeDark" xml:space="preserve"><value>深色</value></data>
   <data name="StateOn" xml:space="preserve"><value>开</value></data>
   <data name="StateOff" xml:space="preserve"><value>关</value></data>
+  <data name="ProfileDefault" xml:space="preserve"><value>默认</value></data>
+  <data name="ProfileNewName" xml:space="preserve"><value>配置 {0}</value></data>
+  <data name="ProfileCopyName" xml:space="preserve"><value>{0} 副本</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>新建</value></data>
+  <data name="ProfileMore" xml:space="preserve"><value>更多配置操作</value></data>
+  <data name="ProfileRename" xml:space="preserve"><value>重命名</value></data>
+  <data name="ProfileDuplicate" xml:space="preserve"><value>复制</value></data>
+  <data name="ProfileMakeActive" xml:space="preserve"><value>设为当前</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>删除</value></data>
+  <data name="ProfileDeleteTitle" xml:space="preserve"><value>删除 {0}？</value></data>
+  <data name="ProfileDeleteText" xml:space="preserve"><value>其游戏今后将跟随 {0}。</value></data>
+  <data name="ProfileMetaActive" xml:space="preserve"><value>当前 · {0}</value></data>
+  <data name="ProfileGames" xml:space="preserve"><value>{0} 配置 · {1} 个游戏</value></data>
+  <data name="ProfileGamesOne" xml:space="preserve"><value>{0} 配置 · 1 个游戏</value></data>
+  <data name="ProfileSettingsLabel" xml:space="preserve"><value>设置</value></data>
+  <data name="ProfileActiveChoice" xml:space="preserve"><value>当前配置（{0}）</value></data>
+  <data name="ProfileOwnSettings" xml:space="preserve"><value>独立设置</value></data>
+  <data name="ProfileFollows" xml:space="preserve"><value>跟随 {0}。</value></data>
+  <data name="ProfileFollowsActive" xml:space="preserve"><value>跟随当前配置，现为 {0}。</value></data>
+  <data name="ProfileEdit" xml:space="preserve"><value>编辑配置</value></data>
+  <data name="ProfileTagActive" xml:space="preserve"><value>当前 · {0}</value></data>
+  <data name="ProfilesOfferTitle" xml:space="preserve"><value>为游戏使用配置？</value></data>
+  <data name="ProfilesOfferText" xml:space="preserve"><value>有 {0} 条规则的选项与默认值相同。让它们跟随当前配置后，更改配置也会更改它们。</value></data>
+  <data name="ProfilesOfferTextOne" xml:space="preserve"><value>有 1 条规则的选项与默认值相同。让它跟随当前配置后，更改配置也会更改它。</value></data>
+  <data name="ProfilesOfferMore" xml:space="preserve"><value>等 {0} 个</value></data>
+  <data name="ProfilesOfferFollow" xml:space="preserve"><value>跟随配置</value></data>
+  <data name="ProfilesOfferKeep" xml:space="preserve"><value>保持不变</value></data>
+  <data name="NoteProfile" xml:space="preserve"><value>配置：{0}</value></data>
+  <data name="HotkeyNextProfile" xml:space="preserve"><value>下一个配置</value></data>
+  <data name="TrayProfile" xml:space="preserve"><value>配置：{0}</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>开机启动</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>关闭到托盘</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>启动到托盘</value></data>
