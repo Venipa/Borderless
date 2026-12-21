@@ -983,6 +983,69 @@
     margin-top: 12px;
 }
 
+/* Switch rows reach the card edges, with a line between them. */
+.sor {
+    margin: 0 -14px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--bl-row-line);
+}
+
+.group-card > .sor:first-child {
+    margin-top: -14px;
+    border-top-width: 0;
+    border-radius: 11px 11px 0 0;
+}
+
+.group-card > .sor:last-child,
+.group-card > .row-gap:last-child > .sor {
+    margin-bottom: -14px;
+    border-radius: 0 0 11px 11px;
+}
+
+.group-card > .sor:only-child {
+    border-radius: 11px;
+}
+
+/* Other rows after a switch row become bands too. */
+.group-card > .sor ~ :is(.split-row, .screen-options) {
+    margin: 0 -14px;
+    padding: 10px 14px;
+    min-height: 52px;
+    border-top: 1px solid var(--bl-row-line);
+}
+
+.group-card > .sor ~ .split-row:last-child {
+    margin-bottom: -14px;
+}
+
+/* The opened monitor panel ends on the next row's line. */
+.group-card > .sor ~ .screen-options > [part="content"][data-state="open"] {
+    margin-bottom: -10px;
+    border-bottom-width: 0;
+}
+
+/* Icon box of a row (switch rows, monitor row). */
+.row-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background-color: var(--aw-subtle-hover);
+    color: var(--bl-icon);
+}
+
+.screen-row {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
 /* Monitor map: each monitor is a toggle button that fills its place. */
 .aw-button.mon-btn {
     width: 100%;

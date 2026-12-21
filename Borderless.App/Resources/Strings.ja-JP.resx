@@ -64,7 +64,7 @@
   <data name="ExecutableNameLabel" xml:space="preserve"><value>実行ファイル名</value></data>
   <data name="ExecutableNamePlaceholder" xml:space="preserve"><value>例: cs2.exe</value></data>
   <data name="ToggleBorderless" xml:space="preserve"><value>枠なしウィンドウ</value></data>
-  <data name="ToggleBorderlessHint" xml:space="preserve"><value>一部のゲームは独自のボーダーレス実装を持つため、このオプションが動作しないことがあります。その場合はオフにしてください。</value></data>
+  <data name="ToggleBorderlessHint" xml:space="preserve"><value>ゲームに独自のボーダーレスモードがある場合はオフにします。</value></data>
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>常に最前面</value></data>
   <data name="ToggleExpandToScreen" xml:space="preserve"><value>最大／画面に合わせる</value></data>
   <data name="ToggleCustomDimension" xml:space="preserve"><value>カスタムサイズ</value></data>
@@ -108,6 +108,8 @@
   <data name="ThemeSystem" xml:space="preserve"><value>システム</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>ライト</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="StateOn" xml:space="preserve"><value>オン</value></data>
+  <data name="StateOff" xml:space="preserve"><value>オフ</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>起動時に開始</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>トレイに閉じる</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>トレイで起動</value></data>

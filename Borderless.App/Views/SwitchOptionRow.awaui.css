@@ -1,19 +1,25 @@
+/* Full-width band; the card padding and the lines between rows are in app.css. */
 .sor {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 12px;
-    margin-bottom: 12px;
+    min-height: 52px;
     cursor: pointer;
+    transition: background-color 83ms ease-out;
 }
 
-.sor:last-child {
-    margin-bottom: 0;
+.sor:hover {
+    background-color: var(--aw-subtle-hover);
 }
 
 .sor-disabled {
     opacity: 0.5;
     cursor: default;
+}
+
+.sor-disabled:hover {
+    background-color: transparent;
 }
 
 .sor-text {
@@ -23,27 +29,8 @@
     flex-direction: column;
 }
 
-.sor-head {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-}
-
 .sor-title {
     font-size: 14px;
-}
-
-/* 28px help hit-area just left of the switch. */
-.sor-info {
-    width: 28px;
-    height: 28px;
-    margin-right: -8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: help;
-    color: var(--aw-text-muted);
 }
 
 /* Tertiary text, 10px. */
@@ -53,6 +40,19 @@
     line-height: 13px;
     margin-top: 2px;
     color: var(--bl-text-faint);
+}
+
+.sor-compact .sor-desc {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sor-state {
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--aw-text-muted);
+    white-space: nowrap;
 }
 
 .sor-switch {

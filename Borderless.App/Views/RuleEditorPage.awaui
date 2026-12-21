@@ -75,13 +75,13 @@
                     <div class="col">
                         <text class="group-title">@Loc.Get("GroupVideo")</text>
                         <div class="group-card flush">
-                            <SwitchOptionRow Title="@Loc.Get("ToggleBorderless")" InfoTip="@Loc.Get("ToggleBorderlessHint")"
+                            <SwitchOptionRow Icon="@Icons.Window" Title="@Loc.Get("ToggleBorderless")" Compact="true" Description="@Loc.Get("ToggleBorderlessHint")"
                                              IsChecked="@ed.IsBorderless" IsCheckedChanged="v => ed.IsBorderless = v" />
-                            <SwitchOptionRow Title="@Loc.Get("ToggleAlwaysOnTop")"
+                            <SwitchOptionRow Icon="@Icons.Pin" Title="@Loc.Get("ToggleAlwaysOnTop")" Compact="true"
                                              IsChecked="@ed.IsAlwaysOnTop" IsCheckedChanged="v => ed.IsAlwaysOnTop = v" />
-                            <SwitchOptionRow Title="@Loc.Get("ToggleExpandToScreen")" IsEnabled="@(!ed.UseCustomDimension)"
+                            <SwitchOptionRow Icon="@Icons.Maximize" Title="@Loc.Get("ToggleExpandToScreen")" Compact="true" IsEnabled="@(!ed.UseCustomDimension)"
                                              IsChecked="@ed.IsExpandToScreen" IsCheckedChanged="v => ed.IsExpandToScreen = v" />
-                            <SwitchOptionRow Title="@Loc.Get("ToggleCustomDimension")" IsEnabled="@(!ed.IsExpandToScreen)"
+                            <SwitchOptionRow Icon="@Icons.Resize" Title="@Loc.Get("ToggleCustomDimension")" Compact="true" IsEnabled="@(!ed.IsExpandToScreen)"
                                              IsChecked="@ed.UseCustomDimension" IsCheckedChanged="v => ed.UseCustomDimension = v" />
                             @if (ed.UseCustomDimension)
                             {
@@ -93,7 +93,7 @@
                             @* Keyed by rule, so every rule page starts with it closed. *@
                             <ScreenOptions @key="ed.RuleId" MonitorId="@ed.MonitorId" MonitorChanged="v => ed.MonitorId = v"
                                            Resolution="@ed.Resolution" ResolutionChanged="v => ed.Resolution = v" />
-                            <SwitchOptionRow Title="@Loc.Get("ToggleHideTaskbar")" Description="@Loc.Get("ToggleHideTaskbarHint")"
+                            <SwitchOptionRow Icon="@Icons.HideTaskbar" Title="@Loc.Get("ToggleHideTaskbar")" Compact="true" Description="@Loc.Get("ToggleHideTaskbarHint")"
                                              IsChecked="@ed.HideTaskbar" IsCheckedChanged="v => ed.HideTaskbar = v" />
                         </div>
 
@@ -103,7 +103,7 @@
                                              FrontVolume="@ed.ForegroundVolume" FrontLive="@ed.LiveForegroundVolume" FrontLiveTip="@ed.LiveLevelTooltip"
                                              FrontChanged="v => ed.ForegroundVolume = v" />
                             <div class="row-gap">
-                                <SwitchOptionRow Title="@Loc.Get("ToggleLowerOtherApps")" Description="@Vm.Settings.LowerOtherAppsText"
+                                <SwitchOptionRow Icon="@Icons.Speaker1" Title="@Loc.Get("ToggleLowerOtherApps")" Compact="true" Description="@Vm.Settings.LowerOtherAppsText"
                                                  IsChecked="@ed.LowerOtherApps" IsCheckedChanged="v => ed.LowerOtherApps = v" />
                             </div>
                         </div>
@@ -111,11 +111,11 @@
                     <div class="col">
                         <text class="group-title">@Loc.Get("GroupInput")</text>
                         <div class="group-card flush">
-                            <SwitchOptionRow Title="@Loc.Get("ToggleLockCursor")" Description="@Loc.Get("ToggleLockCursorHint")"
+                            <SwitchOptionRow Icon="@Icons.Lock" Title="@Loc.Get("ToggleLockCursor")" Compact="true" Description="@Loc.Get("ToggleLockCursorHint")"
                                              IsChecked="@ed.LockCursor" IsCheckedChanged="v => ed.LockCursor = v" />
-                            <SwitchOptionRow Title="@Loc.Get("ToggleHideCursor")" Description="@Loc.Get("ToggleHideCursorHint")"
+                            <SwitchOptionRow Icon="@Icons.MousePointerBan" Title="@Loc.Get("ToggleHideCursor")" Compact="true" Description="@Loc.Get("ToggleHideCursorHint")"
                                              IsChecked="@ed.HideCursor" IsCheckedChanged="v => ed.HideCursor = v" />
-                            <SwitchOptionRow Title="@Loc.Get("ToggleRemoveGameMenus")" Description="@Loc.Get("ToggleRemoveGameMenusHint")"
+                            <SwitchOptionRow Icon="@Icons.ListX" Title="@Loc.Get("ToggleRemoveGameMenus")" Compact="true" Description="@Loc.Get("ToggleRemoveGameMenusHint")"
                                              IsChecked="@ed.RemoveGameMenus" IsCheckedChanged="v => ed.RemoveGameMenus = v" />
                         </div>
 

@@ -64,7 +64,7 @@
   <data name="ExecutableNameLabel" xml:space="preserve"><value>可执行文件名</value></data>
   <data name="ExecutableNamePlaceholder" xml:space="preserve"><value>例如 cs2.exe</value></data>
   <data name="ToggleBorderless" xml:space="preserve"><value>无边框窗口</value></data>
-  <data name="ToggleBorderlessHint" xml:space="preserve"><value>部分游戏已自带无边框实现，可能导致此选项无效。若出现问题，请关闭此选项。</value></data>
+  <data name="ToggleBorderlessHint" xml:space="preserve"><value>如果游戏自带无边框模式，请关闭此项。</value></data>
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>始终置顶</value></data>
   <data name="ToggleExpandToScreen" xml:space="preserve"><value>最大 / 铺满屏幕</value></data>
   <data name="ToggleCustomDimension" xml:space="preserve"><value>自定义尺寸</value></data>
@@ -108,6 +108,8 @@
   <data name="ThemeSystem" xml:space="preserve"><value>跟随系统</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>浅色</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>深色</value></data>
+  <data name="StateOn" xml:space="preserve"><value>开</value></data>
+  <data name="StateOff" xml:space="preserve"><value>关</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>开机启动</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>关闭到托盘</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>启动到托盘</value></data>

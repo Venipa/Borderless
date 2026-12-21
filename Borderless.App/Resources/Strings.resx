@@ -62,7 +62,7 @@
   <data name="ExecutableNameLabel" xml:space="preserve"><value>Executable name</value></data>
   <data name="ExecutableNamePlaceholder" xml:space="preserve"><value>e.g. cs2.exe</value></data>
   <data name="ToggleBorderless" xml:space="preserve"><value>Borderless window</value></data>
-  <data name="ToggleBorderlessHint" xml:space="preserve"><value>Some games already implement their own borderless mode and may not work with this option. If that happens, turn this option off.</value></data>
+  <data name="ToggleBorderlessHint" xml:space="preserve"><value>Turn off if the game has its own borderless mode.</value></data>
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>Always on top</value></data>
   <data name="ToggleExpandToScreen" xml:space="preserve"><value>Max size / expand to screen</value></data>
   <data name="ToggleCustomDimension" xml:space="preserve"><value>Custom dimension</value></data>
@@ -108,6 +108,8 @@
   <data name="ThemeSystem" xml:space="preserve"><value>System</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="StateOn" xml:space="preserve"><value>On</value></data>
+  <data name="StateOff" xml:space="preserve"><value>Off</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>Start on startup</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>Close to tray</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>Start in tray</value></data>

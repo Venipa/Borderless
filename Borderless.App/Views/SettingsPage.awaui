@@ -11,11 +11,11 @@
             @if (S.SettingsTab == SettingsTab.General)
             {
                 <div class="group-card">
-                    <SwitchOptionRow Title="@Loc.Get("SettingsStartOnStartup")"
+                    <SwitchOptionRow Icon="@Icons.Power" Title="@Loc.Get("SettingsStartOnStartup")"
                                      IsChecked="@S.StartOnStartup" IsCheckedChanged="v => S.StartOnStartup = v" />
-                    <SwitchOptionRow Title="@Loc.Get("SettingsCloseToTray")"
+                    <SwitchOptionRow Icon="@Icons.ArrowMinimize" Title="@Loc.Get("SettingsCloseToTray")"
                                      IsChecked="@S.CloseToTray" IsCheckedChanged="v => S.CloseToTray = v" />
-                    <SwitchOptionRow Title="@Loc.Get("SettingsStartInTray")"
+                    <SwitchOptionRow Icon="@Icons.EyeOff" Title="@Loc.Get("SettingsStartInTray")"
                                      IsChecked="@S.StartInTray" IsCheckedChanged="v => S.StartInTray = v" />
                     <div class="split-row">
                         <text class="split-label">@Loc.Get("SettingsLanguageLabel")</text>
@@ -40,7 +40,7 @@
             else if (S.SettingsTab == SettingsTab.Hotkeys)
             {
                 <div class="group-card">
-                    <SwitchOptionRow Title="@Loc.Get("HotkeysEnabled")" Description="@Loc.Get("HotkeysEnabledHint")"
+                    <SwitchOptionRow Icon="@Icons.Keyboard" Title="@Loc.Get("HotkeysEnabled")" Description="@Loc.Get("HotkeysEnabledHint")"
                                      IsChecked="@S.HotkeysEnabled" IsCheckedChanged="v => S.HotkeysEnabled = v" />
                     <HotkeyRow Hotkey="HotkeyAction.AddRule" />
                     <HotkeyRow Hotkey="HotkeyAction.Borderless" />
@@ -51,7 +51,7 @@
             else if (S.SettingsTab == SettingsTab.Audio)
             {
                 <div class="group-card">
-                    <SwitchOptionRow Title="@Loc.Get("SettingsFadeVolume")" Description="@Loc.Get("SettingsFadeVolumeHint")"
+                    <SwitchOptionRow Icon="@Icons.Speaker2" Title="@Loc.Get("SettingsFadeVolume")" Description="@Loc.Get("SettingsFadeVolumeHint")"
                                      IsChecked="@S.FadeVolume" IsCheckedChanged="v => S.FadeVolume = v" />
                     <div class="split-row">
                         <text class="@(S.FadeVolume ? "split-label" : "split-label split-label-disabled")">@Loc.Get("SettingsFadeSpeed")</text>
@@ -83,12 +83,12 @@
             else
             {
                 <div class="group-card">
-                    <SwitchOptionRow Title="@Loc.Get("SettingsEnableUpdater")" IsEnabled="@S.AllowsUpdates"
+                    <SwitchOptionRow Icon="@Icons.ArrowSync" Title="@Loc.Get("SettingsEnableUpdater")" IsEnabled="@S.AllowsUpdates"
                                      IsChecked="@S.UpdaterEnabled" IsCheckedChanged="v => S.UpdaterEnabled = v" />
-                    <SwitchOptionRow Title="@Loc.Get("SettingsShowUpdateDialog")" InfoTip="@Loc.Get("SettingsShowUpdateDialogHint")"
+                    <SwitchOptionRow Icon="@Icons.Alert" Title="@Loc.Get("SettingsShowUpdateDialog")" Description="@Loc.Get("SettingsShowUpdateDialogHint")"
                                      IsEnabled="@(S.AllowsUpdates && S.UpdaterEnabled)"
                                      IsChecked="@S.ShowUpdateDialog" IsCheckedChanged="v => S.ShowUpdateDialog = v" />
-                    <SwitchOptionRow Title="@Loc.Get("SettingsAutoUpdate")" Description="@S.AutoUpdateDisabledHint"
+                    <SwitchOptionRow Icon="@Icons.Download" Title="@Loc.Get("SettingsAutoUpdate")" Description="@S.AutoUpdateDisabledHint"
                                      IsEnabled="@(S.AllowsUpdates && S.IsAutoUpdateSettingEnabled)"
                                      IsChecked="@S.AutoUpdateWithoutConfirmation" IsCheckedChanged="v => S.AutoUpdateWithoutConfirmation = v" />
                 </div>

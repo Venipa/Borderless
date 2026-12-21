@@ -35,11 +35,19 @@ public partial class ScreenOptions
 
     private Node Head() => new Div
     {
-        Class = "screen-head",
+        Class = "screen-row",
         Children =
         [
-            new Text(Loc.Get(_showsMap ? "ScreenTitle" : "ResolutionLabel")) { Class = "screen-title" },
-            new Text(_summary.Text) { Class = _summary.IsProblem ? "screen-summary screen-problem" : "screen-summary" },
+            new Span { Class = "row-icon", Children = [new Svg(Icons.Monitor) { Class = "ico" }] },
+            new Div
+            {
+                Class = "screen-head",
+                Children =
+                [
+                    new Text(Loc.Get(_showsMap ? "ScreenTitle" : "ResolutionLabel")) { Class = "screen-title" },
+                    new Text(_summary.Text) { Class = _summary.IsProblem ? "screen-summary screen-problem" : "screen-summary" },
+                ],
+            },
         ],
     };
 }

@@ -19,23 +19,23 @@
 
             <text class="group-title">@Loc.Get("GroupVideo")</text>
             <div class="group-card">
-                <SwitchOptionRow Title="@Loc.Get("ToggleBorderless")" InfoTip="@Loc.Get("ToggleBorderlessHint")"
+                <SwitchOptionRow Icon="@Icons.Window" Title="@Loc.Get("ToggleBorderless")" Description="@Loc.Get("ToggleBorderlessHint")"
                                  IsChecked="@S.DefaultIsBorderless" IsCheckedChanged="v => S.DefaultIsBorderless = v" />
-                <SwitchOptionRow Title="@Loc.Get("ToggleAlwaysOnTop")"
+                <SwitchOptionRow Icon="@Icons.Pin" Title="@Loc.Get("ToggleAlwaysOnTop")"
                                  IsChecked="@S.DefaultIsAlwaysOnTop" IsCheckedChanged="v => S.DefaultIsAlwaysOnTop = v" />
-                <SwitchOptionRow Title="@Loc.Get("ToggleExpandToScreen")"
+                <SwitchOptionRow Icon="@Icons.Maximize" Title="@Loc.Get("ToggleExpandToScreen")"
                                  IsChecked="@S.DefaultIsExpandToScreen" IsCheckedChanged="v => S.DefaultIsExpandToScreen = v" />
-                <SwitchOptionRow Title="@Loc.Get("ToggleHideTaskbar")" Description="@Loc.Get("ToggleHideTaskbarHint")"
+                <SwitchOptionRow Icon="@Icons.HideTaskbar" Title="@Loc.Get("ToggleHideTaskbar")" Description="@Loc.Get("ToggleHideTaskbarHint")"
                                  IsChecked="@S.DefaultHideTaskbar" IsCheckedChanged="v => S.DefaultHideTaskbar = v" />
             </div>
 
             <text class="group-title">@Loc.Get("GroupInput")</text>
             <div class="group-card">
-                <SwitchOptionRow Title="@Loc.Get("ToggleLockCursor")" Description="@Loc.Get("ToggleLockCursorHint")"
+                <SwitchOptionRow Icon="@Icons.Lock" Title="@Loc.Get("ToggleLockCursor")" Description="@Loc.Get("ToggleLockCursorHint")"
                                  IsChecked="@S.DefaultLockCursor" IsCheckedChanged="v => S.DefaultLockCursor = v" />
-                <SwitchOptionRow Title="@Loc.Get("ToggleHideCursor")" Description="@Loc.Get("ToggleHideCursorHint")"
+                <SwitchOptionRow Icon="@Icons.MousePointerBan" Title="@Loc.Get("ToggleHideCursor")" Description="@Loc.Get("ToggleHideCursorHint")"
                                  IsChecked="@S.DefaultHideCursor" IsCheckedChanged="v => S.DefaultHideCursor = v" />
-                <SwitchOptionRow Title="@Loc.Get("ToggleRemoveGameMenus")" Description="@Loc.Get("ToggleRemoveGameMenusHint")"
+                <SwitchOptionRow Icon="@Icons.ListX" Title="@Loc.Get("ToggleRemoveGameMenus")" Description="@Loc.Get("ToggleRemoveGameMenusHint")"
                                  IsChecked="@S.DefaultRemoveGameMenus" IsCheckedChanged="v => S.DefaultRemoveGameMenus = v" />
             </div>
 
@@ -49,14 +49,14 @@
                 <BackgroundAudio IsOn="@S.DefaultMuteInBackground" Volume="@S.DefaultBackgroundVolume" Changed="(on, level) => SetAudio(on, level)"
                                  FrontVolume="@S.DefaultForegroundVolume" FrontChanged="v => S.DefaultForegroundVolume = v" />
                 <div class="row-gap">
-                    <SwitchOptionRow Title="@Loc.Get("ToggleLowerOtherApps")" Description="@S.LowerOtherAppsText"
+                    <SwitchOptionRow Icon="@Icons.Speaker1" Title="@Loc.Get("ToggleLowerOtherApps")" Description="@S.LowerOtherAppsText"
                                      IsChecked="@S.DefaultLowerOtherApps" IsCheckedChanged="v => S.DefaultLowerOtherApps = v" />
                 </div>
             </div>
 
             <text class="group-title">@Loc.Get("GroupGeneral")</text>
             <div class="group-card">
-                <SwitchOptionRow Title="@Loc.Get("ToggleRuleEnabled")"
+                <SwitchOptionRow Icon="@Icons.CheckmarkCircle" Title="@Loc.Get("ToggleRuleEnabled")"
                                  IsChecked="@S.DefaultIsEnabled" IsCheckedChanged="v => S.DefaultIsEnabled = v" />
             </div>
         </div>

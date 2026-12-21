@@ -64,7 +64,7 @@
   <data name="ExecutableNameLabel" xml:space="preserve"><value>Nombre del exe</value></data>
   <data name="ExecutableNamePlaceholder" xml:space="preserve"><value>p. ej. cs2.exe</value></data>
   <data name="ToggleBorderless" xml:space="preserve"><value>Ventana sin bordes</value></data>
-  <data name="ToggleBorderlessHint" xml:space="preserve"><value>Algunos juegos ya implementan su propio modo sin bordes y pueden no funcionar con esta opción. Si ocurre, desactívala.</value></data>
+  <data name="ToggleBorderlessHint" xml:space="preserve"><value>Desactívalo si el juego tiene su propio modo sin bordes.</value></data>
   <data name="ToggleAlwaysOnTop" xml:space="preserve"><value>Siempre encima</value></data>
   <data name="ToggleExpandToScreen" xml:space="preserve"><value>Máx. / pantalla completa</value></data>
   <data name="ToggleCustomDimension" xml:space="preserve"><value>Tamaño personalizado</value></data>
@@ -108,6 +108,8 @@
   <data name="ThemeSystem" xml:space="preserve"><value>Sistema</value></data>
   <data name="ThemeLight" xml:space="preserve"><value>Claro</value></data>
   <data name="ThemeDark" xml:space="preserve"><value>Oscuro</value></data>
+  <data name="StateOn" xml:space="preserve"><value>Activado</value></data>
+  <data name="StateOff" xml:space="preserve"><value>Desactivado</value></data>
   <data name="SettingsStartOnStartup" xml:space="preserve"><value>Iniciar con Windows</value></data>
   <data name="SettingsCloseToTray" xml:space="preserve"><value>Cerrar a la bandeja</value></data>
   <data name="SettingsStartInTray" xml:space="preserve"><value>Iniciar en la bandeja</value></data>
