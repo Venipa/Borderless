@@ -8,7 +8,7 @@ import { SiteHeader } from '@/components/site-header';
 import { getRecentReleases, getStars } from '@/lib/landing-data';
 import { getLatestRelease, type Release } from '@/lib/release';
 import { faqJsonLd } from '@/lib/faq';
-import { jsonLdScript, seo } from '@/lib/seo';
+import { defaultOgImage, jsonLdScript, seo } from '@/lib/seo';
 import { appName, latestReleaseUrl, ogHomeAlt, repoUrl, seoDescription, seoKeywords, seoTitle, socials } from '@/lib/shared';
 import { absUrl, siteUrl } from '@/lib/site';
 
@@ -20,7 +20,7 @@ function softwareJsonLd(release: Release | null) {
     alternateName: ['Borderless Windowed', 'Borderless for Windows'],
     description: seoDescription,
     url: siteUrl,
-    image: absUrl('/og/home.png'),
+    image: defaultOgImage(),
     screenshot: ['/app-screenshot-1.png', '/app-screenshot-2.png'].map(absUrl),
     operatingSystem: 'Windows',
     applicationCategory: 'UtilitiesApplication',

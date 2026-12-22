@@ -2,7 +2,7 @@ import { MinusIcon, SquareIcon, Volume2Icon, XIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { assetUrl } from '@/lib/site';
-import { RuleEditor } from '../app-mock';
+import { APP_SIZE, AppWindow } from '../app-mock';
 import { dbEase, useTween } from '../app-mock/use-tween';
 import { GameArt } from './game-art';
 import { scenarioOrder, scenarios, type CursorTarget, type Scenario, type SceneState } from './workflow-state';
@@ -213,6 +213,7 @@ export function Scene({ scenario, scene, scale, index }: { scenario: Scenario; s
   const track = useRef<HTMLSpanElement>(null);
   const field = useRef<HTMLDivElement>(null);
   const pick = useRef<HTMLDivElement>(null);
+  const cover = useRef<HTMLDivElement>(null);
   const [cursor, setCursor] = useState(CURSOR_REST);
 
   useEffect(() => {
@@ -222,7 +223,7 @@ export function Scene({ scenario, scene, scale, index }: { scenario: Scenario; s
     if (key === 'game') return setCursor(GAME_POINT);
     if (key === 'edge') return setCursor(GAME_EDGE);
     if (!rootRect || scale === 0) return;
-    const targets = { borderless: borderlessToggle, expand: expandToggle, lock: lockToggle, custom: customSegment, field, pick } as const;
+    const targets = { borderless: borderlessToggle, expand: expandToggle, lock: lockToggle, custom: customSegment, cover, field, pick } as const;
     if (key === 'thumbFrom' || key === 'thumbTo') {
       const rect = track.current?.getBoundingClientRect();
       if (!rect) return;
@@ -268,26 +269,33 @@ export function Scene({ scenario, scene, scale, index }: { scenario: Scenario; s
           transitionTimingFunction: EASE,
         }}
       >
-        <RuleEditor
-          game={scenario}
-          lockCursor={scene.lockOn}
-          audio={scene.audio}
-          volume={scene.volume}
-          frontVolume={scene.frontVolume}
-          frontLive={scene.frontLive}
-          lockRef={lockToggle}
-          customRef={customSegment}
-          trackRef={track}
-          borderless={scene.borderlessOn}
-          expand={scene.expandOn}
-          query={scene.query}
-          pickerOpen={scene.pickerOpen}
-          picked={scene.picked}
-          borderlessRef={borderlessToggle}
-          expandRef={expandToggle}
-          fieldRef={field}
-          pickRef={pick}
-        />
+        <div style={{ transformOrigin: '0 0', transform: `scale(${APP.width / APP_SIZE})` }}>
+          <AppWindow
+            page={scene.page}
+            gamesLoaded={scene.gamesLoaded}
+            coverHover={scene.coverHover}
+            coverPressed={scene.coverPressed}
+            coverRef={cover}
+            game={scenario}
+            lockCursor={scene.lockOn}
+            audio={scene.audio}
+            volume={scene.volume}
+            frontVolume={scene.frontVolume}
+            frontLive={scene.frontLive}
+            lockRef={lockToggle}
+            customRef={customSegment}
+            trackRef={track}
+            borderless={scene.borderlessOn}
+            expand={scene.expandOn}
+            query={scene.query}
+            pickerOpen={scene.pickerOpen}
+            picked={scene.picked}
+            borderlessRef={borderlessToggle}
+            expandRef={expandToggle}
+            fieldRef={field}
+            pickRef={pick}
+          />
+        </div>
       </div>
 
       <Cursor x={cursor.x} y={cursor.y} visible={scene.cursor !== 'hidden'} click={scene.click} index={index} />

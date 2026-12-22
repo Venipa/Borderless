@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
@@ -13,6 +14,12 @@ const rybbitSiteId = (process.env.RYBBIT_SITE_ID ?? '').trim();
 if (rybbitSiteId && !/^[\w-]+$/.test(rybbitSiteId)) throw new Error('RYBBIT_SITE_ID has unexpected characters');
 console.log(rybbitSiteId ? 'rybbit analytics: on' : 'rybbit analytics: off (no RYBBIT_SITE_ID)');
 const base = `${new URL(siteUrl).pathname.replace(/\/+$/, '')}/`;
+// Sites like Discord and X cache a card by its URL; a new screenshot or layout gets a new URL.
+const ogVersion = createHash('sha256')
+  .update(await readFile(join(process.cwd(), 'public/app-screenshot-1.png')))
+  .update(await readFile(join(process.cwd(), 'src/lib/og.tsx')))
+  .digest('hex')
+  .slice(0, 8);
 
 const loadModule = async <T,>(file: string) =>
   (await runnerImport<T>(file, { plugins: [fumadocsMdx()], resolve: { tsconfigPaths: true } })).module;
@@ -86,6 +93,7 @@ export default defineConfig({
   define: {
     'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl),
     'import.meta.env.VITE_RYBBIT_SITE_ID': JSON.stringify(rybbitSiteId),
+    'import.meta.env.VITE_OG_VERSION': JSON.stringify(ogVersion),
   },
   server: { port: 3000 },
   plugins: [

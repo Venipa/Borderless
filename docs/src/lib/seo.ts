@@ -13,7 +13,7 @@ interface SeoInput {
   type?: 'website' | 'article';
 }
 
-export const defaultOgImage = () => absUrl('/og/home.png');
+export const defaultOgImage = () => absUrl(`/og/home.png?v=${import.meta.env.VITE_OG_VERSION}`);
 
 export function seo({
   title,
